@@ -290,12 +290,13 @@
     if (!url) return Promise.resolve({ ok: false, reason: 'no-url' });
     var sep = url.indexOf('?') === -1 ? '?' : '&';
     var reqUrl = url + sep + 'action=get&_t=' + Date.now();
-    return fetch(reqUrl, { method: 'GET', cache: 'no-store' })
+    return fetch(reqUrl, { method: 'GET', mode: 'cors', redirect: 'follow', credentials: 'omit' })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
       })
       .then(function (json) {
+        if (json && json.ok === false) throw new Error(json.error || 'server error');
         var remoteState = json && json.state ? json.state : json;
         return { ok: true, state: normalizeState(remoteState) };
       });
@@ -311,6 +312,9 @@
     };
     return fetch(url, {
       method: 'POST',
+      mode: 'cors',
+      redirect: 'follow',
+      credentials: 'omit',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
     })
@@ -319,6 +323,7 @@
         return res.json();
       })
       .then(function (json) {
+        if (json && json.ok === false) throw new Error(json.error || 'server error');
         return { ok: true, response: json };
       });
   }

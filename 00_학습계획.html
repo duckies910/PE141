@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="PE141 학습">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<script src="_tools/sync.js"></script>
+<script src="_tools/sync.js?v=2"></script>
 <style>
 :root{--bg:#f6f1e8;--card:#fffdf9;--ink:#3a2e22;--sub:#6b5a48;--line:#e2d7c5;--g:#3f7d5c;--r:#b5532f;--b:#275d8a;--sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif}
 *{box-sizing:border-box}
@@ -229,7 +229,7 @@ $('#btnSaveSyncUrl').addEventListener('click',()=>{
   PE141Sync.setUrl(url);
   $('#syncPanelMsg').textContent='저장 완료! Google Sheets와 동기화 중...';
   PE141Sync.syncNow().then(res=>{
-    $('#syncPanelMsg').textContent=res.ok?'동기화 성공! 이제 맥북·아이패드·아이폰에서 자동 연동됩니다.':'연결 실패: URL과 배포 권한(모든 사용자)을 확인해 주세요.';
+    $('#syncPanelMsg').textContent=res.ok?'동기화 성공! 이제 맥북·아이패드·아이폰에서 자동 연동됩니다.':'연결 실패 ('+(res.error||'네트워크 오류')+') — URL과 배포 권한(모든 사용자)을 확인해 주세요.';
   });
 });
 $('#btnClearSyncUrl').addEventListener('click',()=>{
