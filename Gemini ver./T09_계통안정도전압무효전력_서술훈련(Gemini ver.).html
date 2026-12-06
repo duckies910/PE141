@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>테마 9 · 계통안정도·전압·무효전력·운용 (Gemini ver.)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  --bg:#f6f1e8; --card:#fffdf9; --ink:#2e241b; --sub:#6b5a48;
+  --line:#e2d7c5; --g:#2f6f4e; --r:#b54a2a; --b:#275d8a;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.72;
+  -webkit-text-size-adjust:100%;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+main { max-width:740px; margin:0 auto; padding:18px 16px 80px; }
+header { margin-bottom:16px; }
+header .tag { display:inline-block; font-size:12px; font-weight:800; color:#fff; background:var(--b); padding:2px 8px; border-radius:6px; margin-bottom:6px; }
+header h1 { font-size:22px; margin:0 0 4px; line-height:1.3; }
+header p { margin:0; font-size:13.5px; color:var(--sub); }
+.card {
+  background:var(--card); border:1px solid var(--line);
+  border-radius:14px; padding:18px 16px; margin:16px 0;
+  box-shadow:0 1px 3px rgba(58,46,34,.05);
+}
+.meta { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; align-items:center; }
+.badge { font-size:12px; font-weight:700; padding:3px 8px; border-radius:6px; }
+.badge.core { background:#eaf3ee; color:var(--g); }
+.badge.box { background:#f3ece1; color:var(--sub); }
+.card h2 { font-size:18px; margin:4px 0 12px; line-height:1.45; }
+.intent {
+  background:#fff6ef; border-left:4px solid var(--r);
+  border-radius:0 10px 10px 0; padding:10px 13px; margin-bottom:12px;
+}
+.intent .lbl { font-size:12.5px; font-weight:800; color:var(--r); margin-bottom:3px; }
+.intent p { margin:0; font-size:14.5px; }
+details.sec {
+  border:1px solid var(--line); border-radius:10px;
+  margin:10px 0; background:#fff; overflow:hidden;
+}
+details.sec summary {
+  padding:11px 14px; font-weight:700; font-size:15px;
+  cursor:pointer; list-style:none; background:#faf6ef;
+  display:flex; justify-content:space-between; align-items:center;
+}
+details.sec summary::-webkit-details-marker { display:none; }
+details.sec summary::after { content:"＋"; color:var(--sub); font-weight:700; }
+details.sec[open] summary::after { content:"－"; }
+.body { padding:13px 15px; font-size:15px; }
+.body p { margin:0 0 10px; }
+.subttl { font-size:13px; font-weight:800; color:var(--g); margin:12px 0 6px; }
+.subttl:first-child { margin-top:0; }
+ol.steps, ol.skel { margin:0 0 8px; padding-left:22px; }
+ol.steps li, ol.skel li { margin:8px 0; }
+.katex-display { overflow-x:auto; overflow-y:hidden; padding:6px 0; margin:6px 0 !important; }
+.calc {
+  background:#f4f8fb; border-left:3px solid var(--b);
+  padding:10px 12px; border-radius:0 8px 8px 0; font-size:14.5px;
+}
+.plant {
+  background:#f2f8f4; border-left:3px solid var(--g);
+  padding:10px 12px; border-radius:0 8px 8px 0; font-size:14.5px;
+}
+.kws { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+.kw {
+  background:#3a2e22; color:#fffdf9; font-size:12.5px;
+  font-weight:600; padding:3px 9px; border-radius:999px;
+}
+.shn {
+  font-size:13.5px; color:#5a3a1b; background:#fdf5e6;
+  border:1px dashed #d8b98a; border-radius:8px;
+  padding:7px 10px; margin-top:6px;
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="tag">Gemini ver.</span>
+    <h1>테마 9 · 계통안정도·전압·무효전력·운용</h1>
+    <p>69~73점 안정 합격용 세로 스크롤 서술 훈련판 (KaTeX 수식 무손실 적용)</p>
+  </header>
+  <div id="app"></div>
+</main>
+<script type="application/json" id="core-labels">{"c-trf": "CORE 01 · 변압기 등가회로·%Z·전압변동률·단권", "c-tloss": "CORE 02 · 변압기 손실·최고효율·전일효율", "c-para": "CORE 03 · 변압기 병렬운전", "c-diff": "CORE 04 · 여자돌입전류·비율차동보호(87T)", "c-fault": "CORE 05 · 고장계산·대칭좌표법·%Z", "c-ground": "CORE 06 · 중성점 접지방식·유효접지", "c-syngen": "CORE 07 · 동기발전기·단락비·병렬운전", "c-cap": "CORE 08 · 가능출력곡선·진상운전 / 송전용량·전력원선도", "c-dg": "CORE 09 · 분산전원 계통연계·FRT", "c-prot": "CORE 10/A · 보호계전·배전 보호협조·거리계전기", "c-breaker": "CORE 11 · 차단기·TRV·가혹차단·제어회로", "c-freq": "CORE A · 주파수·유효전력 제어·관성", "c-flow": "CORE B · 조류계산·최적조류(OPF)", "c-hvdc": "CORE A · HVDC 변환 원리(LCC·VSC·SCR)", "c-acdc": "CORE B · HVAC vs HVDC·충전장해·해상풍력", "c-wind": "CORE A · 풍력발전·출력제어·Type 1~4", "c-recon": "CORE B · 신재생 송전연계·FRT·GFM·STATCOM", "c-gdesign": "CORE A · 접지설계(Mesh·61.8% 법칙)", "c-gsys": "CORE B · 계통접지·케이블 시스·GTR·변압기 절연", "c-stab": "CORE A · 계통안정도·동요방정식·등면적법·PSS·SSR", "c-vq": "CORE B · 전압·무효전력·P-V/Q-V·FACTS", "c-ops": "CORE C · 안전도제어·SPS·SAIFI/SAIDI·경제운용", "c-line": "CORE A · 선로정수·진행파·SIL", "c-env": "CORE C · 유도장해·전선진동·이도·코로나", "c-dcfg": "CORE A · 배전계통 구성·3분할3연계·ADMS", "c-dload": "CORE B · 부하계수·손실계수·LDC·중성선 단선", "c-pq": "CORE C · 전력품질(플리커·고조파·불평형)", "c-steam": "CORE A · 기력발전(랭킨·재열·재생·환경설비)", "c-gt": "CORE B · 가스터빈·복합발전(CCPP)·HRSG", "c-nuc": "CORE C · 원자력(PWR/BWR·SMR·고속증식로·해체)", "c-hydro": "CORE D · 수력·비속도·캐비테이션·가변속 양수", "c-ess": "CORE A · 에너지저장(ESS)·열폭주·발전제약완화", "c-res": "CORE B · 태양광 직병렬·연료전지·초전도", "c-grid": "CORE C · VPP·NWA·재생입찰·AI 데이터센터", "c-sub": "CORE B · 변전설비(1.5CB·GIS·DGA·피뢰기·철공진)", "c-cable": "CORE C · 지중케이블(열화진단·전식·잼레이쇼·손실)"}</script>
+<script type="application/json" id="pack-data">{"schema_version": "1.2", "math_format": "latex", "version_tag": "Gemini ver.", "theme_id": "09", "theme_file": "09_테마9_계통안정도·전압무효전력.html", "theme_name": "테마 9 · 계통안정도·전압·무효전력·운용", "target_score": "69~73점 안정 합격용 서술 훈련팩", "updated_at": "2026-12-06", "items": [{"id": "T09-CA-Q1", "core_id": "c-stab", "linked_boxes": ["qx-134-3-2", "qx-138-4-6", "qx-135-3-5"], "question": "동요방정식과 등면적법(Equal-Area Criterion)으로 과도안정도를 판정하는 원리, 과도안정도 향상 대책 6종, 그리고 PSS(전력계통안정화장치)·SSR(차동기공진) 메커니즘은?", "exam_intent": "134회 3-2, 138회 4-6, 135회 3-5 등 계통공학의 꽃이자 최다 빈출 25점형입니다. 가속면적($A_1$)과 감속면적($A_2$)을 $P\\text{-}\\delta$ 곡선에 정확히 그려 '고장 제거각 $\\delta_c$가 임계제거각 $\\delta_{cr}$보다 작아야 안정'임을 보이고, 2기 계통 등가관성($M = \\frac{M_1 M_2}{M_1+M_2}$) 유도 및 대책(고속차단·고속재폐로·고속AVR+PSS·제동저항·FACTS)을 연결해야 70점대 답안이 됩니다.", "stage1_understanding": {"intuition": "송전선로에 큰 고장이 나면 발전기 전기출력($P_e$)이 뚝 떨어지는데 터빈이 미는 기계입력($P_m$)은 그대로라, 남는 힘($P_m - P_e$)만큼 회전자가 앞으로 확 가속됩니다(**가속면적 $A_1$**). 차단기가 고장을 끊으면 전기출력이 회복되어 브레이크가 걸리기 시작하는데(**감속면적 $A_2$**), 브레이크로 멈출 수 있는 최대 여유($A_2$)가 가속 에너지($A_1$)보다 크면($A_1 \\le A_2$) 되돌아와 안정을 찾고, 작으면 끝내 탈조(Synchronism Loss)합니다.", "derivation_steps": ["1기 무한대 모선 동요방정식: $$M\\frac{d^2\\delta}{dt^2} = P_m - P_e = P_m - P_{\\max}\\sin\\delta\\qquad\\left(M = \\frac{2H}{\\omega_s} = \\frac{H}{\\pi f}\\right)$$", "2기 계통 상대각($\\delta = \\delta_1 - \\delta_2$) 운동방정식 유도: $\\frac{d^2\\delta_1}{dt^2} - \\frac{d^2\\delta_2}{dt^2} = \\frac{P_{m1}-P_{e1}}{M_1} - \\frac{P_{m2}-P_{e2}}{M_2}$ → 양변에 등가관성정수 $M_{\\text{eq}} = \\frac{M_1 M_2}{M_1 + M_2}$를 곱해 1기 무한대 모선 형태로 환산!", "등면적법(양변에 $\\frac{d\\delta}{dt}$ 곱해 적분): $$\\int_{\\delta_0}^{\\delta_c} (P_m - P_{e2})\\,d\\delta = \\int_{\\delta_c}^{\\delta_{\\max}} (P_{e3} - P_m)\\,d\\delta \\iff A_1\\;(\\text{가속면적}) \\le A_2\\;(\\text{감속면적})$$", "과도안정도 향상 대책 원리: ① **$A_1$ 축소**: 고속차단(2~3사이클), 고속재폐로, 터빈 고속밸브제어(Fast Valving), 제동저항(DBR). ② **$A_2$ 확대**: $P_{\\max} = \\frac{EV}{X}$ 증대 → 직렬콘덴서·복도체·다회선($X\\downarrow$), 고속여자(AVR, $E\\uparrow$), 전압 격상($V\\uparrow$).", "PSS & SSR: ① **PSS**는 고속 AVR이 유발하는 음의 제동토크(저주파 동요 $0.2\\sim 2\\,\\text{Hz}$)를 잡기 위해 $\\Delta\\omega$·$\\Delta P$ 보조신호를 AVR에 넣어 양의 제동토크를 제공. ② **SSR(차동기공진)**은 장거리 선로 직렬콘덴서 보상 시 전기적 공진주파수 $f_e = f_0\\sqrt{X_C/X_L}$와 터빈-발전기 축의 기계적 비틀림 고유진동수($f_m$)가 $f_0 - f_e \\approx f_m$으로 맞물려 축이 파손되는 현상."], "worked_example": "고장 전 $P_{e1} = 2.5\\sin\\delta$, 고장 중 $P_{e2} = 0.5\\sin\\delta$, 차단 후 $P_{e3} = 1.8\\sin\\delta$, 기계입력 $P_m = 1.0\\,\\text{pu}$인 계통에서, 차단 시간을 $0.15\\,\\text{s}$(9사이클)에서 $0.05\\,\\text{s}$(3사이클)로 $1/3$ 줄이면 가속각 이동량($\\Delta\\delta \\propto t^2$)이 $1/9$로 급감해 가속면적 $A_1$이 대폭 줄어들어 과도안정도가 극적으로 향상된다.", "plant_matching": "국내 $345/765\\,\\text{kV}$ 송전선로(동해안–수도권)는 $2\\sim 3$사이클 초고속 차단기와 단상 고속재폐로를 적용하며, 대형 화력·원자력 발전기 여자시스템에는 모두 **PSS(Power System Stabilizer)**를 의무 탑재해 $0.5\\sim 1.5\\,\\text{Hz}$ 계통 진동을 감쇠시킵니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["계통안정도 분류 (위상각: 정태·동태·과도 / 전압 / 주파수) 및 동요방정식($M\\frac{d^2\\delta}{dt^2} = P_m - P_e$)", "등면적법 $P\\text{-}\\delta$ 곡선 도식 ($A_1$ 가속면적, $A_2$ 감속면적, $\\delta_0, \\delta_c, \\delta_{\\max}$ 명시)", "과도안정도 향상 대책 6종 ($A_1$ 축소 3종 + $A_2$ 확대 3종 체계화)", "PSS(저주파 진동 제동) 및 SSR(직렬보상 축 비틀림 공진) 원인과 억제 대책"], "must_keywords": ["동요방정식", "등면적법 (A₁ ≤ A₂)", "등가관성 M₁M₂/(M₁+M₂)", "고속차단·고속재폐로·Fast Valving", "PSS(제동토크)", "SSR(f₀ - f_e ≈ f_m)"], "sh_n_notes": ["주1: 과도안정도 대책을 무작정 나열하지 말고 '가속면적 $A_1$ 축소 vs 감속면적 $A_2$ 확대' 2축으로 분류하면 채점관 가점", "주2: 고속 AVR은 과도안정도(1차 진동)는 높이지만 동태안정도(음의 제동토크)를 해칠 수 있어 반드시 PSS와 세트 적용"]}}, {"id": "T09-CB-Q1", "core_id": "c-vq", "linked_boxes": ["qx-139-2-6", "qx-132-1-8", "qx-132-3-1", "qx-137-2-5", "qx-140-3-5"], "question": "전압안정도 $P\\text{-}V$ 곡선(노즈 커브)이 왜 코 모양으로 꺾여 전압붕괴를 일으키며, 무효전력과 전압의 관계($\\Delta V \\approx \\frac{XQ}{V}$) 및 조상설비(콘덴서·분로리액터·SVC·STATCOM·FACTS) 비교는?", "exam_intent": "139회 2-6, 132회 3-1, 137회 2-5, 140회 3-5 등 전압·무효전력 최다 빈출 영역입니다. $P\\text{-}V$ 곡선(노즈 포인트, 상부 안정/하부 불안정, 역률 진상 시 여유 확대)과 $Q\\text{-}V$ 곡선($dQ/dV > 0$ 안정 판정), 그리고 무효전력 공급원 5종과 리액터(분로·직렬·한류·소호)의 용도 구분을 정확히 써야 합니다.", "stage1_understanding": {"intuition": "송전선로는 저항보다 리액턴스($X$)가 압도적으로 커서, 유효전력($P$)은 위상각($\\delta$)과, **무효전력($Q$)은 전압($V$)**과 강하게 짝을 이룹니다($\\Delta V \\approx \\frac{XQ}{V}$). 부하가 계속 늘어나면 선로에서 소비하는 무효전력 손실($I^2 X$)이 눈덩이처럼 불어나다가, **노즈 포인트($P_{\\max}$)**를 넘는 순간 무효전력 공급이 끊기며 전압이 절벽처럼 주저앉는 **전압붕괴(Voltage Collapse)**가 발생합니다.", "derivation_steps": ["송전선로($X \\gg R$) 전압강하와 무효전력 관계: $$\\Delta V = V_s - V_r \\approx \\frac{P R + Q X}{V_r} \\approx \\frac{X Q}{V_r}$$ → 무효전력($Q$)을 공급(진상, 콘덴서/STATCOM)하면 전압 상승, 흡수(지상, 분로리액터)하면 전압 하강.", "$P\\text{-}V$ 곡선(노즈 커브) 유도 ($R=0$, 부하 역률각 $\\phi$, $Q = P\\tan\\phi$): $$V_r = \\sqrt{\\frac{V_s^2}{2} - Q X \\pm \\sqrt{\\frac{V_s^4}{4} - X^2 P^2 - X V_s^2 Q}}$$ 근호 안이 $0$이 되는 점이 최대송전전력(Nose Point, $P_{\\max}$): ① 상부 곡선($+$): 정상·안정 영역, ② 하부 곡선($-$): 불안정 영역(부하 줄여도 전압 하락). 역률을 진상으로 보상하면 노즈 포인트가 우측 상단으로 크게 확장됨.", "$Q\\text{-}V$ 곡선 안정 판정: $\\frac{dQ}{dV} > 0$이면 안정(전압 올리려 $Q$ 넣으면 전압 상승), $\\frac{dQ}{dV} < 0$이면 불안정(전압붕괴 영역). 곡선 최저점($Q_{\\min}$)에서 $Q=0$ 축까지의 거리가 **무효전력 여유(Reactive Power Margin)**.", "무효전력 공급원 5종 비교: 전력용 콘덴서(SC, 저렴·단계제어·$Q \\propto V^2$) / 분로리액터(ShR, 경부하 페란티 억제) / 동기조상기(SC, 회전관성+연속제어·유지보수 큼) / SVC(TCR+TSC, 고속·$Q \\propto V^2$) / **STATCOM(VSC 기반, 최고속·$Q \\propto V$ 저전압 지지력 최강·설치면적 최소)**."], "worked_example": "수도권 연계 $345\\,\\text{kV}$ 선로에서 여름철 피크 시 전압이 $0.90\\,\\text{pu}$로 떨어졌을 때: ① 전력용 콘덴서나 SVC($100\\,\\text{Mvar}$ 정격)는 출력이 $V^2$에 비례해 $100\\times 0.9^2 = 81\\,\\text{Mvar}$($19\\%$ 감소)밖에 못 낸다. ② 반면 STATCOM($100\\,\\text{Mvar}$ 정격)은 전류원으로 동작해 출력이 $V$에 비례하므로 $100\\times 0.9 = 90\\,\\text{Mvar}$를 공급해 전압붕괴 방어력이 훨씬 뛰어나다.", "plant_matching": "국내 수도권($345\\,\\text{kV}$ 신양재·신영주·미금 등)은 장거리 송전으로 인한 전압불안정 위험 지역이라 대용량 **STATCOM**과 **전력용 콘덴서**를 집중 배치하고, 심야 경부하 시에는 $345/765\\,\\text{kV}$ 변전소 **분로리액터**를 투입해 페란티 전압상승을 억제합니다. 또한 부하 측 OLTC(자동탭절환)가 전압 저하 시 탭을 계속 올리면 오히려 송전측 전압붕괴를 가속하므로 **OLTC 탭 잠금(Blocking)** 보호를 적용합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["전압안정도 정의 및 무효전력–전압 관계식($\\Delta V \\approx \\frac{XQ}{V}$ · 벡터도)", "$P\\text{-}V$ 곡선(노즈 커브, 역률별 이동) 및 $Q\\text{-}V$ 곡선($dQ/dV > 0$, 무효전력 여유) 도식", "무효전력 공급원 5종(SC·ShR·동기조상기·SVC·STATCOM) 및 리액터 4종 비교표", "전압붕괴 방지 대책 (FACTS·STATCOM·OLTC 탭 잠금·UVLS 저전압 부하차단)"], "must_keywords": ["ΔV ≈ XQ/V", "P-V 노즈 커브", "Q-V 곡선 (dQ/dV > 0)", "STATCOM(Q∝V) vs SVC(Q∝V²)", "OLTC 탭 잠금 · UVLS", "FACTS (TCSC · UPFC)"], "sh_n_notes": ["주1: 139회 2-6에서는 $P\\text{-}V$ 곡선에서 지상·역률1·진상 3개 곡선을 겹쳐 그려 '진상 보상 시 $P_{\\max}$와 임계전압이 모두 상승함'을 시각적으로 보여주면 만점", "주2: 리액터 4종(140회 3-5): 분로(페란티 억제)·직렬(고조파/단락전류)·한류(단락전류 제한)·소호(지락아크 소호)로 깔끔히 분류"]}}, {"id": "T09-CC-Q1", "core_id": "c-ops", "linked_boxes": ["qx-131-4-3", "qx-140-4-4", "qx-133-3-4", "qx-131-2-6"], "question": "전력계통 안전도제어(Security Control)의 5가지 운전상태 천이도, 대용량 전원 탈락 시 사고파급 방지대책(SPS), 그리고 신뢰도 지수(SAIFI·SAIDI) 및 경제운용(등증분·협조방정식)은?", "exam_intent": "140회 4-4(안전도제어), 131회 4-3(사고파급), 133회 3-4(SAIFI/SAIDI), 131회 2-6(경제운용)을 묶는 계통운용 핵심입니다. 특히 Dy Liacco의 5가지 계통 상태(정상·경계·비상·극한·복구) 천이도와 각 상태별 제어 수단(예방·비상·복구제어)을 도식화하면 70점대 고득점이 보장됩니다.", "stage1_understanding": {"intuition": "전력계통 운용은 **환자의 건강 상태 관리**와 똑같습니다. ① **정상(Normal)**: 건강하고 예비력 충분, ② **경계(Alert)**: 당장은 괜찮지만 N-1 사고가 나면 위험 → **예방제어**로 정상 복귀, ③ **비상(Emergency)**: 사고 발생으로 과부하·전압/주파수 이탈 → **비상제어(SPS·부하차단)**, ④ **극한(In Extremis)**: 계통 분리·연쇄탈락 진행 → 최후 방어(계통분리·UFR/UVLS), ⑤ **복구(Restorative)**: **블랙스타트(자체기동발전기)**로 계통 재병입.", "derivation_steps": ["계통 안전도 5상태(Dy Liacco) 및 2가지 제약조건: 등식제약($E$, 수급평형)과 부등식제약($I$, 전압·열용량·안정도 한계) 만족 여부로 구분 → 정상($E, I$ 만족 + N-1 안전) → 경계($E, I$ 만족, N-1 위반) → 비상($I$ 위반) → 극한($E, I$ 모두 위반) → 복구.", "대용량 전원 탈락 사고파급 방지(SPS, Special Protection System): ① 1차(관성·조속기·ESS FFR), ② 2차(UFR 저주파수 부하차단·UVLS 저전압 부하차단·양수 펌프 트립), ③ 3차(최후 계통분리 및 블랙스타트 시송전선로 복구).", "배전 신뢰도 지수: $$\\text{SAIFI} = \\frac{\\sum N_i}{N_T}\\;[\\text{회/호·년}],\\qquad \\text{SAIDI} = \\frac{\\sum (r_i N_i)}{N_T}\\;[\\text{분/호·년}],\\qquad \\text{CAIDI} = \\frac{\\text{SAIDI}}{\\text{SAIFI}}$$", "경제운용 등증분연료비 법칙 및 송전손실 고려 협조방정식: $$\\frac{dF_1}{dP_1} = \\frac{dF_2}{dP_2} = \\lambda\\quad\\xrightarrow{\\text{손실 }P_L\\text{ 고려}}\\quad \\frac{dF_i}{dP_i} \\cdot \\underbrace{\\frac{1}{1 - \\frac{\\partial P_L}{\\partial P_i}}}_{\\text{페널티 계수 } L_i} = \\lambda$$"], "worked_example": "총 수용가 $N_T = 10{,}000$호 계통에서 1년간 사고 A($500$호, $30$분 정전)와 사고 B($1{,}000$호, $15$분 정전)가 발생했다면: $\\text{SAIFI} = \\frac{500+1{,}000}{10{,}000} = 0.15$회/호·년, $\\text{SAIDI} = \\frac{500\\times 30 + 1{,}000\\times 15}{10{,}000} = 3.0$분/호·년, 평균 정전복구시간 $\\text{CAIDI} = \\frac{3.0}{0.15} = 20$분/회이다.", "plant_matching": "국내 전력거래소 EMS는 매 5분 N-1 상정고장 해석(CA)을 수행하며, 동해안 대용량 발전단지($345/765\\,\\text{kV}$)에는 2회선 동시 탈락 시 발전기를 자동 탈락시켜 광역 정전을 막는 **SPS(고장파급방지장치)**가 가동 중입니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["안전도제어(Security Control) 5상태 천이도 (정상·경계·비상·극한·복구 + 예방/비상/복구제어 화살표)", "대용량 전원 탈락 파급 메커니즘 및 방어 대책 (SPS · UFR · UVLS · 블랙스타트)", "배전 신뢰도 지수(SAIFI · SAIDI · CAIDI · ASAI) 수식 및 순간정전 대책(DVR·UPS·ALTS)", "경제급전 등증분 법칙 및 송전손실 고려 협조방정식(페널티 계수 $L_i$)"], "must_keywords": ["5상태 천이도(정상·경계·비상·극한·복구)", "N-1 상정고장", "SPS(고장파급방지)", "SAIFI · SAIDI · CAIDI", "등증분 · 페널티계수 L_i"], "sh_n_notes": ["주1: 140회 4-4(안전도제어)는 5상태 박스 5개와 화살표(예방·비상·복구제어)를 깔끔히 그리면 절반 이상 먹고 들어감", "주2: 페널티 계수 $L_i = \\frac{1}{1 - \\partial P_L / \\partial P_i}$에서 원거리 발전기는 $\\partial P_L / \\partial P_i$가 커서 $L_i > 1$이 되므로 출력을 줄이게 됨"]}}, {"id": "T09-CA-Q2", "core_id": "c-stab", "linked_boxes": ["qx-138-4-6"], "question": "[기초→실전 유도] 2기 계통(발전기 1 · 발전기 2)의 운동방정식을 1기 무한대 모선 형태로 환산하는 과정과 등가관성정수 $M_{\\text{eq}} = \\frac{M_1 M_2}{M_1+M_2}$ 유도법은?", "exam_intent": "138회 4-6 25점형 순수 유도 문제입니다. 1기 동요방정식 2개를 나란히 써놓고 서로 빼기만 하면 되는데, 기초가 부족하면 식이 길어 보여 포기합니다. 아래 4줄 빼기 규칙만 익히면 어떤 2기 문제도 5분 만에 만점 풀이가 됩니다.", "stage1_understanding": {"intuition": "두 대의 자동차(발전기 1, 발전기 2)가 용수철(송전선)로 묶여 달릴 때, 중요한 건 각자의 위치($\\delta_1, \\delta_2$)가 아니라 **두 차 사이의 거리($\\delta = \\delta_1 - \\delta_2$)**입니다. 두 차의 가속도 식을 각각 쓴 뒤 **위 식에서 아래 식을 빼서 상대가속도($\\frac{d^2\\delta}{dt^2}$)를 구하면**, 두 발전기가 하나의 등가 발전기($M_{\\text{eq}}$)로 합쳐집니다!", "derivation_steps": ["1단계 — 발전기 1, 2 각각의 동요방정식 작성: $$M_1\\frac{d^2\\delta_1}{dt^2} = P_{m1} - P_{e1},\\qquad M_2\\frac{d^2\\delta_2}{dt^2} = P_{m2} - P_{e2}$$", "2단계 — 양변을 각자의 $M_1, M_2$로 나눈 뒤, 1번 식에서 2번 식을 빼기 ($\\delta = \\delta_1 - \\delta_2$): $$\\frac{d^2(\\delta_1 - \\delta_2)}{dt^2} = \\frac{P_{m1} - P_{e1}}{M_1} - \\frac{P_{m2} - P_{e2}}{M_2}$$", "3단계 — 양변에 등가관성정수 $M_{\\text{eq}} = \\frac{M_1 M_2}{M_1 + M_2}$를 곱해 정리: $$M_{\\text{eq}}\\frac{d^2\\delta}{dt^2} = \\underbrace{\\frac{M_2 P_{m1} - M_1 P_{m2}}{M_1 + M_2}}_{P_{m,\\text{eq}}} - \\underbrace{\\frac{M_2 P_{e1} - M_1 P_{e2}}{M_1 + M_2}}_{P_{e,\\text{eq}}}$$", "4단계 — 무손실 송전선($P_{e1} = -P_{e2} = P_e$, 정상 시 $P_{m1} = -P_{m2} = P_m$) 대입 시 완벽한 1기 무한대 모선 식으로 단순화: $$M_{\\text{eq}}\\frac{d^2\\delta}{dt^2} = P_m - P_e$$ (만약 2번 발전기가 무한대 모선 $M_2 \\to \\infty$이면 $M_{\\text{eq}} = \\frac{M_1}{M_1/M_2 + 1} = M_1$로 자연스럽게 1기 식으로 환원!)."], "worked_example": "발전기 1($M_1 = 6$, $P_{m1} = 1.0\\,\\text{pu}$)과 발전기 2($M_2 = 12$, 무손실 계통)가 연계된 경우, 등가관성정수는 병렬 저항 공식처럼 $M_{\\text{eq}} = \\frac{6\\times 12}{6+12} = 4.0$이 된다. 따라서 2기 계통의 과도안정도 해석도 $M_{\\text{eq}} = 4.0$짜리 1기 무한대 모선과 똑같이 등면적법($A_1 \\le A_2$)을 그대로 적용할 수 있다!", "plant_matching": "실제 계통에서 동해안 대규모 발전단지(등가 1기)와 수도권 계통(등가 2기) 간 광역 동요를 해석할 때, 수십 대의 발전기를 두 개의 등가 발전기(2기 계통)로 축약해 등면적법과 임계고장제거시간(CCT)을 빠르게 산출합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["2기 계통 등가모델 도식 ($E_1\\angle\\delta_1$ – $jX$ – $E_2\\angle\\delta_2$) 및 각 발전기 동요방정식", "상대각($\\delta = \\delta_1 - \\delta_2$) 운동방정식 유도 및 $M_{\\text{eq}} = \\frac{M_1 M_2}{M_1+M_2}$ 도출", "무손실 조건($P_{e1}=-P_{e2}$) 및 무한대 모선 극한($M_2 \\to \\infty \\implies M_{\\text{eq}}=M_1$) 검증", "실무 적용 (2기 축약을 통한 등면적법 과도안정도·CCT 평가)"], "must_keywords": ["상대각 δ = δ₁ - δ₂", "M_eq = M₁M₂/(M₁+M₂)", "P_m,eq · P_e,eq", "M₂→∞ 시 1기식 환원", "등면적법 적용"], "sh_n_notes": ["주1: $M_{\\text{eq}} = \\frac{M_1 M_2}{M_1+M_2}$는 저항 병렬 합성 공식과 모양이 똑같아 절대 안 헷갈림", "주2: 마지막에 '$M_2 \\to \\infty$일 때 1기 무한대 모선식으로 환원됨'을 1줄 검증으로 쓰면 채점관 감동"]}}, {"id": "T09-CB-Q2", "core_id": "c-vq", "linked_boxes": ["qx-137-4-6", "qx-139-4-5", "qx-131-1-13"], "question": "전력용 콘덴서(SC) 역률 개선 용량 계산식($Q_c = P(\\tan\\theta_1 - \\tan\\theta_2)$), 전력손실 저감 효과, 그리고 콘덴서 개폐·보호 시 부속기기(직렬리액터·방전코일)의 역할은?", "exam_intent": "139회 4-5(역률 개선), 137회 4-6(콘덴서 개폐·보호), 131회 1-13(조상설비 용량) 핵심 기출입니다. 역률 개선 공식뿐 아니라 '왜 $90\\%\\to 95\\%$는 콘덴서가 조금 들지만 $95\\%\\to 100\\%$는 경제성이 급락하는지', 그리고 콘덴서 3대 부속기기(직렬리액터·방전코일·유입개폐기/VCB)의 역할을 정확히 연결해야 합니다.", "stage1_understanding": {"intuition": "모터 같은 유도성 부하는 일하는 전기($P$) 말고도 자석을 만드는 전기($Q$, 지상 무효전력)를 발전소에서 끌어다 써서 전선이 뚱뚱해지고 손실이 커집니다. 부하 바로 옆에 **전력용 콘덴서($Q_c$)**를 달아 자석용 전기를 현장에서 자체 조달해 주면, 선로 전류가 줄어($I \\propto 1/\\cos\\theta$) **선로 손실이 역률 제곱에 반비례($1/\\cos^2\\theta$)로 뚝 떨어집니다.**", "derivation_steps": ["필요 콘덴서 용량($Q_c$): 유효전력 $P$를 역률 $\\cos\\theta_1$에서 $\\cos\\theta_2$로 개선할 때: $$Q_c = P(\\tan\\theta_1 - \\tan\\theta_2) = P\\left(\\frac{\\sqrt{1-\\cos^2\\theta_1}}{\\cos\\theta_1} - \\frac{\\sqrt{1-\\cos^2\\theta_2}}{\\cos\\theta_2}\\right)\\;[\\text{kvar}]$$", "역률 개선 4대 효과: ① 선로 전력손실 감소($P_{L2}/P_{L1} = (\\cos\\theta_1/\\cos\\theta_2)^2$), ② 선로 전압강하 감소($\\Delta V$ 개선), ③ 설비(변압기·케이블) 여유 용량 증가, ④ 전기요금(역률할인) 절감.", "콘덴서 개폐 시 2대 위험: ① 투입 시 **돌입전류**(배후 병렬 콘덴서 존재 시 정격의 $20\\sim 100$배 고주파 돌입전류), ② 차단 시 **재점호 이상전압**($2E_m \\to 3E_m$ 이상).", "콘덴서 부속기기 2대 필수: ① **직렬리액터(SR, $6\\%$)**: 제5고조파 유입·공진 억제 + 투입 돌입전류 제한 + 개폐서지 완화. ② **방전코일(DC)**: 차단 후 콘덴서 잔류전하를 $5\\,\\text{초}$ 이내에 $50\\,\\text{V}$ 이하로 방전시켜 감전 및 재투입 시 $2E_m$ 이상전압 방지."], "worked_example": "유효전력 $P = 1{,}000\\,\\text{kW}$, 지상역률 $0.8$($\\tan\\theta_1 = 0.75$) 부하를 역률 $0.95$($\\tan\\theta_2 = 0.329$)로 개선하려면: ① 필요 콘덴서 용량 $Q_c = 1{,}000\\times(0.75 - 0.329) = 421\\,\\text{kvar}$. ② 이때 선로 전력손실 감소율은 $1 - (0.8/0.95)^2 = 1 - 0.709 = 29.1\\%$나 줄어든다! (반면 $0.95 \\to 1.0$은 $329\\,\\text{kvar}$나 더 넣어야 하는데 손실 감소는 $9.7\\%$뿐이고 경부하 시 진상 과전압 위험이 생겨 통상 $0.95$가 경제적 최적점).", "plant_matching": "발전소·변전소 $22.9\\,\\text{kV}/154\\,\\text{kV}$ 콘덴서 뱅크는 **6% 직렬리액터 + 방전코일 + 중성점 불평형 전류/전압 보호(59N/60C) + 과전압(59)/저전압(27) 보호**를 표준 패키지로 구성하며, 차단기는 재점호 확률이 극도로 낮은 **C2 등급 차단기** 또는 위상제어개폐기(CSD)를 씁니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["역률 개선 원리(전력삼각형 도식) 및 $Q_c = P(\\tan\\theta_1 - \\tan\\theta_2)$ 유도·4대 효과", "과보상(진상역률) 시 문제점 (경부하 전압상승·고조파 확대·자기여자) 및 최적 역률($0.95$)", "전력용 콘덴서 개폐 현상 (투입 돌입전류 · 차단 재점호) 및 C2 등급 차단기/CSD 대책", "콘덴서 보호방식 및 부속기기(직렬리액터 $6\\%$ · 방전코일 · 59N 불평형 보호) 결선도"], "must_keywords": ["Q_c = P(tanθ₁ - tanθ₂)", "손실 ∝ 1/cos²θ", "투입 돌입전류 · 차단 재점호", "직렬리액터(6%) · 방전코일(5초/50V)", "C2 등급 차단기 · 59N 불평형 보호"], "sh_n_notes": ["주1: 자주 나오는 $\\tan\\theta$ 값 3개만 외우면 계산 10초 컷: $\\cos\\theta=0.8 \\to 0.75$, $0.9 \\to 0.484$, $0.95 \\to 0.329$", "주2: 콘덴서 내부 소자 파괴 검출을 위해 이중 Y결선 중성점 간 불평형 전류/전압 계전기(59N/60C)를 적용함을 명시"]}}, {"id": "T09-CC-Q2", "core_id": "c-ops", "linked_boxes": ["qx-136-2-4"], "question": "전력계통 해석에서 부하 모델 3종(정임피던스 Z · 정전류 I · 정전력 P, ZIP 모델)의 수식적 차이와, 전압 강하 시 '정전력 부하(유도전동기·인버터)'가 전압붕괴를 가속하는 이유는?", "exam_intent": "136회 2-4 25점형 기출입니다. 정적 부하 모델(ZIP)과 동적 부하 모델(유도전동기 슬립·OLTC 복원 특성)을 구분하고, 왜 전압이 떨어졌을 때 정전력 부하($P=\\text{const}$)가 전류를 거꾸로 더 잡아당겨($I = P/V\\uparrow$) 전압붕괴의 악순환을 만드는지 직관적으로 설명해야 70점대입니다.", "stage1_understanding": {"intuition": "전압이 $10\\%$ 떨어졌을 때 세 종류의 부하는 완전히 다르게 반응합니다: ① **전열기·백열등(정임피던스 Z)**은 소비전력이 $19\\%$ 확 줄어 계통을 도와줍니다($P \\propto V^2$). ② **용접기(정전류 I)**는 $10\\%$ 줄어듭니다($P \\propto V$). ③ **공장 모터·컴퓨터 파워서플라이(정전력 P)**는 전압이 떨어져도 똑같은 일을 하려고 **전류를 거꾸로 더 세게 빨아들여($I = P/V\\uparrow$)** 선로 전압강하를 더 악화시키고 끝내 전압붕괴를 부릅니다!", "derivation_steps": ["정적 부하 ZIP 모델 수식 (기준전압 $V_0$, 기준전력 $P_0$, $a_1+a_2+a_3 = 1$): $$P = P_0\\left[a_1\\left(\\frac{V}{V_0}\\right)^2 + a_2\\left(\\frac{V}{V_0}\\right) + a_3\\right]$$ ($a_1$: 정임피던스 Z, $a_2$: 정전류 I, $a_3$: 정전력 P).", "지수 부하 모델(Exponential Model): $P = P_0(V/V_0)^\\alpha$, $Q = Q_0(V/V_0)^\\beta$ ($\\alpha=2$: 정임피던스, $\\alpha=1$: 정전류, $\\alpha=0$: 정전력).", "전압 저하 시 정전력 부하의 악순환: $V\\downarrow \\implies I = P/V\\uparrow \\implies$ 선로 무효손실 $I^2 X\\uparrow \\implies$ 추가 전압강하 $\\Delta V\\uparrow \\implies$ 유도전동기 정지(Stall, 구속전류 $5\\sim 6$배 급증) → **단기 전압붕괴(FIDVR)** 발생!", "동적 부하 모델: 유도전동기(회전자 동역학·슬립 $s$ 변화) + 배전 변압기 OLTC(저전압 시 탭을 올려 부하전력을 원래대로 복원시키려다 송전측 붕괴 가속)."], "worked_example": "전압이 $1.0\\,\\text{pu} \\to 0.9\\,\\text{pu}$로 $10\\%$ 하락 시 소비전력 비교($P_0 = 100\\,\\text{MW}$): ① 정임피던스(Z): $100\\times 0.9^2 = 81\\,\\text{MW}$(전류 $10\\%$ 감소, 계통 안정 기여). ② 정전류(I): $90\\,\\text{MW}$(전류 불변). ③ 정전력(P): $100\\,\\text{MW}$ 유지 위해 전류가 $1/0.9 = 1.111\\,\\text{pu}$($+11.1\\%$ 증가) → 선로 손실($I^2 R$)은 $23.5\\%$ 급증!", "plant_matching": "현대 계통은 에어컨·인버터·AI 데이터센터(SMPS 전원) 등 **정전력 부하 비중이 급증**하고 있어, PSS-E 계통 안정도 모의 시 과거 정임피던스 모델 대신 **복합부하모델(CMPLDW: ZIP + 유도전동기 동적모델)**을 적용해 전압붕괴(FIDVR)를 정밀 평가합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["부하 모델 분류 (정적 모델: ZIP·지수모델 vs 동적 모델: 유도전동기·OLTC 복원모델)", "ZIP 모델 수식 및 Z·I·P 3종 부하의 $V\\text{-}P$, $V\\text{-}I$ 특성 곡선 비교 도식", "정전력 부하 및 유도전동기(FIDVR)가 전압붕괴를 가속하는 악순환 메커니즘", "현대 계통 해석 적용 (복합부하모델 CMPLDW, AI 데이터센터·에어컨 부하 대응 UVLS)"], "must_keywords": ["ZIP 모델 (Z·I·P)", "정전력 부하(V↓ → I↑ 악순환)", "지수모델 (α=2,1,0)", "동적모델(유도전동기·FIDVR)", "복합부하모델(CMPLDW)"], "sh_n_notes": ["주1: $V\\text{-}P$ 그래프에서 Z(포물선), I(직선), P(수평선) 3개 곡선을 한 그림에 그리면 개념이 한눈에 보임", "주2: 여름철 에어컨(단상 유도전동기) 대량 구속으로 전압 회복이 지연되는 현상 = **FIDVR(고장유발 전압회복지연)**"]}}]}</script>
+<script>
+const CORE_LABELS = JSON.parse(document.getElementById('core-labels').textContent);
+const DATA = JSON.parse(document.getElementById('pack-data').textContent);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function fmt(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+const root = document.getElementById('app');
+root.innerHTML = DATA.items.map((it, idx) => {
+  const core = CORE_LABELS[it.core_id] || it.core_id;
+  const boxes = it.linked_boxes.map(b => b.replace(/^(bk|qx)-/, '')).join(' · ');
+  const s1 = it.stage1_understanding;
+  const s2 = it.stage2_answer_blueprint;
+  const steps = s1.derivation_steps.map(s => `<li>${fmt(s)}</li>`).join('');
+  const skel = s2.hrdk_skeleton.map(s => `<li>${fmt(s)}</li>`).join('');
+  const kws = s2.must_keywords.map(k => `<span class="kw">${esc(k)}</span>`).join('');
+  const notes = s2.sh_n_notes.map(n => `<div class="shn">${fmt(n)}</div>`).join('');
+  return `
+    <article class="card">
+      <div class="meta">
+        <span class="badge core">${esc(core)}</span>
+        <span class="badge box">기출 ${esc(boxes)}</span>
+      </div>
+      <h2>Q${idx+1}. ${fmt(it.question)}</h2>
+      <div class="intent">
+        <div class="lbl">출제 의도 (왜 물어보는가?)</div>
+        <p>${fmt(it.exam_intent)}</p>
+      </div>
+      <details class="sec" open>
+        <summary>1단계 · 원리 이해 및 생략 없는 유도</summary>
+        <div class="body">
+          <div class="subttl">핵심 물리 직관</div>
+          <p>${fmt(s1.intuition)}</p>
+          <div class="subttl">단계별 수식 유도</div>
+          <ol class="steps">${steps}</ol>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>실전 수치 계산 &amp; 발전소 현장 매칭</summary>
+        <div class="body">
+          <div class="subttl">실제 숫자 시뮬레이션</div>
+          <p class="calc">${fmt(s1.worked_example)}</p>
+          <div class="subttl">발전소 현장 설비 매칭 (345kV / 11kV / 480V)</div>
+          <p class="plant">${fmt(s1.plant_matching)}</p>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>2단계 · 22줄 답안 서술 뼈대 (69~73점 핵심)</summary>
+        <div class="body">
+          <ol class="skel">${skel}</ol>
+          <div class="kws">${kws}</div>
+          <div class="notes">${notes}</div>
+        </div>
+      </details>
+    </article>`;
+}).join('');
+const tryMath = () => {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  } else {
+    setTimeout(tryMath, 80);
+  }
+};
+tryMath();
+</script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>제141회 발송배전기술사 · 학습계획</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f6f1e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="PE141 학습">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<script src="_tools/sync.js"></script>
+<style>
+:root{--bg:#f6f1e8;--card:#fffdf9;--ink:#3a2e22;--sub:#6b5a48;--line:#e2d7c5;--g:#3f7d5c;--r:#b5532f;--b:#275d8a;--sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+main{max-width:760px;margin:0 auto;padding:14px 14px calc(env(safe-area-inset-bottom,0px) + 80px)}
+h1{font-size:22px;margin:6px 0 2px;line-height:1.3}
+h2{font-size:18px;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.sub{color:var(--sub);font-size:14px;margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.dday{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.dday .n{font-size:30px;font-weight:800;color:var(--r)}
+input[type=date],input[type=text],input[type=url],input[type=number],select,textarea{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink);max-width:100%}
+.bar{height:10px;background:#ece3d4;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);width:0;transition:width .25s ease}
+.wk{border-left:4px solid var(--line)}.wk.now{border-left-color:var(--r);background:#fff7f0}.wk.done{opacity:.72}
+.wk h3{font-size:16px;margin:0 0 2px}.wk .d{font-size:13px;color:var(--sub)}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer}
+label.ck input{margin-top:4px;width:20px;height:20px;flex:none;accent-color:var(--g)}
+details.th{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0}
+details.th>summary{padding:12px 14px;cursor:pointer;font-weight:700;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+details.th>summary::-webkit-details-marker{display:none}
+details.th>summary .p{font-weight:600;color:var(--g);font-size:13.5px;white-space:nowrap}
+.tb{padding:0 14px 12px}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;padding:8px 0;border-top:1px dashed var(--line);font-size:15px}
+.row a{color:var(--ink);text-decoration:none;border-bottom:1px dotted #cbbba4}
+.row a:hover{color:var(--b)}
+.row .q{font-size:12px;color:var(--sub);display:block}
+.row input{width:22px;height:22px;margin:0 6px;accent-color:var(--g)}
+.hd{display:grid;grid-template-columns:1fr auto auto;gap:6px;font-size:12px;color:var(--sub);padding-top:4px}
+.hd span:nth-child(n+2){width:34px;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;font:inherit;font-size:14.5px;font-weight:700;border:1.5px solid var(--g);background:var(--g);color:#fff;border-radius:9px;padding:9px 13px;min-height:42px;cursor:pointer;text-decoration:none}
+.btn.o{background:#fff;color:var(--g)}
+.btn.b{border-color:var(--b);background:var(--b);color:#fff}
+.btn.bo{border-color:var(--b);background:#fff;color:var(--b)}
+.btn.r{border-color:var(--r);background:var(--r);color:#fff}
+.btn.sm{font-size:13px;padding:6px 10px;min-height:36px}
+table.log{width:100%;border-collapse:collapse;font-size:14px}
+table.log td,table.log th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid2>*{min-width:0;width:100%}
+ul.pr{margin:6px 0;padding-left:20px}ul.pr li{margin:4px 0}
+.note{font-size:13px;color:var(--sub)}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--sub)}
+
+/* 상단 빠른 실행 & 동기화 UI */
+.top-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 10px}
+.top-tools .btn{flex:1 1 auto}
+.quiz-card{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-left:5px solid var(--b);background:#f5f9fc}
+.quiz-card.passed{border-left-color:var(--g);background:#f0f8f3}
+.quiz-badge{display:inline-block;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--r);color:#fff;margin-right:6px}
+.quiz-card.passed .quiz-badge{background:var(--g)}
+.sync-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px;background:#faf5ec;border:1px solid var(--line);border-radius:10px;margin:10px 0;font-size:13px}
+.sync-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#b0a392;margin-right:6px;vertical-align:middle}
+.sync-dot.ok{background:var(--g)}
+.sync-dot.syncing{background:#d38b27}
+.sync-dot.error{background:var(--r)}
+.sync-panel{display:none;border:1.5px solid #b9cfe0;background:#f7fafc;border-radius:12px;padding:14px;margin:10px 0}
+.sync-panel.open{display:block}
+.sync-panel h3{margin:0 0 6px;font-size:15.5px;color:var(--b)}
+.sync-panel input[type=url]{width:100%;margin:6px 0 8px}
+.sync-actions{display:flex;flex-wrap:wrap;gap:8px}
+
+@media (max-width:640px){
+  main{padding:10px 12px calc(env(safe-area-inset-bottom,0px) + 74px)}
+  h1{font-size:20px}
+  h2{font-size:17px;margin:22px 0 8px}
+  .card{padding:12px 12px}
+  .dday .n{font-size:26px}
+  .grid2{grid-template-columns:1fr}
+  .top-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .top-tools .btn.wide{grid-column:1 / -1}
+  .quiz-card{flex-direction:column;align-items:stretch}
+  .quiz-card .btn{width:100%}
+  .sync-actions{flex-direction:column}
+  .sync-actions .btn{width:100%}
+  details.th>summary{padding:12px 12px;font-size:15px}
+  .tb{padding:0 11px 11px}
+  .row{font-size:14.5px;padding:9px 0}
+  .kpi b{font-size:18px}
+}
+</style></head><body><main>
+<h1>제141회 발송배전기술사 · 학습계획</h1>
+<p class="sub">00번 · rev.7 (2026-12-06) · 맥북·아이패드·아이폰 실시간 동기화 + 1일 생존 퀴즈 지원</p>
+
+<div class="top-tools">
+  <a class="btn b" href="quiz.html">⚡ 1일 생존 퀴즈</a>
+  <a class="btn o" href="15_1교시_골격카드.html">🗂 1교시 골격카드</a>
+  <button type="button" class="btn bo wide" id="btnToggleSync">☁ 3대 기기 동기화 설정</button>
+</div>
+
+<div class="sync-bar">
+  <div><span class="sync-dot" id="syncDot"></span><span id="syncStatusText">상태 확인 중...</span></div>
+  <button type="button" class="btn o sm" id="btnSyncNow">↻ 지금 동기화</button>
+</div>
+
+<section class="sync-panel" id="syncPanel" aria-label="Google Sheets 동기화 설정">
+  <h3>☁ Google Sheets 3대 기기 실시간 동기화</h3>
+  <p class="note" style="margin:0 0 6px">Google Apps Script 웹앱 URL을 1회만 입력하면 맥북·아이패드·아이폰의 진도·손답안·1일 생존 퀴즈 기록이 자동으로 병합(최신 시각 우선)됩니다.</p>
+  <input type="url" id="syncUrlInput" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+  <div class="sync-actions">
+    <button type="button" class="btn b" id="btnSaveSyncUrl">URL 저장 및 동기화</button>
+    <button type="button" class="btn o" id="btnClearSyncUrl">연결 해제</button>
+  </div>
+  <p class="note" id="syncPanelMsg" style="margin:8px 0 0"></p>
+  <p class="note" style="margin:6px 0 0">💡 아이폰 단축어(유튜브 실행 시 강제 전환) 주소: <code>quiz.html?gate=1</code></p>
+</section>
+
+<div class="card quiz-card" id="quizSummaryCard">
+  <div>
+    <div><span class="quiz-badge" id="quizBadge">오늘 미완료</span><b id="quizCardTitle">오늘의 1일 생존 퀴즈</b></div>
+    <div class="note" id="quizCardSub">하루 생존 할당량을 완료하면 당일 통과가 기록됩니다.</div>
+  </div>
+  <a class="btn b" href="quiz.html?gate=1" id="quizLaunchBtn">지금 생존 퀴즈 풀기 →</a>
+</div>
+
+<div class="card dday"><div><div class="note">시험일 (큐넷 공고 후 입력)</div><input type="date" id="examDate"></div><div class="n" id="dn">D-?</div></div>
+<div class="card"><div style="display:flex;justify-content:space-between"><b>손답안 진도</b><span id="ptxt">0%</span></div><div class="bar"><i id="pbar"></i></div>
+<div class="kpi" style="margin-top:10px"><div><b id="k1">0</b><span>CORE 읽음</span></div><div><b id="k2">0</b><span>상자 손답안 1회</span></div><div><b id="k3">0</b><span>상자 손답안 2회</span></div></div></div>
+<h2>원칙 네 가지</h2>
+<div class="card"><ul class="pr">
+<li><b>출력 우선</b> — 평일 손답안 1편. 읽기만 한 날은 공부하지 않은 날로 칩니다.</li>
+<li><b>시간 재기</b> — 10점형 10분, 25점형 25분(1교시 100분 ÷ 10문, 2~4교시 100분 ÷ 4문). 처음 3주는 1.5배까지 허용.</li>
+<li><b>목차 → 백지</b> — 상자의 소문항이 곧 목차. 목차만 보고 백지에 재생, 빠진 곳만 빨간 펜.</li>
+<li><b>자료 동결 12/31</b> — 그 뒤로는 새 자료 없이 이미 있는 상자로만 반복합니다.</li></ul>
+<p class="note">현재 상태(2026-11-24 분석): 테마 1~8의 모범답안을 다 외우면 최근 10회 기준 외운 문항만으로 평균 약 35점, 나머지를 일반 지식으로 30%씩 쓰면 약 48점. 60점까지는 쓸 수 있는 문항 수를 늘리는 것(신규 테마)과 외운 답안을 시간 안에 70~85%로 쓰는 것(손답안) 두 가지가 필요합니다.</p></div>
+<h2>하루·한 주 리듬</h2>
+<div class="card"><ul class="pr">
+<li><b>평일 2시간</b> — 이동 중 15분: 그날 상자 목차 보기 → 저녁 40분: CORE 해당 부분 읽기 → 50분: 손답안 1편(시간 재기) → 15분: 모범답안 대조.</li>
+<li><b>토요일</b> — 25점형 2편 또는 교시 하나 100분 실전.</li>
+<li><b>일요일</b> — 지난 3주 상자 목차 백지 인출, 다음 주 상자 목차 미리 보기.</li></ul></div>
+<h2>주간 계획</h2>
+<div id="weeks"></div>
+<h2>테마별 진도</h2>
+<p class="note">제목을 누르면 해당 파일의 CORE·상자로 바로 갑니다. 손①·손②는 손답안 1회·2회입니다.</p>
+<div id="themes"></div>
+<h2>손답안 기록</h2>
+<div class="card"><div class="grid2"><input type="date" id="ld"><input type="text" id="lq" placeholder="문항 (예: 134-2-4)"></div>
+<div class="grid2" style="margin-top:8px"><input type="number" id="lm" placeholder="걸린 분" inputmode="numeric"><select id="ls"><option>A 목차·그림·식 다 씀</option><option>B 절반쯤</option><option>C 막힘</option></select></div>
+<button class="btn" id="addLog" style="margin-top:8px;width:100%">기록 추가</button>
+<p class="note" style="margin:8px 0 4px">최근 7일 <b id="lw">0</b>편 · 누적 <b id="la">0</b>편</p>
+<div style="overflow-x:auto"><table class="log"><thead><tr><th>날짜</th><th>문항</th><th>시간</th><th>자기평가</th><th></th></tr></thead><tbody id="logb"></tbody></table></div></div>
+<h2>기록 수동 백업 · 옮기기</h2>
+<div class="card"><p class="note" style="margin-top:0">Google Sheets 자동 동기화를 쓰지 않을 때도 [내보내기]로 전체 통합 기록(<code>pe141_sync_v2</code>)을 복사해 보관하거나 다른 기기로 옮길 수 있습니다.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn o" id="exp">내보내기(복사)</button><button class="btn o" id="imp">불러오기</button></div>
+<textarea id="io" rows="3" style="width:100%;margin-top:8px" placeholder="여기에 붙여 넣기"></textarea><p class="note" id="iomsg"></p></div>
+<details class="card"><summary><b>개정 이력</b></summary><ol class="note"><li><b>rev.7</b> 2026-12-06 · 3대 기기(맥북·아이패드·아이폰) Google Sheets 실시간 동기화(<code>pe141_sync_v2</code> 자동 마이그레이션), 1일 생존 퀴즈(<code>quiz.html</code>) 연동, PWA 홈 화면 설치(<code>manifest.json</code>) 및 모바일 390px 반응형 보강.</li><li><b>rev.6</b> 2026-11-25 · 테마 13(신재생·ESS·미래 계통, CORE 3개·상자 14개)과 테마 14(보호계전·변전·지중, CORE 3개·상자 18개) 추가. W7 = 테마 12·13, W8 = 테마 14 + 2회독 1~4, W9 = 2회독 5~14로 재배치. 전체 CORE 38개·상자 160개.</li><li><b>rev.5</b> 2026-11-25 · 테마 12(발전공학, CORE 4개·상자 19개) 추가. W7에 테마 12 1회독을 넣고 2회독을 W7(테마 1~2)·W8(3~8)·W9(9~12)로 재배치. 전체 CORE 32개·상자 128개.</li><li><b>rev.4</b> 2026-11-25 · 테마 9에 CORE C(운용·신뢰도) 반영(CORE 3개·상자 16개), 테마 10(송전선로, CORE 3개·상자 12개)과 테마 11(배전계통·전기품질, CORE 3개·상자 12개) 추가. W6 계획을 세 테마로 구체화. 전체 CORE 28개·상자 109개.</li><li><b>rev.3</b> 2026-11-25 · 테마 9(계통 안정도·전압·무효전력) 추가: CORE 2개·기출 상자 11개 체크, W5 계획에 반영.</li><li><b>rev.2</b> 2026-11-25 · 파일명을 00_학습계획.html로 바꾸고, 테마 5~8 파일 번호(05~08)에 맞춰 링크 수정.</li><li><b>rev.1</b> 2026-11-24 · 새로 만듦. 예전 05_120일_합격트래커(시험판, 10월 기준, 기록이 실제로 남지 않음)를 대신합니다. 테마 1~8 CORE 19개·기출 상자 69개 체크리스트, 11주 주간 계획(12/31 자료 동결), 손답안 기록, 기록 내보내기·불러오기.</li></ol></details>
+</main><script>
+const DATA={"themes": [{"file": "01_테마1_변압기_위치복원.html", "name": "테마 1 · 변압기", "cores": [["c-trf", "변압기 등가회로 · %Z · 전압변동률 · 결선", "CORE 01 · W01 · 먼저"], ["c-tloss", "변압기 손실과 최고효율 · 전일효율", "CORE 02 · W01 · 먼저"], ["c-para", "변압기 병렬운전", "CORE 03 · W02"], ["c-diff", "여자돌입전류와 비율차동보호", "CORE 04 · W02"]], "boxes": [["bk-123-4-6", "무부하·단락시험 → 변압기 정수·전압변동률", ""], ["bk-119-4-5", "전압변동률  증명", ""], ["bk-81-1-10", "2권선 변압기를 단권으로 결선할 때 용량 변화", ""], ["bk-122-1-10", "철손 = 동손일 때 최고효율 증명", ""], ["bk-122-4-4", "최고효율 부하와 전일효율 계산", ""], ["bk-101-1-5", "단상변압기 2대 병렬 — 부하분담", ""], ["bk-123-2-3", "여자돌입전류와 비율차동 오동작 방지대책", ""], ["bk-123-4-3", "변압기 명판·탭 → 비율차동 CT 결선과 탭 조정", ""]]}, {"file": "02_테마2_고장계산접지_위치복원.html", "name": "테마 2 · 고장계산·중성점 접지", "cores": [["c-fault", "고장계산 · 대칭좌표법과 %Z", "CORE 05 · W03 · 먼저"], ["c-ground", "중성점 접지방식 · 유효접지", "CORE 06 · W04 · 먼저"]], "boxes": [["bk-58", "불평형 3상 전류의 대칭분 전류 계산 (손풀기)", ""], ["bk-75-4-4", "무부하 발전기 1선 지락 — 지락전류와 건전상 전압 유도", ""], ["bk-125-4-2", "중성점 저항(Rn)접지 무부하 발전기 a상 지락(고장점 저항 RF) — 발전기 기본식", ""], ["bk-119-4-3", "b·c상 단락 — 고장전류와 각 상 전압", ""], ["bk-112-2-1", "발전기 2상 단락전류가 3상 단락전류의 86.6%인 이유", ""], ["bk-108-2-4", "고장 종류별 등가 정상 고장임피던스", ""], ["bk-75-4-3", "2회선 중 한 회선 중간 3상 단락 — 고장 중 전송전력", ""], ["bk-115-3-5", "22.9kV 배전계통 3상 단락·1선 지락(고장저항) — %Z법", ""], ["bk-99-4-5", "비접지 1선 지락 영상전압 산출식과 SGR 감도 저하", ""], ["bk-140-4-1", "유효접지 검토 — 1선 지락전류 ≥ 3상 단락전류 × 60% 증명, 비접지 중성점 전위상승 ≤ 상전압 × 85%의 목적", ""]]}, {"file": "03_테마3_동기발전기_위치복원.html", "name": "테마 3 · 동기발전기", "cores": [["c-syngen", "동기발전기 · 기전력·동기리액턴스·단락비·병렬운전", "CORE 07 · W05 · 먼저"], ["c-cap", "발전기 가능출력곡선 · 진상운전", "CORE 08 · W05 · 교정·보강판"]], "boxes": [["bk-71-1-4", "돌극기 로 내부기전력과 부하각", ""], ["bk-93-1-6", "동기발전기 일정 유효전력 운전 — 벡터도", ""], ["bk-125-2-2", "계통 병입 조건 · 동기검정 램프 · 크기 차와 위상 차", ""], ["qx-132-3-3", "발전기 가능출력곡선 — 정의, 운전영역·한계곡선, 출력한계 결정 요인", "25"], ["qx-134-2-1", "가능출력곡선과 출력한계 결정 요인", "25"], ["qx-136-2-3", "대용량 발전기 진상운전 시 고려 사항", "25"], ["qx-136-3-1", "발전기 비정상 운전 4종 — 계자상실·역전력·주파수·불평형", "25"]]}, {"file": "04_테마4_계통연계보호차단기_위치복원.html", "name": "테마 4 · 계통연계·보호·차단기", "cores": [["c-dg", "분산전원 계통연계 · 단독운전 방지와 계통연계 유지(FRT)", "CORE 09 · W06 · 먼저 · 교정·보강판"], ["c-prot", "배전선로 보호협조 · 선택차단과 후비보호, 퓨즈 보존과 희생", "CORE 10 · W08 · 먼저 · 교정·보강판"], ["c-breaker", "차단기 · TRV와 가혹 차단 현상, 제어회로(Trip-free·Anti-pumping)", "CORE 11 · W08 · 교정·보강판"]], "boxes": [["bk-116-3-1", "분산전원 연계 시 조류 방향·역률을 고려한 전압강하", ""], ["qx-137-2-6", "분산형 전원 분리·재병입·단독운전·FRT·계통지원기능", "25"], ["qx-131-1-10", "연계 위치·용량·역률에 따른 배전계통 전압변동", "10"], ["qx-136-3-4", "소문항 점검 — 감시·제어설비 / 분리·재병입 / 전기품질", "25"], ["qx-130-1-1", "22.9kV-y 배전 보호협조 방법 · 구간협조장치 · IEC-VI 장점", "10"], ["qx-137-3-6", "배전선로의 보호협조 장치", "25"], ["qx-138-1-12", "차단기의 영점추이현상 원인과 대책", "10"], ["qx-128-4-4", "변전소 차단기 개폐조작에 따른 가혹 차단 현상", "25"], ["qx-140-4-5", "차단기 제어회로 Trip Free · Anti-Pumping", "25"]]}, {"file": "05_테마5_주파수제어·조류.html", "name": "테마 5 · 주파수제어·조류", "cores": [["c-freq", "주파수·유효전력 제어 · 관성·조속기·AGC·경제급전", "CORE A · 테마 밖 1순위"], ["c-flow", "조류계산·최적조류 · 모선·G-S·N-R·OPF", "CORE B · 테마 밖 2순위"]], "boxes": [["qx-132-1-1", "주파수를 일정하게 유지할 필요성", "10"], ["qx-132-1-6", "속도조정률과 속도변동률", "10"], ["qx-136-4-3", "발전기·부하의 P-f 특성", "25"], ["qx-135-3-4", "주파수 제어방식·ELD 협조", "25"], ["qx-131-4-4", "연계 계통 주파수·조류 계산", "25"], ["qx-139-1-12", "FFC와 부하·주파수 변동", "10"], ["qx-134-1-1", "신뢰도 기준 주파수·전압", "10"], ["qx-134-1-2", "주파수 조정용 발전소", "10"], ["qx-137-1-2", "공급예비력과 운영예비력", "10"], ["qx-140-4-2", "전력망 관성", "25"], ["qx-132-1-12", "조류계산 목적·방법·모선", "10"], ["qx-139-4-6", "최적조류계산", "25"]]}, {"file": "06_테마6_HVDC직류송전.html", "name": "테마 6 · HVDC", "cores": [["c-hvdc", "HVDC 변환 원리 · LCC·VSC·SCR·블랙스타트", "CORE A · 테마 밖 고빈도"], ["c-acdc", "교류 vs 직류 · 손익분기·충전전류·해상풍력", "CORE B · 테마 밖 고빈도"]], "boxes": [["qx-135-1-2", "전류형 HVDC 구성도·주요 설비", "10"], ["qx-132-2-5", "HVDC 변환설비", "25"], ["qx-133-3-6", "500 kV HVDC: LCC·VSC, 원리, 전압제어, 국내 현황", "25"], ["qx-139-3-1", "HVDC: LCC·VSC, SCR ≥ 3, 블랙스타트", "25"], ["qx-134-3-4", "직류송전(HVDC)의 특징", "25"], ["qx-135-3-6", "직류·교류 송전 비교, 선로충전 장해", "25"], ["qx-140-4-6", "해상풍력 연계 HVAC·HVDC", "25"]]}, {"file": "07_테마7_풍력·신재생연계.html", "name": "테마 7 · 풍력·신재생 연계", "cores": [["c-wind", "풍력발전 · 출력식·제어·Type 1~4·DFIG·해상", "CORE A · 테마 밖 고빈도"], ["c-recon", "신재생 송전계통 연계 · FRT·무효전류·Q·P 제어·GFM·STATCOM", "CORE B · 테마 밖 고빈도"]], "boxes": [["qx-137-2-2", "풍력 이론 출력식·출력제어·4영역", "25"], ["qx-135-4-4", "풍력발전기 Type 1~4", "25"], ["qx-139-4-2", "PMSG와 DFIG 비교", "25"], ["qx-132-4-2", "해상풍력발전", "25"], ["qx-134-1-10", "풍력터빈 시설 조건 10가지", "10"], ["qx-138-3-6", "송전계통 연계기준: 연계유지·무효전력·유효전력 제어", "25"], ["qx-136-1-2", "순시전압 변동 계통연계 유지 기준", "10"], ["qx-140-3-1", "이용규정 연계기준: 고장 중 무효전류·유효전력 회복·무효전력 성능", "25"], ["qx-140-1-11", "그리드 포밍", "10"], ["qx-139-3-4", "STATCOM", "25"]]}, {"file": "08_테마8_접지.html", "name": "테마 8 · 접지", "cores": [["c-gdesign", "접지설계 · 허용 접촉·보폭전압, GPR, 메쉬전압, 61.8% 법칙", "CORE A · 테마 밖 고빈도"], ["c-gsys", "계통접지·접지 설비 · TN·TT·IT, 절연방식, 접지변압기, 케이블 시스", "CORE B · 테마 밖 고빈도"]], "boxes": [["qx-134-2-4", "Mesh 접지설계: 허용 보폭·접촉전압, GPR, 대책", "25"], ["qx-138-1-11", "전위강하법 61.8% 법칙 증명", "10"], ["qx-138-4-2", "KEC 계통접지 문자와 5가지 접지시스템", "25"], ["qx-139-3-2", "154 kV 지중케이블 시스 접지 이유·방식·SVL 결선", "25"], ["qx-138-3-5", "접지변압기(GTR) 종류", "25"], ["qx-131-3-5", "중성점 접지방식에 따른 변압기 절연방식 4가지", "25"]]}, {"file": "09_테마9_계통안정도·전압무효전력.html", "name": "테마 9 · 계통 안정도·전압·무효전력·운용", "cores": [["c-stab", "계통 안정도 · 동요방정식, 등면적법, 2기 계통, PSS·SSR, 전압 안정도", "CORE A · 테마 밖 고빈도"], ["c-vq", "전압·무효전력 · ΔV ≈ XQ/V, 공급원, STATCOM, FACTS·TCSC, 리액터, 콘덴서", "CORE B · 테마 밖 고빈도"], ["c-ops", "계통 운용·신뢰도 · 사고파급, 안전도제어·EMS, SAIFI·SAIDI, 부하 모델, 경제 운용", "CORE C · 테마 밖 고빈도"]], "boxes": [["qx-134-3-2", "과도안정도 향상대책", "25"], ["qx-139-2-6", "전압안정도 P-V 유도·I-V·Q-V·대책", "25"], ["qx-138-4-6", "2기 계통 운동방정식 유도", "25"], ["qx-135-3-5", "SSR과 PSS", "25"], ["qx-132-1-8", "무효전력과 전압의 관계(벡터도)", "10"], ["qx-131-1-13", "조상설비 용량 계산(전력원선도)", "10"], ["qx-132-3-1", "무효전력 공급원 종류별 특징", "25"], ["qx-137-2-5", "FACTS 도입 배경·종류", "25"], ["qx-140-3-5", "리액터 종류와 용도", "25"], ["qx-137-4-6", "전력용 콘덴서 개폐·보호", "25"], ["qx-139-4-5", "병렬 콘덴서 역률 개선", "25"], ["qx-131-4-3", "대용량 전원 탈락 현상·파급 대책", "25"], ["qx-140-4-4", "안전도제어(Security Control)", "25"], ["qx-133-3-4", "SAIFI·SAIDI, 순간정전 대책", "25"], ["qx-136-2-4", "부하 모델의 종류", "25"], ["qx-131-2-6", "경제 운영·등증분·협조 방정식", "25"]]}, {"file": "10_테마10_송전선로.html", "name": "테마 10 · 송전선로", "cores": [["c-line", "선로정수·진행파·SIL · 인덕턴스, 실효저항, 반사·투과, 고유부하", "CORE A · 테마 밖 고빈도"], ["c-cap", "송전용량·전력원선도 · 세 한계, 개략 계산, 원선도, 4단자 조상 계산", "CORE B · 테마 밖 고빈도"], ["c-env", "선로 설비·장해 · 코로나, 전선 진동, 이도, 유도장해, 굵기·기초·매설지선·부식", "CORE C · 테마 밖 고빈도"]], "boxes": [["qx-138-4-3", "3상 선로 인덕턴스", "25"], ["qx-137-3-2", "진행파 반사와 투과", "25"], ["qx-140-1-1", "SIL과 운전 상태", "10"], ["qx-140-2-2", "송전용량 정의·요인·평가", "25"], ["qx-131-4-5", "전력원선도", "25"], ["qx-137-4-3", "4단자 정수 조상설비 계산", "25"], ["qx-132-2-6", "정전유도·전자유도", "25"], ["qx-138-2-3", "전선 진동과 방진대책", "25"], ["qx-140-3-3", "이도 측정(사이도·수평이도)", "25"], ["qx-132-1-5", "코로나 임계전압", "10"], ["qx-138-1-5", "전선 굵기 결정", "10"], ["qx-134-1-6", "철탑기초·매설지선·부식", "10"]]}, {"file": "11_테마11_배전계통·전기품질.html", "name": "테마 11 · 배전계통·전기품질", "cores": [["c-dcfg", "배전계통 구성·운영 · 수지상·루프·네트워크, 분할·연계, 개폐장치, DAS·ADMS", "CORE A · 테마 밖 고빈도"], ["c-dload", "부하 특성·손실·전압 · 수용률·부하율·손실계수, 분산손실계수, LDC, 중성선 단선", "CORE B · 테마 밖 고빈도"], ["c-pq", "전력품질 · 플리커, 고조파, 전압 불평형률, 전압 과·저 영향", "CORE C · 테마 밖 고빈도"]], "boxes": [["qx-139-2-2", "고압 배전계통 구성·지중 방식", "25"], ["qx-134-4-6", "배전선로 개폐장치", "25"], ["qx-134-1-13", "분할·연계와 3분할 3연계", "10"], ["qx-138-3-2", "ADMS vs DAS", "25"], ["qx-140-1-9", "수용률·부등률·부하율", "10"], ["qx-131-3-6", "손실계수·분산손실계수 계산", "25"], ["qx-132-4-4", "LDC 방식", "25"], ["qx-136-2-1", "불평형률·중성선 단선 계산", "25"], ["qx-137-4-5", "송배전 손실", "25"], ["qx-134-3-5", "플리커·고조파 원인·대책", "25"], ["qx-135-1-5", "전압 불평형률", "10"], ["qx-139-1-13", "전압 과·저 영향", "10"]]}, {"file": "12_테마12_발전공학.html", "name": "테마 12 · 발전공학", "cores": [["c-steam", "기력발전 · 랭킨, 과열·재열·재생, 증기터빈, 환경설비, 정지 방식", "CORE A · 테마 밖 고빈도"], ["c-gt", "가스터빈·복합·열병합 · 브레이턴, HRSG, LNG, 열병합", "CORE B · 테마 밖 고빈도"], ["c-nuc", "원자력 · PWR·BWR, 냉각재·감속재, SMR, 고속증식로, 해체", "CORE C · 테마 밖 고빈도"], ["c-hydro", "수력·양수·발전기 · 토리첼리, 비속도, 캐비테이션, 가변속 양수, 조력, 수차·터빈발전기", "CORE D · 테마 밖 고빈도"]], "boxes": [["qx-137-1-5", "랭킨사이클", "25"], ["qx-135-1-11", "증기터빈 분류", "10"], ["qx-139-2-5", "석탄화력 환경설비", "25"], ["qx-139-1-1", "화력발전기 정지방식", "10"], ["qx-137-3-1", "복합발전", "25"], ["qx-138-3-1", "가스터빈", "25"], ["qx-133-2-2", "LNG 발전 특징", "25"], ["qx-135-1-12", "PWR vs BWR", "10"], ["qx-131-1-5", "냉각재(·감속재)", "10"], ["qx-137-3-3", "SMR", "25"], ["qx-136-2-5", "고속증식로·전환비·반감기", "25"], ["qx-139-1-4", "원전 해체", "25"], ["qx-131-4-1", "수차 비속도 유도", "25"], ["qx-131-1-4", "토리첼리 계산", "10"], ["qx-135-1-9", "캐비테이션·토마계수", "10"], ["qx-134-3-1", "무구속·최대·무부하속도", "25"], ["qx-140-2-6", "가변속 양수", "25"], ["qx-140-1-3", "조력발전", "10"], ["qx-133-1-2", "수차발전기 vs 터빈발전기", "10"]]}, {"file": "13_테마13_신재생·ESS·미래계통.html", "name": "테마 13 · 신재생·ESS·미래 계통", "cores": [["c-ess", "에너지 저장 · 단·중·장주기, SMES·BESS·CAES, ESS 화재, 발전제약완화", "CORE A · 테마 밖 고빈도"], ["c-res", "신재생 발전원 · 태양광 설계, 연료전지, 지열, 열전, 초전도", "CORE B · 테마 밖 고빈도"], ["c-grid", "미래 계통·제도 · VPP, NWA, 재생 입찰, 수급계획, 전력망 특별법, DR, 데이터센터", "CORE C · 테마 밖 고빈도"]], "boxes": [["qx-132-3-2", "저장 기술 5종", "25"], ["qx-134-4-2", "ESS 화재 원인·대책", "25"], ["qx-135-3-2", "발전제약완화 ESS", "25"], ["qx-137-4-2", "태양광 설계(직·병렬)", "25"], ["qx-134-2-5", "연료전지", "25"], ["qx-136-1-6", "지열발전", "10"], ["qx-135-4-5", "열전발전", "25"], ["qx-131-2-2", "초전도 특성·응용", "25"], ["qx-140-3-2", "VPP", "25"], ["qx-140-2-1", "NWA", "25"], ["qx-139-4-1", "재생에너지 입찰제도", "25"], ["qx-135-2-2", "10차 수급계획 재생 편중", "25"], ["qx-132-2-2", "부하관리·직접부하제어", "25"], ["qx-140-2-5", "AI 데이터센터", "25"]]}, {"file": "14_테마14_보호계전·변전·지중케이블.html", "name": "테마 14 · 보호계전·변전설비·지중케이블", "cores": [["c-prot", "보호계전 · 거리계전기, 345 kV 선로 보호, 발전기 보호, CT, 전동기", "CORE A · 테마 밖 고빈도"], ["c-sub", "변전설비 · 1.5CB, GIS·SF6, 변압기 냉각·보호·진단, 피뢰기, 콘덴서, 철공진", "CORE B · 테마 밖 고빈도"], ["c-cable", "지중케이블 · 열화·활선 진단, VLF, 펄스 레이더, 전식, 스네이크·잼, 손실", "CORE C · 테마 밖 고빈도"]], "boxes": [["qx-135-4-2", "거리계전기(계산 포함)", "25"], ["qx-140-1-13", "345 kV 선로 보호", "10"], ["qx-140-2-4", "발전기 보호계전기", "25"], ["qx-139-3-6", "CT 부담·과전류정수·강도", "10"], ["qx-132-1-13", "고압 유도전동기 보호", "10"], ["qx-140-1-7", "1.5 차단방식", "10"], ["qx-132-2-1", "변전소 환경·GIS·SF6", "25"], ["qx-135-4-3", "변압기 냉각 IEC/ANSI", "25"], ["qx-138-3-4", "변압기 기계적 보호", "25"], ["qx-140-3-6", "변압기 절연 진단", "25"], ["qx-140-4-3", "용도별 피뢰기", "25"], ["qx-138-1-7", "콘덴서 부속기기", "10"], ["qx-134-1-7", "철공진", "10"], ["qx-132-1-2", "서지흡수기", "10"], ["qx-132-3-6", "케이블 열화·활선 진단", "25"], ["qx-133-2-5", "전식·전기방식", "25"], ["qx-134-1-11", "스네이크 포설·잼 레이쇼", "10"], ["qx-136-1-9", "케이블 손실", "10"]]}], "weeks": [{"id": "W1", "s": "2026-11-23", "e": "2026-11-29", "t": "테마 1 · 변압기", "items": ["테마 1 CORE 01~04 읽고 STEP 4 내 말로 설명", "테마 1 상자 8개 중 4개 손답안", "일: 이번 주 상자 목차 백지 인출"]}, {"id": "W2", "s": "2026-11-30", "e": "2026-12-06", "t": "테마 2 · 고장계산·중성점 접지 + 테마 8 · 접지", "items": ["CORE 05·06, 테마 8 CORE A·B 읽기", "테마 2 계산 상자(대칭좌표·1선 지락) 3개 손으로 풀기", "테마 8 상자 3개 손답안", "일: 테마 1~2 누적 백지 인출"]}, {"id": "W3", "s": "2026-12-07", "e": "2026-12-13", "t": "테마 3 · 동기발전기 + 테마 4 · 계통연계·보호·차단기", "items": ["CORE 07~11 읽기", "테마 3 상자 4개, 테마 4 상자 4개 손답안", "토: 25점형 2편 실전 시간(각 25분)"]}, {"id": "W4", "s": "2026-12-14", "e": "2026-12-20", "t": "테마 5 · 주파수·조류 + 테마 6 · HVDC", "items": ["테마 5·6 CORE 4개 읽기", "10점형 상자 6개를 10분씩 손답안", "토: 실전 1교시 100분(최근 회차 1교시)"]}, {"id": "W5", "s": "2026-12-21", "e": "2026-12-27", "t": "테마 7 · 풍력·신재생 연계 + 테마 9 · 계통 안정도·전압·무효전력", "items": ["테마 7 CORE A·B 읽기, 상자 4개 손답안", "테마 9 CORE A(안정도)·B(전압·무효전력) 읽기, 상자 5개 손답안", "일: 테마 1~9 누적 백지 인출"]}, {"id": "W6", "s": "2026-12-28", "e": "2027-01-03", "t": "테마 9 CORE C + 테마 10 송전선로 + 테마 11 배전 + 자료 동결", "items": ["테마 9 CORE C(운용·신뢰도) 읽기, 상자 5개 손답안", "테마 10 CORE A~C 읽기, 상자 6개 손답안(137-4-3 계산 필수)", "테마 11 CORE A~C 읽기, 상자 6개 손답안(131-3-6·136-2-1 계산 필수)", "12/31 자료 동결: 이후 새 자료 없이 손답안만", "토: 실전 2교시 100분"]}, {"id": "W7", "s": "2027-01-04", "e": "2027-01-10", "t": "테마 12 · 발전공학 + 테마 13 · 신재생·ESS·미래 계통", "items": ["테마 12 CORE A~D 읽기(실무 영역이라 빠르게), 상자 10개 손답안(131-4-1 유도·131-1-4 계산 필수)", "테마 13 CORE A~C 읽기, 상자 7개 손답안(137-4-2 직렬 수 계산 필수)", "토: 실전 3교시 100분"]}, {"id": "W8", "s": "2027-01-11", "e": "2027-01-17", "t": "테마 14 · 보호계전·변전·지중 + 2회독 테마 1~4", "items": ["테마 14 CORE A~C 읽기, 상자 9개 손답안(135-4-2 Z<sub>r</sub> 계산 필수)", "테마 1~4 상자 목차만 보고 백지 재생 → 빠진 곳 빨간 펜", "토: 실전 4교시 100분"]}, {"id": "W9", "s": "2027-01-18", "e": "2027-01-24", "t": "2회독 · 테마 5~14 + 1교시 골격", "items": ["테마 5~14 상자 목차 재생(하루 2테마)", "1교시형 짧은 주제 골격(정의·그림·특징 3줄) 반복", "토: 실전 1·2교시 연속"]}, {"id": "W10", "s": "2027-01-25", "e": "2027-01-31", "t": "실전 주간", "items": ["교시별 100분 2회 이상", "틀린 목차만 모아 백지 인출", "채점표 ★ 항목만 다시 보기"]}, {"id": "W11", "s": "2027-02-01", "e": "2027-02-07", "t": "마무리", "items": ["채점표 ★만 훑기", "컨디션·시간 배분(10점형 10분·25점형 25분) 점검", "시험"]}]};
+let S = PE141Sync.read();
+function save(){ S = PE141Sync.save(S, { silent: true }); }
+const $=s=>document.querySelector(s);
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function today(){const d=new Date();d.setHours(0,0,0,0);return d}
+function pd(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function renderQuizCard(){
+  const card=$('#quizSummaryCard'), badge=$('#quizBadge'), title=$('#quizCardTitle'), sub=$('#quizCardSub'), btn=$('#quizLaunchBtn');
+  const rec=PE141Sync.getTodayRecord(S);
+  const passed=PE141Sync.isTodayPassed(S);
+  const totalDays=Object.keys(S.dailyDone||{}).filter(k=>S.dailyDone[k]&&S.dailyDone[k].passed).length;
+  card.classList.toggle('passed', passed);
+  if(passed){
+    badge.textContent='오늘 통과 ✓';
+    title.textContent='오늘 1일 생존 퀴즈 완료 ('+(rec&&rec.correct!==undefined?rec.correct+'/'+(rec.total||3)+' 정답':'PASS')+')';
+    sub.textContent='누적 생존일 '+totalDays+'일 · 추가 문제를 더 풀거나 본 학습으로 바로 이어가세요.';
+    btn.textContent='퀴즈 결과·추가 연습 →';
+    btn.href='quiz.html';
+  }else{
+    badge.textContent='오늘 미완료';
+    title.textContent='오늘의 1일 생존 퀴즈';
+    sub.textContent='누적 생존일 '+totalDays+'일 · 하루 생존 할당량을 완료하면 당일 통과가 기록됩니다.';
+    btn.textContent='지금 생존 퀴즈 풀기 →';
+    btn.href='quiz.html?gate=1';
+  }
+}
+function renderD(){const el=$('#examDate');el.value=S.exam||'';const n=$('#dn');
+ if(S.exam){const diff=Math.round((pd(S.exam)-today())/864e5);n.textContent=diff>0?'D-'+diff:(diff==0?'D-DAY':'시험 끝');}else n.textContent='D-?';}
+function renderWeeks(){const t=today();let h='';
+ DATA.weeks.forEach(w=>{const s=pd(w.s),e=pd(w.e);const now=t>=s&&t<=e;const past=t>e;
+  const items=w.items.map((it,i)=>{const k='w:'+w.id+':'+i;return `<label class="ck"><input type="checkbox" data-k="${k}" ${S.ck[k]?'checked':''}><span>${esc(it)}</span></label>`}).join('');
+  h+=`<div class="card wk ${now?'now':''} ${past?'done':''}" id="${w.id}"><h3>${w.id} · ${esc(w.t)}${now?' <span style="color:var(--r);font-size:13px">← 이번 주</span>':''}</h3><div class="d">${w.s.slice(5).replace('-','/')} ~ ${w.e.slice(5).replace('-','/')}</div>${items}</div>`});
+ $('#weeks').innerHTML=h;}
+function renderThemes(){let h='';let tot=0,d1=0,d2=0,cr=0,crd=0;
+ DATA.themes.forEach((th,ti)=>{let rows='';let a=0,b=0;
+  th.cores.forEach(c=>{const k='c:'+th.file+'#'+c[0];cr++;if(S.ck[k])crd++;
+   rows+=`<div class="row"><span><a href="${encodeURI(th.file)}#${c[0]}">${esc(c[1])}</a><span class="q">${esc(c[2].replace(/ · W\d+/,''))}</span></span><input type="checkbox" data-k="${k}" ${S.ck[k]?'checked':''} aria-label="읽음"><span style="width:34px"></span></div>`});
+  rows+='<div class="hd"><span>기출 상자 (모범답안)</span><span>손①</span><span>손②</span></div>';
+  th.boxes.forEach(bx=>{const k1='b1:'+bx[0],k2='b2:'+bx[0];tot++;if(S.ck[k1]){d1++;a++}if(S.ck[k2]){d2++;b++}
+   const q=bx[0].replace(/^(bk|qx)-/,'');
+   rows+=`<div class="row"><span><a href="${encodeURI(th.file)}#${bx[0]}">${esc(bx[1])}</a><span class="q">${q}${bx[2]?' · '+bx[2]+'점':''}</span></span><input type="checkbox" data-k="${k1}" ${S.ck[k1]?'checked':''} aria-label="손답안 1회"><input type="checkbox" data-k="${k2}" ${S.ck[k2]?'checked':''} aria-label="손답안 2회"></div>`});
+  const open=S.open&&S.open[ti]?'open':'';
+  h+=`<details class="th" data-ti="${ti}" ${open}><summary><span>${esc(th.name)}</span><span class="p">손① ${a}/${th.boxes.length} · 손② ${b}</span></summary><div class="tb"><div class="hd"><span>CORE 개념 페이지</span><span>읽음</span><span></span></div>${rows}<div class="note" style="margin-top:6px"><a href="${encodeURI(th.file)}">파일 열기 → ${esc(th.file)}</a></div></div></details>`});
+ $('#themes').innerHTML=h;
+ const p=tot?Math.round((d1+d2)/(2*tot)*100):0;$('#pbar').style.width=p+'%';
+ $('#k1').textContent=crd+'/'+cr;$('#k2').textContent=d1+'/'+tot;$('#k3').textContent=d2+'/'+tot;$('#ptxt').textContent=p+'%';
+ document.querySelectorAll('details.th').forEach(d=>d.addEventListener('toggle',()=>{S.open=S.open||{};S.open[d.dataset.ti]=d.open;save()}));}
+function renderLog(){const L=S.log.slice().reverse();let h='';
+ L.forEach((r,i)=>{h+=`<tr><td>${esc(r.d.slice(5))}</td><td>${esc(r.q)}</td><td>${esc(r.m)}분</td><td>${esc(r.s)}</td><td><button class="btn o sm" style="padding:2px 8px;min-height:30px" data-del="${S.log.length-1-i}">×</button></td></tr>`});
+ $('#logb').innerHTML=h||'<tr><td colspan="5" class="note">아직 기록이 없습니다.</td></tr>';
+ const wk=S.log.filter(r=>{const d=pd(r.d);return (today()-d)/864e5<7}).length;$('#lw').textContent=wk;$('#la').textContent=S.log.length;}
+function stats(){let tot=0,d1=0,d2=0,cr=0,crd=0;DATA.themes.forEach((th,ti)=>{let a=0,b=0;th.cores.forEach(c=>{cr++;if(S.ck['c:'+th.file+'#'+c[0]])crd++});th.boxes.forEach(bx=>{tot++;if(S.ck['b1:'+bx[0]]){d1++;a++}if(S.ck['b2:'+bx[0]]){d2++;b++}});const el=document.querySelector('details.th[data-ti="'+ti+'"] .p');if(el)el.textContent='손① '+a+'/'+th.boxes.length+' · 손② '+b});
+ const p=tot?Math.round((d1+d2)/(2*tot)*100):0;$('#pbar').style.width=p+'%';$('#k1').textContent=crd+'/'+cr;$('#k2').textContent=d1+'/'+tot;$('#k3').textContent=d2+'/'+tot;$('#ptxt').textContent=p+'%';}
+
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){S.ck[k]=e.target.checked;save();stats()}});
+document.addEventListener('click',e=>{const d=e.target.dataset&&e.target.dataset.del;if(d!==undefined){S.log.splice(+d,1);save();renderLog()}});
+$('#examDate').addEventListener('change',e=>{S.exam=e.target.value;save();renderD()});
+$('#addLog').addEventListener('click',()=>{const q=$('#lq').value.trim();if(!q)return;S.log.push({d:$('#ld').value||PE141Sync.getTodayKey(),q,m:$('#lm').value||'',s:$('#ls').value});save();$('#lq').value='';renderLog()});
+$('#exp').addEventListener('click',()=>{$('#io').value=PE141Sync.exportJson();$('#io').select();try{document.execCommand('copy');$('#iomsg').textContent='복사했습니다. 메모 앱 등에 붙여 두세요.'}catch(e){$('#iomsg').textContent='아래 글을 길게 눌러 복사하세요.'}});
+$('#imp').addEventListener('click',()=>{try{if(!confirm('이 기기의 기록을 붙여 넣은 기록으로 바꿀까요?'))return;S=PE141Sync.importJson($('#io').value);init();$('#iomsg').textContent='불러왔습니다.'}catch(e){$('#iomsg').textContent='형식이 맞지 않습니다.'}});
+
+// 동기화 UI 이벤트
+$('#btnToggleSync').addEventListener('click',()=>{
+  const p=$('#syncPanel');
+  p.classList.toggle('open');
+  if(p.classList.contains('open')){ $('#syncUrlInput').value=PE141Sync.getUrl(); }
+});
+$('#btnSaveSyncUrl').addEventListener('click',()=>{
+  const url=$('#syncUrlInput').value.trim();
+  if(!url){ $('#syncPanelMsg').textContent='Google Apps Script 웹앱 URL을 입력해 주세요.'; return; }
+  PE141Sync.setUrl(url);
+  $('#syncPanelMsg').textContent='저장 완료! Google Sheets와 동기화 중...';
+  PE141Sync.syncNow().then(res=>{
+    $('#syncPanelMsg').textContent=res.ok?'동기화 성공! 이제 맥북·아이패드·아이폰에서 자동 연동됩니다.':'연결 실패: URL과 배포 권한(모든 사용자)을 확인해 주세요.';
+  });
+});
+$('#btnClearSyncUrl').addEventListener('click',()=>{
+  PE141Sync.setUrl('');
+  $('#syncUrlInput').value='';
+  $('#syncPanelMsg').textContent='동기화 URL을 해제했습니다. (로컬 기록은 안전하게 유지됩니다)';
+});
+$('#btnSyncNow').addEventListener('click',()=>{
+  if(!PE141Sync.getUrl()){
+    $('#syncPanel').classList.add('open');
+    $('#syncPanelMsg').textContent='먼저 Google Apps Script 웹앱 URL을 입력해 주세요.';
+    return;
+  }
+  PE141Sync.syncNow();
+});
+
+PE141Sync.onStatus(st=>{
+  const dot=$('#syncDot'), txt=$('#syncStatusText');
+  dot.className='sync-dot '+(st.state==='ok'?'ok':st.state==='syncing'?'syncing':st.state==='error'?'error':'');
+  txt.textContent=st.message||'로컬 저장 중';
+});
+PE141Sync.onUpdate(newState=>{
+  S=newState;
+  init();
+});
+
+function init(){
+  $('#ld').value=PE141Sync.getTodayKey();
+  renderQuizCard();
+  renderD();
+  renderWeeks();
+  renderThemes();
+  renderLog();
+}
+init();
+if(PE141Sync.getUrl()){ PE141Sync.syncNow(); }
+</script></body></html>

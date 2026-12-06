@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>테마 1 · 변압기 (Gemini ver.)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  --bg:#f6f1e8; --card:#fffdf9; --ink:#2e241b; --sub:#6b5a48;
+  --line:#e2d7c5; --g:#2f6f4e; --r:#b54a2a; --b:#275d8a;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.72;
+  -webkit-text-size-adjust:100%;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+main { max-width:740px; margin:0 auto; padding:18px 16px 80px; }
+header { margin-bottom:16px; }
+header .tag { display:inline-block; font-size:12px; font-weight:800; color:#fff; background:var(--b); padding:2px 8px; border-radius:6px; margin-bottom:6px; }
+header h1 { font-size:22px; margin:0 0 4px; line-height:1.3; }
+header p { margin:0; font-size:13.5px; color:var(--sub); }
+.card {
+  background:var(--card); border:1px solid var(--line);
+  border-radius:14px; padding:18px 16px; margin:16px 0;
+  box-shadow:0 1px 3px rgba(58,46,34,.05);
+}
+.meta { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; align-items:center; }
+.badge { font-size:12px; font-weight:700; padding:3px 8px; border-radius:6px; }
+.badge.core { background:#eaf3ee; color:var(--g); }
+.badge.box { background:#f3ece1; color:var(--sub); }
+.card h2 { font-size:18px; margin:4px 0 12px; line-height:1.45; }
+.intent {
+  background:#fff6ef; border-left:4px solid var(--r);
+  border-radius:0 10px 10px 0; padding:10px 13px; margin-bottom:12px;
+}
+.intent .lbl { font-size:12.5px; font-weight:800; color:var(--r); margin-bottom:3px; }
+.intent p { margin:0; font-size:14.5px; }
+details.sec {
+  border:1px solid var(--line); border-radius:10px;
+  margin:10px 0; background:#fff; overflow:hidden;
+}
+details.sec summary {
+  padding:11px 14px; font-weight:700; font-size:15px;
+  cursor:pointer; list-style:none; background:#faf6ef;
+  display:flex; justify-content:space-between; align-items:center;
+}
+details.sec summary::-webkit-details-marker { display:none; }
+details.sec summary::after { content:"＋"; color:var(--sub); font-weight:700; }
+details.sec[open] summary::after { content:"－"; }
+.body { padding:13px 15px; font-size:15px; }
+.body p { margin:0 0 10px; }
+.subttl { font-size:13px; font-weight:800; color:var(--g); margin:12px 0 6px; }
+.subttl:first-child { margin-top:0; }
+ol.steps, ol.skel { margin:0 0 8px; padding-left:22px; }
+ol.steps li, ol.skel li { margin:8px 0; }
+.katex-display { overflow-x:auto; overflow-y:hidden; padding:6px 0; margin:6px 0 !important; }
+.calc {
+  background:#f4f8fb; border-left:3px solid var(--b);
+  padding:10px 12px; border-radius:0 8px 8px 0; font-size:14.5px;
+}
+.plant {
+  background:#f2f8f4; border-left:3px solid var(--g);
+  padding:10px 12px; border-radius:0 8px 8px 0; font-size:14.5px;
+}
+.kws { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+.kw {
+  background:#3a2e22; color:#fffdf9; font-size:12.5px;
+  font-weight:600; padding:3px 9px; border-radius:999px;
+}
+.shn {
+  font-size:13.5px; color:#5a3a1b; background:#fdf5e6;
+  border:1px dashed #d8b98a; border-radius:8px;
+  padding:7px 10px; margin-top:6px;
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="tag">Gemini ver.</span>
+    <h1>테마 1 · 변압기</h1>
+    <p>69~73점 안정 합격용 세로 스크롤 서술 훈련판 (KaTeX 수식 무손실 적용)</p>
+  </header>
+  <div id="app"></div>
+</main>
+<script type="application/json" id="core-labels">{"c-trf": "CORE 01 · 변압기 등가회로·%Z·전압변동률·단권", "c-tloss": "CORE 02 · 변압기 손실·최고효율·전일효율", "c-para": "CORE 03 · 변압기 병렬운전", "c-diff": "CORE 04 · 여자돌입전류·비율차동보호(87T)", "c-fault": "CORE 05 · 고장계산·대칭좌표법·%Z", "c-ground": "CORE 06 · 중성점 접지방식·유효접지", "c-syngen": "CORE 07 · 동기발전기·단락비·병렬운전", "c-cap": "CORE 08 · 가능출력곡선·진상운전 / 송전용량·전력원선도", "c-dg": "CORE 09 · 분산전원 계통연계·FRT", "c-prot": "CORE 10/A · 보호계전·배전 보호협조·거리계전기", "c-breaker": "CORE 11 · 차단기·TRV·가혹차단·제어회로", "c-freq": "CORE A · 주파수·유효전력 제어·관성", "c-flow": "CORE B · 조류계산·최적조류(OPF)", "c-hvdc": "CORE A · HVDC 변환 원리(LCC·VSC·SCR)", "c-acdc": "CORE B · HVAC vs HVDC·충전장해·해상풍력", "c-wind": "CORE A · 풍력발전·출력제어·Type 1~4", "c-recon": "CORE B · 신재생 송전연계·FRT·GFM·STATCOM", "c-gdesign": "CORE A · 접지설계(Mesh·61.8% 법칙)", "c-gsys": "CORE B · 계통접지·케이블 시스·GTR·변압기 절연", "c-stab": "CORE A · 계통안정도·동요방정식·등면적법·PSS·SSR", "c-vq": "CORE B · 전압·무효전력·P-V/Q-V·FACTS", "c-ops": "CORE C · 안전도제어·SPS·SAIFI/SAIDI·경제운용", "c-line": "CORE A · 선로정수·진행파·SIL", "c-env": "CORE C · 유도장해·전선진동·이도·코로나", "c-dcfg": "CORE A · 배전계통 구성·3분할3연계·ADMS", "c-dload": "CORE B · 부하계수·손실계수·LDC·중성선 단선", "c-pq": "CORE C · 전력품질(플리커·고조파·불평형)", "c-steam": "CORE A · 기력발전(랭킨·재열·재생·환경설비)", "c-gt": "CORE B · 가스터빈·복합발전(CCPP)·HRSG", "c-nuc": "CORE C · 원자력(PWR/BWR·SMR·고속증식로·해체)", "c-hydro": "CORE D · 수력·비속도·캐비테이션·가변속 양수", "c-ess": "CORE A · 에너지저장(ESS)·열폭주·발전제약완화", "c-res": "CORE B · 태양광 직병렬·연료전지·초전도", "c-grid": "CORE C · VPP·NWA·재생입찰·AI 데이터센터", "c-sub": "CORE B · 변전설비(1.5CB·GIS·DGA·피뢰기·철공진)", "c-cable": "CORE C · 지중케이블(열화진단·전식·잼레이쇼·손실)"}</script>
+<script type="application/json" id="pack-data">{"schema_version": "1.2", "math_format": "latex", "version_tag": "Gemini ver.", "theme_id": "01", "theme_file": "01_테마1_변압기_위치복원.html", "theme_name": "테마 1 · 변압기", "target_score": "69~73점 안정 합격용 서술 훈련팩", "updated_at": "2026-12-06", "items": [{"id": "T01-C01-Q1", "core_id": "c-trf", "linked_boxes": ["bk-123-4-6", "bk-119-4-5", "bk-81-1-10"], "question": "변압기 무부하시험·단락시험에서 왜 정격전압(저압측)·정격전류(고압측)를 각각 인가하며, 전압변동률 근사식($\\varepsilon \\approx p\\cos\\theta + q\\sin\\theta$)이 유도되는 과정과 단권변압기 용량 증대 원리는?", "exam_intent": "123회 4-6, 119회 4-5, 81회 1-10 대표 기출을 관통하는 핵심입니다. 시험 시 전원 인가 측을 바꾸는 실무 이유(안전·계측기 정격), 벡터도에서 전압변동률 근사식(2차항 포함 여부)을 유도하는 과정, 그리고 단권변압기가 '직접 전도(도전) + 전자유도'로 부하용량이 커지는 공식을 정확히 서술하는지 평가합니다.", "stage1_understanding": {"intuition": "변압기 시험은 **철손과 동손을 분리 측정**하는 작업입니다. 무부하시험은 2차를 열어 전류가 거의 안 흐르므로 동손 $\\approx 0$, 오직 철심 자속을 만드는 **철손($P_i$)**만 측정되며, 고압에 정격전압을 걸기 위험하므로 안전한 **저압측에 정격전압**을 겁니다. 반대로 단락시험은 2차를 단락해 $5\\sim 15\\%$의 낮은 임피던스 전압($V_s$)만으로 정격전류가 흐르므로 철손 $\\approx 0$, 오직 **동손($P_c$)**과 $\\%Z$만 측정되며, 전류가 작아 계측하기 편한 **고압측에 정격전류**를 흘립니다.", "derivation_steps": ["무부하시험(저압측 정격전압 $V_0$, 고압측 개방): $P_0 \\approx P_i$ (철손), 여자어드미턴스 $Y_0 = \\frac{I_0}{V_0}$, $g_0 = \\frac{P_0}{V_0^2}$, $b_0 = \\sqrt{Y_0^2 - g_0^2}$.", "단락시험(고압측 정격전류 $I_n$, 저압측 단락): $P_s \\approx P_c$ (기준온도 $75^\\circ\\text{C}$ 환산 필수), $\\%Z = \\frac{V_s}{V_n}\\times 100$, $\\%R(p) = \\frac{P_s}{P_n}\\times 100$, $\\%X(q) = \\sqrt{\\%Z^2 - \\%R^2}$.", "전압변동률 벡터도 유도 ($V_2$ 기준, 역률 $\\cos\\theta$ 지상): $$E_2 = \\sqrt{(V_2 + I_2 R\\cos\\theta + I_2 X\\sin\\theta)^2 + (I_2 X\\cos\\theta - I_2 R\\sin\\theta)^2}$$ 양변을 $V_2$로 나누고 테일러 근사($\\sqrt{(1+a)^2+b^2} \\approx 1 + a + \\frac{b^2}{2}$) 적용: $$\\varepsilon = \\frac{E_2 - V_2}{V_2}\\times 100 \\approx p\\cos\\theta + q\\sin\\theta + \\frac{(q\\cos\\theta - p\\sin\\theta)^2}{200}\\;[\\%]$$", "단권변압기(직렬권선 $V_H - V_L$, 분로권선 $V_L$) 자기용량 대비 부하용량 비: $$\\frac{P_{\\text{부하}}}{P_{\\text{자기}}} = \\frac{V_H}{V_H - V_L} = \\frac{1}{1 - V_L/V_H}$$ (전압비 $V_H/V_L$가 $1$에 가까울수록 자기용량 대비 부하용량이 폭발적으로 커짐)."], "worked_example": "$154/22.9\\,\\text{kV}$ 변압기($p=0.5\\%$, $q=12\\%$, 지상역률 $\\cos\\theta=0.8$, $\\sin\\theta=0.6$): ① 1차 근사 $\\varepsilon_1 = 0.5(0.8) + 12(0.6) = 0.4 + 7.2 = 7.60\\%$. ② 2차 보정항 $\\frac{(12\\times 0.8 - 0.5\\times 0.6)^2}{200} = \\frac{9.3^2}{200} = 0.43\\%$ → 정확한 변동률 $\\varepsilon = 8.03\\%$. 단권변압기 예: $345/154\\,\\text{kV}$($V_H/V_L = 2.24$) $500\\,\\text{MVA}$ 단권변압기의 실제 자기용량은 $500\\times\\frac{345-154}{345} = 276.8\\,\\text{MVA}$로 2권선 대비 $55.4\\%$ 크기·손실만으로 제작 가능!", "plant_matching": "국내 $345/154\\,\\text{kV}$ 및 $765/345\\,\\text{kV}$ 초고압 변전소 주변압기는 수송 중량·손실 절감을 위해 모두 **단권변압기(Auto-Transformer) + 3차 $\\Delta$ 안정권선** 구조를 씁니다. 단, 단권변압기는 $\\%Z$가 작아 단락전류가 크고 고압측 이상전압이 저압측으로 직접 침입하므로 고·저압 양측에 피뢰기를 반드시 설치합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["무부하시험(철손·여자정수) 및 단락시험(동손·$\\%Z$) 결선도와 인가 측 선정 이유", "변압기 벡터도 및 전압변동률 근사식($p\\cos\\theta + q\\sin\\theta + \\frac{(q\\cos\\theta-p\\sin\\theta)^2}{200}$) 유도", "단권변압기 결선도, 자기용량/부하용량 관계식 및 2권선 대비 장단점 비교표", "실무 적용 (단락시험 $75^\\circ\\text{C}$ 온도환산, $345/154\\,\\text{kV}$ 단권변압기 3차 $\\Delta$권선 역할)"], "must_keywords": ["무부하(저압측 정격V) · 단락(고압측 정격I)", "75℃ 온도환산", "전압변동률 2차 보정항", "단권변압기 V_H/(V_H-V_L)", "3차 Δ 안정권선"], "sh_n_notes": ["주1: 전압변동률 유도 시 $p\\cos\\theta + q\\sin\\theta$에서 멈추지 말고 2차항 $\\frac{(q\\cos\\theta-p\\sin\\theta)^2}{200}$까지 적으면 70점대 차별화", "주2: 단락시험 동손은 시험 온도 $t_1$에서 기준온도 $75^\\circ\\text{C}$로 $R_{75}=R_{t_1}\\frac{234.5+75}{234.5+t_1}$ 환산 필수"]}}, {"id": "T01-C02-Q1", "core_id": "c-tloss", "linked_boxes": ["bk-122-1-10", "bk-122-4-4"], "question": "변압기에서 철손($P_i$)과 동손($m^2 P_c$)이 같을 때 왜 최고효율이 되며, 배전용 변압기가 '최고효율'보다 '전일효율(All-Day Efficiency)'을 중시해 저철손(아몰퍼스 등)으로 설계되는 이유는?", "exam_intent": "122회 1-10, 122회 4-4 기출입니다. 효율식을 부하율 $m$에 대해 미분해 $P_i = m^2 P_c$를 유도하는 것뿐 아니라, 24시간 부하변동이 큰 배전 변압기에서 '철손은 24시간 고정, 동손은 부하 제곱 비례'라는 물리적 특성을 전일효율과 경제성(아몰퍼스 코어)으로 연결하는지 평가합니다.", "stage1_understanding": {"intuition": "철손($P_i$)은 변압기에 전기만 넣어두면 부하가 $0$이어도 24시간 내내 꼬박꼬박 나가는 **고정비(월세)**이고, 동손($m^2 P_c$)은 전기를 쓸 때만 부하 제곱에 비례해 늘어나는 **변동비(재료비)**입니다. 효율을 최대화하려면 단위 출력당 손실($\\frac{P_i}{m} + m P_c$)이 최소여야 하는데, 산술·기하평균(또는 미분)에 의해 두 항이 똑같아지는 순간($P_i = m^2 P_c$)이 정확히 최고효율점입니다.", "derivation_steps": ["부하율 $m$($0 < m \\le 1$), 정격피상전력 $S_n$, 역률 $\\cos\\theta$에서의 규약효율: $$\\eta = \\frac{m S_n \\cos\\theta}{m S_n \\cos\\theta + P_i + m^2 P_c} = \\frac{S_n \\cos\\theta}{S_n \\cos\\theta + \\frac{P_i}{m} + m P_c}$$", "분모의 손실항 $f(m) = \\frac{P_i}{m} + m P_c$가 최소일 때 효율 최대 → $m$으로 미분: $$\\frac{df}{dm} = -\\frac{P_i}{m^2} + P_c = 0 \\implies P_i = m^2 P_c$$", "최고효율 부하율 $m_{\\text{opt}}$ 도출: $$m_{\\text{opt}} = \\sqrt{\\frac{P_i}{P_c}}$$", "전일효율(24시간 에너지 기준): $$\\eta_{\\text{day}} = \\frac{\\sum P_k t_k}{\\sum P_k t_k + 24 P_i + \\sum m_k^2 P_c t_k}\\times 100\\;[\\%]$$"], "worked_example": "$1{,}000\\,\\text{kVA}$ 변압기($P_i = 2\\,\\text{kW}$, 정격 동손 $P_c = 8\\,\\text{kW}$, $\\cos\\theta=1.0$): ① 최고효율 부하율 $m_{\\text{opt}} = \\sqrt{2/8} = 0.5$($50\\%$ 부하 $= 500\\,\\text{kW}$), 이때 최고효율 $\\eta_{\\max} = \\frac{500}{500+2+2} = 99.21\\%$. ② 하루 중 $8$시간은 $100\\%$ 부하, $16$시간은 무부하라면: 출력 에너지 $= 1{,}000\\times 8 = 8{,}000\\,\\text{kWh}$, 철손 $= 2\\times 24 = 48\\,\\text{kWh}$, 동손 $= 8\\times 8 = 64\\,\\text{kWh}$ → 전일효율 $\\eta_{\\text{day}} = \\frac{8{,}000}{8{,}000+48+64} = 98.62\\%$.", "plant_matching": "발전소 주변압기는 거의 $80\\sim 100\\%$ 정격부하로 운전하므로 $m_{\\text{opt}} \\approx 0.7\\sim 0.8$이 되게 설계하지만, 한전 배전용 주상·지상변압기는 평균 부하율이 $30\\sim 50\\%$에 불과하므로 철손 $P_i$를 기존 규소강판 대비 $70\\%$ 줄인 **아몰퍼스(Amorphous) 변압기**를 채택해 전일효율을 극대화합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["변압기 손실 분류 (무부하손: 히스테리시스손·와전류손 / 부하손: 저항손·표유부하손)", "최고효율 조건($P_i = m^2 P_c$, $m_{\\text{opt}} = \\sqrt{P_i/P_c}$) 미분 증명 및 효율 곡선 도식", "전일효율 정의식 및 배전용 변압기 설계 특성($P_i/P_c$ 비 축소, 아몰퍼스 철심)", "손실 저감 및 효율 향상 실무 대책 (방향성 규소강판·아몰퍼스·병렬운전 대수제어)"], "must_keywords": ["P_i = m² P_c", "m_opt = √(P_i/P_c)", "전일효율(24 P_i)", "히스테리시스·와전류손", "아몰퍼스 변압기"], "sh_n_notes": ["주1: 미분 증명 외에 산술·기하평균($\\frac{P_i}{m}+mP_c \\ge 2\\sqrt{P_i P_c}$)을 병기하면 매우 깔끔", "주2: 정격 부하율이 낮은 변압기일수록 철손을 줄여 $m_{\\text{opt}}$를 $0.4\\sim 0.5$로 낮추는 것이 전일효율 극대화 전략"]}}, {"id": "T01-C03-Q1", "core_id": "c-para", "linked_boxes": ["bk-101-1-5"], "question": "변압기 병렬운전 4대 조건과, 퍼센트 임피던스($\\%Z$)가 다른 두 변압기를 병렬 연결했을 때 부하분담 비율 및 최대 공급가능 부하 계산 원리는?", "exam_intent": "101회 1-5 대표 계산·서술 기출입니다. 병렬운전 4대 조건 위반 시 현상(극성 불일치→대전류 단락, 권수비 불일치→무부하 순환전류)과, '부하분담은 용량에 비례하고 $\\%Z$에 반비례한다'는 핵심 법칙을 실제 용량 제한 계산까지 적용할 수 있는지 평가합니다.", "stage1_understanding": {"intuition": "변압기 두 대를 병렬로 묶으면 2차측 전압강하($I_A Z_A = I_B Z_B$)가 똑같아야 합니다. 정격 대비 전압강하 비율이 바로 $\\%Z$이므로, $\\%Z$가 작은(길이 넓은) 변압기 쪽으로 전류가 더 많이 몰립니다. 즉 **체급(용량)은 크고 저항($\\%Z$)은 작은 변압기가 일을 더 많이 떠안게 되며**, 그 변압기가 먼저 $100\\%$ 과부하에 걸리는 순간 다른 변압기가 남았더라도 전체 부하를 더 올릴 수 없게 됩니다.", "derivation_steps": ["병렬운전 4대 조건: ① 극성 일치(필수, 위반 시 단락), ② 권수비(1·2차 정격전압) 일치(위반 시 무부하 순환전류), ③ 각변위·상회전 일치(3상 필수, 위반 시 단락), ④ $\\%Z$ 일치 및 $R/X$ 비 일치(위반 시 부하분담 불균형·위상차 순환전류).", "전압강하 동일 조건($I_A Z_A = I_B Z_B$)에서 부하분담식 유도 ($Z_A = \\frac{\\%Z_A V^2}{100 S_A}$ 대입): $$\\frac{S_{\\text{load},A}}{S_{\\text{load},B}} = \\frac{Z_B}{Z_A} = \\frac{S_A / \\%Z_A}{S_B / \\%Z_B}$$", "총 부하 $S_L$ 분담식: $$S_{\\text{load},A} = S_L \\frac{S_A/\\%Z_A}{S_A/\\%Z_A + S_B/\\%Z_B},\\qquad S_{\\text{load},B} = S_L \\frac{S_B/\\%Z_B}{S_A/\\%Z_A + S_B/\\%Z_B}$$", "과부하 없는 최대 공급가능 부하 $S_{L,\\max}$: $\\%Z$가 **작은** 변압기가 먼저 정격($100\\%$)에 도달 → $\\%Z_A < \\%Z_B$일 때: $$S_{L,\\max} = S_A + S_B \\frac{\\%Z_A}{\\%Z_B}$$"], "worked_example": "A 변압기($100\\,\\text{kVA}$, $\\%Z_A = 4\\%$)와 B 변압기($200\\,\\text{kVA}$, $\\%Z_B = 5\\%$)를 병렬 운전할 때(동일 $R/X$ 가정): ① A가 $\\%Z$가 작으므로 먼저 정격 $100\\,\\text{kVA}$에 도달한다. ② 이때 B가 분담하는 부하는 $S_{\\text{load},B} = 200\\times\\frac{4}{5} = 160\\,\\text{kVA}$($80\\%$만 활용). ③ 따라서 두 변압기 합계 정격은 $300\\,\\text{kVA}$지만 과부하 없이 걸 수 있는 최대 부하는 $100 + 160 = 260\\,\\text{kVA}$($86.7\\%$)로 제한된다!", "plant_matching": "발전소 $6.9\\,\\text{kV}$ 소내 모선이나 변전소 $154/22.9\\,\\text{kV}$ 주변압기($60\\,\\text{MVA}$ 2대 병렬) 운전 시에는 OLTC(부하시 탭절환기) 탭 위치가 어긋나면 권수비 불일치로 무효 순환전류가 흐르므로, **병렬운전 제어장치(Master-Follower 또는 최소순환전류 방식)**로 탭을 자동 동기화합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["변압기 병렬운전 4대 조건 및 위반 시 발생 현상 요약표", "등가회로 및 부하분담식($S_{\\text{load},A} : S_{\\text{load},B} = \\frac{S_A}{\\%Z_A} : \\frac{S_B}{\\%Z_B}$) 유도", "과부하 없는 최대 공급부하($S_{L,\\max} = S_A + S_B\\frac{\\%Z_A}{\\%Z_B}$) 산출 예시", "실무 병렬운전 제어 (3상 각변위 조합 $\\Delta\\text{-}\\Delta / Y\\text{-}Y$ vs $\\Delta\\text{-}Y$, OLTC 병렬 탭 제어)"], "must_keywords": ["병렬운전 4대 조건", "용량 비례 · %Z 반비례", "%Z 작은 쪽 먼저 과부하", "각변위 일치", "OLTC 순환전류 억제"], "sh_n_notes": ["주1: 3상에서 $\\Delta\\text{-}Y$와 $Y\\text{-}Y$는 각변위가 $30^\\circ$ 달라 절대 병렬 불가($\\Delta\\text{-}Y$와 $Y\\text{-}\\Delta$는 결선 조정 시 가능)", "주2: $R/X$ 비가 다르면 두 분담전류에 위상차가 생겨 벡터합보다 스칼라합이 커지므로 총 이용률이 더욱 저하됨"]}}, {"id": "T01-C04-Q1", "core_id": "c-diff", "linked_boxes": ["bk-123-2-3", "bk-123-4-3"], "question": "변압기 가압 시 여자돌입전류(Inrush Current)가 발생하는 자기포화 메커니즘과 특징, 그리고 비율차동계전기(87T) 오동작 방지 대책 및 CT 결선·탭 정정 원리는?", "exam_intent": "123회 2-3, 123회 4-3 핵심 기출입니다. 전압 $0$점 투입 시 자속이 정격의 $2\\Phi_m + \\Phi_r$까지 치솟아 철심이 포화되는 물리 파형과, '내부고장 vs 여자돌입전류'를 구별하는 제2고조파 억제(15~20%) 및 $\\Delta\\text{-}Y$ 변압기 CT 결선($Y\\text{-}\\Delta$ 보상 + $\\sqrt{3}$ 배율 보정)을 정확히 계산·서술해야 70점대가 나옵니다.", "stage1_understanding": {"intuition": "변압기 철심은 자속($\\Phi$)을 담는 그릇입니다. 정상상태에서 전압과 자속은 $90^\\circ$ 위상차가 나므로, 전압이 $0$을 지나는 순간($t=0$)에 스위치를 닫으면 자속은 $-\\Phi_m$에서 출발해야 정상인데 실제로는 잔류자속($\\Phi_r$)에서 출발합니다. 결국 반사이클 뒤 자속이 $2\\Phi_m + \\Phi_r$로 그릇을 넘쳐(**철심 포화**), 인덕턴스가 급락하며 정격전류의 $6\\sim 10$배짜리 한쪽 쏠림(비대칭) 전류가 1차측으로만 쏟아져 들어옵니다. 비율차동계전기(87T)는 '1차만 들어오고 2차로 안 나가네? 내부 고장이다!' 하고 오동작하려 드는데, 이때 돌입전류에만 풍부한 **제2고조파($120\\,\\text{Hz}$)** 성분을 감지해 동작을 막아줍니다.", "derivation_steps": ["전압 $0$점 투입($v(t) = V_m\\sin\\omega t$) 시 철심 자속 적분 유도: $$\\Phi(t) = \\frac{1}{N}\\int_0^t V_m\\sin\\omega t\\,dt + \\Phi_r = \\Phi_m(1 - \\cos\\omega t) + \\Phi_r$$ 반사이클($\\omega t = \\pi$)에서 최대 자속 $\\Phi_{\\max} = 2\\Phi_m + \\Phi_r$ 도달 → 철심 극심한 포화.", "여자돌입전류 4대 특징: ① 정격전류의 $6\\sim 10$배, ② 편극성 비대칭 파형(직류분 포함), ③ **제2고조파($120\\,\\text{Hz}$) 함유율 $30\\sim 60\\%$**(내부고장은 기본파 위주), ④ $0.1\\sim$수 초 후 자연 감쇠.", "87T 비율차동계전기 오동작 방지 대책: ① **고조파 억제 방식**(제2고조파 비율 $15\\sim 20\\%$ 이상 시 동작 억제, 가장 주력), ② 감도저하/한시 방식, ③ 전압억제 방식, ④ 비대칭 파형 판별(Wave-form Recognition).", "$\\Delta\\text{-}Y$ 변압기 87T CT 결선 규칙 (위상보상 + 영상전류 제거): 주변압기 $\\Delta$측은 **CT $Y$결선**, 주변압기 $Y$측은 **CT $\\Delta$결선** → $30^\\circ$ 위상차 보정 + $Y$측 외부 지락 시 영상전류가 CT $\\Delta$ 내부에서 순환해 87T 오동작 차단! (이때 CT $\\Delta$측 2차 선전류는 $\\sqrt{3}$배 커지므로 탭 정정 시 반드시 $\\sqrt{3}$ 반영)."], "worked_example": "$154\\,\\text{kV}(Y)/22.9\\,\\text{kV}(\\Delta)$, $45\\,\\text{MVA}$ 주변압기 87T CT 정정: ① $154\\,\\text{kV}$($Y$)측 정격전류 $I_{1n} = 168.7\\,\\text{A}$, CT비 $200/5$($\\Delta$결선) → 계전기 유입전류 $I_{r1} = 168.7\\times\\frac{5}{200}\\times\\sqrt{3} = 7.30\\,\\text{A}$. ② $22.9\\,\\text{kV}$($\\Delta$)측 정격전류 $I_{2n} = 1{,}134.5\\,\\text{A}$, CT비 $1500/5$($Y$결선) → 계전기 유입전류 $I_{r2} = 1{,}134.5\\times\\frac{5}{1500} = 3.78\\,\\text{A}$. ③ 탭 비 $T_1 / T_2 = 7.30 / 3.78 = 1.93$ → 표준 탭 $T_1 = 8$, $T_2 = 4$ 선정 시 오차율 $\\frac{|1.93-2.0|}{2.0}\\times 100 = 3.5\\%$($\\le 5\\%$ 합격!).", "plant_matching": "발전소 $345/11\\,\\text{kV}$ 주변압기($Y_g\\text{-}\\Delta$) 보호반 디지털 87T 계전기는 내부 소프트웨어로 위상·크기·영상분 보상을 수행하면서도, 가압 시 제2고조파 억제($15\\%$)와 과여자($V/f$ 상승) 시 **제5고조파 억제**를 함께 적용해 오동작을 완벽히 차단합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["여자돌입전류 발생 메커니즘 ($\\Phi_{\\max} = 2\\Phi_m + \\Phi_r$ 자속·전류 파형도) 및 4대 특징", "비율차동계전기(87T) 동작 원리 및 돌입전류 오동작 방지 대책 (제2고조파 억제 중심)", "$\\Delta\\text{-}Y$ 변압기 CT 결선($Y\\text{-}\\Delta$ 반대 결선 이유 2가지: 위상보상 + 영상분 차단)", "CT 2차 전류($\\sqrt{3}$ 반영) 및 비율차동 탭 선정·오차율($\\le 5\\%$) 검토 절차"], "must_keywords": ["2Φ_m + Φ_r (철심포화)", "제2고조파 억제(15~20%)", "제5고조파(과여자)", "주변압기 Δ-Y ↔ CT Y-Δ", "영상분 차단 · √3 탭 정정"], "sh_n_notes": ["주1: CT를 주변압기와 반대로 결선하는 이유 2가지('30° 위상차 보상' + '외부 지락 시 영상전류 차단')를 모두 명시", "주2: 제2고조파 = 여자돌입전류 억제, 제5고조파 = 과여자($V/f$ 상승) 오동작 억제 — 둘을 구분하면 70점대 완성"]}}]}</script>
+<script>
+const CORE_LABELS = JSON.parse(document.getElementById('core-labels').textContent);
+const DATA = JSON.parse(document.getElementById('pack-data').textContent);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function fmt(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+const root = document.getElementById('app');
+root.innerHTML = DATA.items.map((it, idx) => {
+  const core = CORE_LABELS[it.core_id] || it.core_id;
+  const boxes = it.linked_boxes.map(b => b.replace(/^(bk|qx)-/, '')).join(' · ');
+  const s1 = it.stage1_understanding;
+  const s2 = it.stage2_answer_blueprint;
+  const steps = s1.derivation_steps.map(s => `<li>${fmt(s)}</li>`).join('');
+  const skel = s2.hrdk_skeleton.map(s => `<li>${fmt(s)}</li>`).join('');
+  const kws = s2.must_keywords.map(k => `<span class="kw">${esc(k)}</span>`).join('');
+  const notes = s2.sh_n_notes.map(n => `<div class="shn">${fmt(n)}</div>`).join('');
+  return `
+    <article class="card">
+      <div class="meta">
+        <span class="badge core">${esc(core)}</span>
+        <span class="badge box">기출 ${esc(boxes)}</span>
+      </div>
+      <h2>Q${idx+1}. ${fmt(it.question)}</h2>
+      <div class="intent">
+        <div class="lbl">출제 의도 (왜 물어보는가?)</div>
+        <p>${fmt(it.exam_intent)}</p>
+      </div>
+      <details class="sec" open>
+        <summary>1단계 · 원리 이해 및 생략 없는 유도</summary>
+        <div class="body">
+          <div class="subttl">핵심 물리 직관</div>
+          <p>${fmt(s1.intuition)}</p>
+          <div class="subttl">단계별 수식 유도</div>
+          <ol class="steps">${steps}</ol>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>실전 수치 계산 &amp; 발전소 현장 매칭</summary>
+        <div class="body">
+          <div class="subttl">실제 숫자 시뮬레이션</div>
+          <p class="calc">${fmt(s1.worked_example)}</p>
+          <div class="subttl">발전소 현장 설비 매칭 (345kV / 11kV / 480V)</div>
+          <p class="plant">${fmt(s1.plant_matching)}</p>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>2단계 · 22줄 답안 서술 뼈대 (69~73점 핵심)</summary>
+        <div class="body">
+          <ol class="skel">${skel}</ol>
+          <div class="kws">${kws}</div>
+          <div class="notes">${notes}</div>
+        </div>
+      </details>
+    </article>`;
+}).join('');
+const tryMath = () => {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  } else {
+    setTimeout(tryMath, 80);
+  }
+};
+tryMath();
+</script>
+</body>
+</html>

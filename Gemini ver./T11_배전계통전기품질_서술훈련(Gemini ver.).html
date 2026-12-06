@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>테마 11 · 배전계통·전기품질 (Gemini ver.)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  --bg:#f6f1e8; --card:#fffdf9; --ink:#2e241b; --sub:#6b5a48;
+  --line:#e2d7c5; --g:#2f6f4e; --r:#b54a2a; --b:#275d8a;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.72;
+  -webkit-text-size-adjust:100%;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+main { max-width:740px; margin:0 auto; padding:18px 16px 80px; }
+header { margin-bottom:16px; }
+header .tag { display:inline-block; font-size:12px; font-weight:800; color:#fff; background:var(--b); padding:2px 8px; border-radius:6px; margin-bottom:6px; }
+header h1 { font-size:22px; margin:0 0 4px; line-height:1.3; }
+header p { margin:0; font-size:13.5px; color:var(--sub); }
+.card {
+  background:var(--card); border:1px solid var(--line);
+  border-radius:14px; padding:18px 16px; margin:16px 0;
+  box-shadow:0 1px 3px rgba(58,46,34,.05);
+}
+.meta { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; align-items:center; }
+.badge { font-size:12px; font-weight:700; padding:3px 8px; border-radius:6px; }
+.badge.core { background:#eaf3ee; color:var(--g); }
+.badge.box { background:#f3ece1; color:var(--sub); }
+.card h2 { font-size:18px; margin:4px 0 12px; line-height:1.45; }
+.intent {
+  background:#fff6ef; border-left:4px solid var(--r);
+  border-radius:0 10px 10px 0; padding:10px 13px; margin-bottom:12px;
+}
+.intent .lbl { font-size:12.5px; font-weight:800; color:var(--r); margin-bottom:3px; }
+.intent p { margin:0; font-size:14.5px; }
+details.sec {
+  border:1px solid var(--line); border-radius:10px;
+  margin:10px 0; background:#fff; overflow:hidden;
+}
+details.sec summary {
+  padding:11px 14px; font-weight:700; font-size:15px;
+  cursor:pointer; list-style:none; background:#faf6ef;
+  display:flex; justify-content:space-between; align-items:center;
+}
+details.sec summary::-webkit-details-marker { display:none; }
+details.sec summary::after { content:"＋"; color:var(--sub); font-weight:700; }
+details.sec[open] summary::after { content:"－"; }
+.body { padding:13px 15px; font-size:15px; }
+.body p { margin:0 0 10px; }
+.subttl { font-size:13px; font-weight:800; color:var(--g); margin:12px 0 6px; }
+.subttl:first-child { margin-top:0; }
+ol.steps, ol.skel { margin:0 0 8px; padding-left:22px; }
+ol.steps li, ol.skel li { margin:8px 0; }
+.katex-display { overflow-x:auto; overflow-y:hidden; padding:6px 0; margin:6px 0 !important; }
+.calc {
+  background:#f4f8fb; border-left:3px solid var(--b);
+  padding:10px 12px; border-radius:0 8px 8px 0; font-size:14.5px;
+}
+.plant {
+  background:#f2f8f4; border-left:3px solid var(--g);
+  padding:10px 12px; border-radius:0 8px 8px 0; font-size:14.5px;
+}
+.kws { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+.kw {
+  background:#3a2e22; color:#fffdf9; font-size:12.5px;
+  font-weight:600; padding:3px 9px; border-radius:999px;
+}
+.shn {
+  font-size:13.5px; color:#5a3a1b; background:#fdf5e6;
+  border:1px dashed #d8b98a; border-radius:8px;
+  padding:7px 10px; margin-top:6px;
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="tag">Gemini ver.</span>
+    <h1>테마 11 · 배전계통·전기품질</h1>
+    <p>69~73점 안정 합격용 세로 스크롤 서술 훈련판 (KaTeX 수식 무손실 적용)</p>
+  </header>
+  <div id="app"></div>
+</main>
+<script type="application/json" id="core-labels">{"c-trf": "CORE 01 · 변압기 등가회로·%Z·전압변동률·단권", "c-tloss": "CORE 02 · 변압기 손실·최고효율·전일효율", "c-para": "CORE 03 · 변압기 병렬운전", "c-diff": "CORE 04 · 여자돌입전류·비율차동보호(87T)", "c-fault": "CORE 05 · 고장계산·대칭좌표법·%Z", "c-ground": "CORE 06 · 중성점 접지방식·유효접지", "c-syngen": "CORE 07 · 동기발전기·단락비·병렬운전", "c-cap": "CORE 08 · 가능출력곡선·진상운전 / 송전용량·전력원선도", "c-dg": "CORE 09 · 분산전원 계통연계·FRT", "c-prot": "CORE 10/A · 보호계전·배전 보호협조·거리계전기", "c-breaker": "CORE 11 · 차단기·TRV·가혹차단·제어회로", "c-freq": "CORE A · 주파수·유효전력 제어·관성", "c-flow": "CORE B · 조류계산·최적조류(OPF)", "c-hvdc": "CORE A · HVDC 변환 원리(LCC·VSC·SCR)", "c-acdc": "CORE B · HVAC vs HVDC·충전장해·해상풍력", "c-wind": "CORE A · 풍력발전·출력제어·Type 1~4", "c-recon": "CORE B · 신재생 송전연계·FRT·GFM·STATCOM", "c-gdesign": "CORE A · 접지설계(Mesh·61.8% 법칙)", "c-gsys": "CORE B · 계통접지·케이블 시스·GTR·변압기 절연", "c-stab": "CORE A · 계통안정도·동요방정식·등면적법·PSS·SSR", "c-vq": "CORE B · 전압·무효전력·P-V/Q-V·FACTS", "c-ops": "CORE C · 안전도제어·SPS·SAIFI/SAIDI·경제운용", "c-line": "CORE A · 선로정수·진행파·SIL", "c-env": "CORE C · 유도장해·전선진동·이도·코로나", "c-dcfg": "CORE A · 배전계통 구성·3분할3연계·ADMS", "c-dload": "CORE B · 부하계수·손실계수·LDC·중성선 단선", "c-pq": "CORE C · 전력품질(플리커·고조파·불평형)", "c-steam": "CORE A · 기력발전(랭킨·재열·재생·환경설비)", "c-gt": "CORE B · 가스터빈·복합발전(CCPP)·HRSG", "c-nuc": "CORE C · 원자력(PWR/BWR·SMR·고속증식로·해체)", "c-hydro": "CORE D · 수력·비속도·캐비테이션·가변속 양수", "c-ess": "CORE A · 에너지저장(ESS)·열폭주·발전제약완화", "c-res": "CORE B · 태양광 직병렬·연료전지·초전도", "c-grid": "CORE C · VPP·NWA·재생입찰·AI 데이터센터", "c-sub": "CORE B · 변전설비(1.5CB·GIS·DGA·피뢰기·철공진)", "c-cable": "CORE C · 지중케이블(열화진단·전식·잼레이쇼·손실)"}</script>
+<script type="application/json" id="pack-data">{"schema_version": "1.2", "math_format": "latex", "version_tag": "Gemini ver.", "theme_id": "11", "theme_file": "11_테마11_배전계통·전기품질.html", "theme_name": "테마 11 · 배전계통·전기품질", "target_score": "69~73점 안정 합격용 서술 훈련팩", "updated_at": "2026-12-06", "items": [{"id": "T11-CA-Q1", "core_id": "c-dcfg", "linked_boxes": ["qx-139-2-2", "qx-134-1-13"], "question": "고압 배전계통 구성방식 4종(수지상·루프·스폿네트워크·저압뱅킹)의 특징과, 국내 $22.9\\,\\text{kV-y}$ 지중·가공 배전선로의 '3분할 3연계' 운영 원리 및 상시 부하율 제한($75\\%$) 근거는?", "exam_intent": "139회 2-2(고압 배전계통 구성·지중 방식), 134회 1-13(분할·연계와 3분할 3연계) 기출입니다. 단순 나열을 넘어 '사고 시 건전구간을 인접 회선으로 절체(연계)할 때 인접 회선이 과부하에 걸리지 않으려면 상시 부하율을 $\\frac{n}{n+1}$ 이하로 묶어야 한다'는 수식적 근거(3분할 3연계 $\\implies \\frac{3}{4} = 75\\%$)를 도식과 함께 설명해야 70점대가 나옵니다.", "stage1_understanding": {"intuition": "배전선로에 사고가 나면 고장 구간만 떼어내고 나머지 정전 구간은 옆 동네 선로에서 전기를 빌려와야 합니다(**연계 절체**). 선로 1개를 3구간으로 나누고 각 구간을 서로 다른 3개의 인접 선로에 연결해 두면(**3분할 3연계**), 사고 시 인접 선로 1개당 최대 $1/3$ 구간만 떠맡게 됩니다. 따라서 평소 각 선로를 $75\\%$($3/4$)까지만 채워 쓰면, 비상시 $1/3$ 구간($25\\%$)을 떠맡아도 $75\\% + 25\\% = 100\\%$로 과부하 없이 완벽 복구됩니다.", "derivation_steps": ["고압 배전계통 4대 구성방식: ① **수지상(Radial)**: 가장 경제적·보호협조 간단, 단 사고 시 하류 전체 정전(국내 농어촌·일반 가공 기본). ② **루프(Loop, 상시개방/상시폐쇄)**: 양단 급전으로 신뢰도 향상·전압강하 감소. ③ **스폿 네트워크(Spot Network)**: 2~3회선 병렬 + 네트워크 프로텍터(역전력 차단) → 무정전 최고 신뢰도(도심 초고층 빌딩·병원·데이터센터). ④ **저압 뱅킹(Banking)**: 변압기 2차 병렬 → 캐스케이딩(연쇄용단) 방지를 위해 구분퓨즈 설치.", "$n$분할 $n$연계 상시 최대부하율($\\eta_L$) 유도: 각 회선의 정격용량을 $100\\%$, 상시 부하율을 $x$라 할 때, 인접 회선 고장 시 1개 구간($x/n$)을 떠맡아도 정격($100\\%$)을 넘지 않으려면: $$x + \\frac{x}{n} \\le 1 \\implies x \\le \\frac{n}{n+1}$$", "분할 수에 따른 선로 이용률: 1분할 1연계($50\\%$) → 2분할 2연계($66.7\\%$) → **3분할 3연계($75\\%$)** → 4분할 4연계($80\\%$). (분할이 너무 많으면 개폐기 비용·절체 시간 증가 → 국내 한전은 $3$분할 $3$연계 표준 채택)."], "worked_example": "$22.9\\,\\text{kV-y}$ 배전선로(상시 최대허용용량 $14\\,\\text{MVA}$)를 3분할 3연계로 운영하면: ① 상시 운전용량 한계 = $14\\times\\frac{3}{4} = 10.5\\,\\text{MVA}$(구간당 $3.5\\,\\text{MVA}$). ② 만약 #1 선로 1구간 영구고장 시 2구간($3.5\\,\\text{MVA}$)과 3구간($3.5\\,\\text{MVA}$)을 각각 인접 #2, #3 선로로 절체하면, #2·#3 선로 부하는 $10.5 + 3.5 = 14.0\\,\\text{MVA}$($100\\%$)로 과부하 없이 즉시 복구된다.", "plant_matching": "국내 한전 도심지 $22.9\\,\\text{kV-y}$ 지중 배전계통은 **다회선 다분할(3분할 3연계) + 지중 다회로차단기/개폐기**로 구성되며, 중요 대형 빌딩·병원·데이터센터는 **22.9kV 3회선 스폿 네트워크(SNW)** 또는 **ALTS(자동부하전환개폐기)**로 무정전 공급을 구현합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["고압 배전계통 4대 구성방식(수지상·루프·스폿네트워크·뱅킹) 계통도 및 비교표", "3분할 3연계 계통도(상시개방점 표시) 및 상시 부하율 $\\frac{n}{n+1} = 75\\%$ 수식 증명", "지중 배전계통 특수 구성 (지중 다회로개폐기, 스폿네트워크 프로텍터 동작 특성)", "신뢰도·경제성 최적화를 위한 실무 적용 (ALTS, ADMS 자동 절체 연동)"], "must_keywords": ["수지상·루프·스폿네트워크·뱅킹", "3분할 3연계 (75%)", "n/(n+1)", "네트워크 프로텍터(역전력 차단)", "캐스케이딩 방지"], "sh_n_notes": ["주1: 3분할 3연계 계통도에서 구간개폐기(상시닫힘 NC)와 연계개폐기(상시열림 NO)를 명확히 구분해 그리면 고득점", "주2: 스폿네트워크에서 역전력 차단(프로텍터) 시 발전기·태양광 역조류로 오동작할 수 있어 분산전원 연계 제약이 큼을 1줄 추가"]}}, {"id": "T11-CA-Q2", "core_id": "c-dcfg", "linked_boxes": ["qx-134-4-6", "qx-138-3-2"], "question": "배전선로 개폐장치(자동화개폐기·리클로저·ALTS·다회로개폐기)의 기능 구분과, 기존 DAS(배전자동화)에서 차세대 ADMS(차세대 배전망관리시스템)로 진화한 핵심 차이점은?", "exam_intent": "134회 4-6(개폐장치), 138회 3-2(ADMS vs DAS) 기출입니다. 기존 단방향 배전망 감시·원격절체에 머물던 DAS가 분산전원(태양광·ESS) 폭증으로 인한 양방향 조류·전압상승·보호협조 오동작을 해결하기 위해 실시간 조류해석·FLISR·Volt-Var 최적제어를 통합한 ADMS로 진화한 기술적 차이를 정확히 비교해야 합니다.", "stage1_understanding": {"intuition": "기존 **DAS**는 배전선로에 사고가 났을 때 고장 구간을 찾아 원격으로 스위치를 열어주고 옆 선로로 연결해 주는 **'원격 리모컨(단방향 사고 복구)'** 수준이었습니다. 하지만 태양광이 배전선로에 수백 개씩 붙어 전기가 거꾸로 흐르는 시대에는 리모컨만으론 전압과 보호를 못 잡습니다. 그래서 배전망 전체를 실시간 조류계산으로 들여다보며 고장 자동복구(FLISR), 전압·무효전력 최적화(VVO), 분산전원 출력제어(DERMS)까지 통합 지휘하는 **배전판 EMS**가 바로 **ADMS**입니다.", "derivation_steps": ["배전선로 주요 개폐장치 4종: ① **가공/지중 자동화개폐기(GA/PA)**: 부하전류 개폐 가능(고장전류 차단 불가), 고장표시기(FI)로 고장구간 판별 후 무전압 자동개방. ② **리클로저(Recloser)**: 고장전류 차단·자동재폐로($2\\text{F}+2\\text{D}$). ③ **ALTS(자동부하전환개폐기)**: 주전원 정전 시 예비선로로 $0.2\\sim 0.5\\,\\text{초}$ 내 자동 절체. ④ **다회로차단기/개폐기**: 지중 계통 분기·보호 일체화.", "DAS vs ADMS 핵심 차이 5축: ① 계통 방향성(단방향 vs 양방향·분산전원), ② 해석 기능(정적 감시 vs 실시간 3상 불평형 조류해석·상태추정), ③ 고장복구(운전원 수동/반자동 원격절체 vs **FLISR** 무인 자동복구), ④ 전압제어(변전소 OLTC 단독 vs **VVO** 통합 전압·무효전력 최적화), ⑤ 분산전원 관리(미지원 vs **DERMS** 연계 출력예측·출력제어)."], "worked_example": "한전 $22.9\\,\\text{kV}$ 배전선로에 영구 고장 발생 시: 기존 DAS는 고장 접수 → 배전센터 운전원 판단 → 원격 개폐 조작까지 수 분~수십 분 소요되지만, ADMS의 **FLISR(고장구간 자동판별·분리·복구)** 기능은 실시간 3상 조류해석으로 인접 선로의 분산전원 역조류 여유까지 즉시 계산해 **1분 이내**에 건전구간을 자동 절체 복구한다.", "plant_matching": "한전은 기존 배전자동화(DAS)를 2020년대 들어 **차세대 ADMS**로 전국 확대 구축 중이며, 태양광 밀집 지역(호남·제주)에서는 ADMS–인버터 간 통신(DNP3/IEC 61850)으로 실시간 Volt-Var 및 출력제어를 수행합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["배전선로 개폐장치 4종(자동화개폐기·리클로저·ALTS·다회로개폐기) 기능 비교표", "DAS의 한계 (분산전원 역조류·양방향 보호협조·전압상승 대응 불가) 및 ADMS 도입 배경", "DAS vs ADMS 핵심 기능 비교표 (구조·조류해석·FLISR·VVO·DERMS)", "ADMS 고도화 과제 (통신보안·스마트인버터 표준화·3상 불평형 계측 인프라 확대)"], "must_keywords": ["DAS vs ADMS", "FLISR (자동고장복구)", "VVO (전압·무효전력 최적화)", "DERMS (분산전원 통합관리)", "3상 불평형 조류해석", "ALTS"], "sh_n_notes": ["주1: ADMS의 3대 핵심 영문 약어(**FLISR · VVO · DERMS**)를 풀네임과 함께 적으면 138회 3-2 70점대 직행", "주2: 송전 EMS는 3상 평형 가정이지만 배전 ADMS는 단상 부하·분산전원 때문에 반드시 **3상 불평형 조류해석**을 사용함을 명시"]}}, {"id": "T11-CB-Q1", "core_id": "c-dload", "linked_boxes": ["qx-140-1-9", "qx-131-3-6", "qx-137-4-5"], "question": "수용률·부등률·부하율의 정의와 관계식, 손실계수($H$)와 부하율($F$)의 관계($H = \\alpha F + (1-\\alpha)F^2$), 그리고 부하가 균등 분포된 배전선로의 '분산손실계수($1/3$)' 유도 과정은?", "exam_intent": "140회 1-9(수용·부등·부하율), 131회 3-6(손실계수·분산손실계수 계산), 137회 4-5(송배전 손실) 대표 계산·서술 기출입니다. 손실계수 $H$가 왜 $F^2 \\le H \\le F$ 범위에 놓이는지, 그리고 균등분포 부하의 전력손실이 말단 집중부하 대비 정확히 **$1/3$**이 되는 적분 유도를 직접 쓸 수 있어야 합니다.", "stage1_understanding": {"intuition": "전력손실($P_L = I^2 R$)은 전류의 **제곱**에 비례합니다. 그래서 하루 평균 부하가 같더라도(부하율 $F$ 동일), 부하가 하루 종일 고르게 흐를 때($H = F^2$)보다 특정 시간대에 뾰족하게 몰릴 때($H = F$) 손실이 훨씬 큽니다. 또한 배전선로에 부하가 말단 한 곳에 다 몰려 있지 않고 선로 전체에 골고루 퍼져 있으면(균등분포), 끝으로 갈수록 전류가 직선적으로 줄어들므로 전류 제곱을 적분($\\int_0^1 x^2 dx = 1/3$)한 결과 **전력손실은 말단 집중부하의 정확히 $1/3$**, **전압강하는 정확히 $1/2$**로 줄어듭니다.", "derivation_steps": ["3대 부하 계수 정의: ① 수용률 $= \\frac{\\text{최대수용전력}}{\\text{설비용량합계}} \\le 1$, ② 부등률 $= \\frac{\\sum\\text{개별 최대전력}}{\\text{합성 최대전력}} \\ge 1$, ③ 부하율 $F = \\frac{\\text{평균전력}}{\\text{최대전력}} \\le 1$.", "손실계수($H$, Loss Factor) 정의 및 범위: $$H = \\frac{\\text{평균 전력손실}}{\\text{최대 전력손실}} = \\frac{\\frac{1}{T}\\int_0^T I(t)^2\\,dt}{I_{\\max}^2},\\qquad F^2 \\le H \\le F$$ 경험식: $$H = \\alpha F + (1-\\alpha)F^2\\quad(\\text{보통 } \\alpha = 0.2\\sim 0.3,\\;\\text{국내 } H = 0.3F + 0.7F^2 \\text{ 또는 } 0.2F + 0.8F^2)$$", "균등분포 부하 배전선로의 분산손실계수($1/3$) 적분 유도 (선로 길이 $L$, 단위길이당 저항 $r$, 총 부하전류 $I$): 말단으로부터 거리 $x$ 지점의 선로 전류 $i(x) = I\\frac{x}{L}$. 미소구간 $dx$의 3상 손실 $dP_L = 3 i(x)^2 r\\,dx$: $$P_{L,\\text{균등}} = \\int_0^L 3\\left(I\\frac{x}{L}\\right)^2 r\\,dx = 3 I^2 (rL) \\cdot \\left[\\frac{x^3}{3L^3}\\right]_0^L = \\frac{1}{3}\\cdot (3 I^2 R) = \\frac{1}{3} P_{L,\\text{집중}}$$"], "worked_example": "$22.9\\,\\text{kV-y}$ 배전선로(길이 $L = 6\\,\\text{km}$, $r = 0.2\\,\\Omega/\\text{km} \\implies R = 1.2\\,\\Omega$)에 총 부하전류 $I_{\\max} = 200\\,\\text{A}$가 선로 전체에 균등 분포하고 부하율 $F = 0.6$($H = 0.3F + 0.7F^2$)일 때: ① 말단 집중 시 최대 3상 손실 $P_{L,\\text{집중}} = 3\\times 200^2\\times 1.2 = 144\\,\\text{kW}$. ② 균등분포 최대 손실 $P_{L,\\max} = \\frac{1}{3}\\times 144 = 48\\,\\text{kW}$. ③ 손실계수 $H = 0.3(0.6) + 0.7(0.36) = 0.432$. ④ 연간 전력손실량 $W_L = 48\\,\\text{kW}\\times 0.432\\times 8{,}760\\,\\text{h} = 181{,}647\\,\\text{kWh/년}$!", "plant_matching": "한전 배전계통 손실률($\\approx 3.5\\sim 4\\%$) 저감을 위해 ① 배전전압 승압($6.6\\,\\text{kV} \\to 22.9\\,\\text{kV-y}$: 손실 $1/12$ 감소), ② 선로 굵기 증대 및 다분할, ③ 역률 개선(콘덴서 분산 배치로 $1/\\cos^2\\theta$ 손실 저감), ④ 아몰퍼스 고효율 변압기 도입을 병행합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["수용률·부등률·부하율 정의 및 변압기 용량 산정식($P_{\\text{tr}} = \\frac{\\sum(\\text{설비용량}\\times\\text{수용률})}{\\text{부등률}\\times\\cos\\theta}$)", "손실계수($H$) 정의, $F^2 \\le H \\le F$ 물리적 증명 및 경험식($H = \\alpha F + (1-\\alpha)F^2$)", "균등분포 부하의 분산손실계수($1/3$) 및 전압강하($1/2$) 적분 유도 도식", "송배전 손실 저감 대책 5종 (승압·역률개선·부하율 향상·고효율기기·분산전원 적정연계)"], "must_keywords": ["수용률·부등률·부하율", "F² ≤ H ≤ F", "H = αF + (1-α)F²", "분산손실계수 1/3 (적분)", "연간손실량 P_max · H · 8760"], "sh_n_notes": ["주1: 부하가 $n$개 지점에 등간격 균등 분포할 때 분산손실계수 $= \\frac{(n+1)(2n+1)}{6n^2}$이며, $n \\to \\infty$일 때 정확히 $\\frac{1}{3}$에 수렴", "주2: 말단에서 부하가 커지는 삼각형 분포는 $8/15$, 전원단에서 큰 삼각형 분포는 $2/15$ — 비교표로 적으면 완벽"]}}, {"id": "T11-CB-Q2", "core_id": "c-dload", "linked_boxes": ["qx-132-4-4", "qx-136-2-1"], "question": "배전선로 전압조정 방식인 LDC(선로전압강하보상) 원리와 정정식, 그리고 단상 3선식/3상 4선식에서 '전압 불평형률' 및 '중성선 단선' 시 과전압 발생 계산은?", "exam_intent": "132회 4-4(LDC 방식), 136회 2-1(불평형률·중성선 단선 계산) 대표 25점형입니다. LDC가 변전소 모선에서 원격 부하중심점의 전압을 추정해 OLTC를 자동 제어하는 등가회로($V_{\\text{reg}} = V_s - I(R_c + jX_c)$)와, 중성선 단선 시 경부하 측에 $220\\,\\text{V}$를 넘어서는 과전압이 걸려 가전제품이 소손되는 분압 계산을 정확히 풀어야 합니다.", "stage1_understanding": {"intuition": "① **LDC**는 변전소에서 $5\\,\\text{km}$ 떨어진 동네 한가운데(부하중심점) 전압을 전선으로 직접 재러 갈 수 없으니, 변전소 계전기 안에 선로의 $R, X$ 축소 모형을 넣어두고 부하전류 $I$가 늘면 변전소 전압을 자동으로 조금 올려 보내는 똑똑한 보상 방식입니다. ② **중성선 단선**은 2개의 $110\\,\\text{V}$(또는 $220\\,\\text{V}$) 회로가 직렬로 묶인 상태에서 가운데 기준줄(중성선)이 끊어진 것이므로, 전체 선간전압이 두 부하의 **임피던스 비율대로 분압**됩니다. 즉 전기를 적게 쓰는 쪽(임피던스 큰 쪽)에 전압이 확 쏠려 기기가 타버립니다!", "derivation_steps": ["LDC(Line Drop Compensator) 원리: 변전소 OLTC 제어회로에 선로 등가임피던스 $Z_c = R_c + jX_c$를 모의 설정 → 부하중심점 추정전압 $V_L = V_s - I Z_c$가 기준전압 $V_{\\text{ref}}$에 맞도록 OLTC 탭을 자동 조정 (송출전압 $V_s = V_{\\text{ref}} + I(R_c\\cos\\theta + X_c\\sin\\theta)$).", "분산전원 연계 시 LDC 오동작 문제: 역조류로 변전소 통과전류 $I$가 줄거나 거꾸로 흐르면, LDC가 경부하로 오인해 송출전압을 낮추거나 오히려 과전압 구간을 못 잡음 → 원격 단말 전압계측(ADMS VVO) 연동 필요.", "단상 3선식 설비 불평형률 (KEC 기준 $40\\%$ 이하, 3상 4선식 $30\\%$ 이하): $$\\text{설비 불평형률} = \\frac{|P_A - P_B|}{\\frac{1}{2}(P_A + P_B)}\\times 100\\;[\\%]$$", "단상 3선식($110/220\\,\\text{V}$) 중성선 단선 시 각 측 부하전압 (부하 임피던스 $Z_A, Z_B$ 직렬 분압): $$V_A = 220 \\cdot \\frac{Z_A}{Z_A + Z_B},\\qquad V_B = 220 \\cdot \\frac{Z_B}{Z_A + Z_B}$$ (부하 용량이 작은 쪽이 $Z = V^2/P$가 크므로 더 높은 과전압 인가!)."], "worked_example": "단상 3선식($110/220\\,\\text{V}$)에서 A측에 $1{,}100\\,\\text{W}$($R_A = 110^2/1{,}100 = 11\\,\\Omega$), B측에 $220\\,\\text{W}$($R_B = 110^2/220 = 55\\,\\Omega$) 부하가 걸려 있을 때 중성선이 단선되면: ① 불평형률 $= \\frac{1{,}100 - 220}{(1{,}100+220)/2}\\times 100 = 133.3\\%$($40\\%$ 크게 초과). ② 단선 후 전압 분압: $V_A = 220\\times\\frac{11}{11+55} = 36.7\\,\\text{V}$(저전압), $V_B = 220\\times\\frac{55}{11+55} = 183.3\\,\\text{V}$(정격 $110\\,\\text{V}$의 $167\\%$ 과전압 → B측 기기 즉시 소손!).", "plant_matching": "국내 $380/220\\,\\text{V}$ 3상 4선식 구내 배전반에서도 중성선 단선(또는 제3고조파 과열에 의한 중성선 소손) 시 경부하 상에 최대 $380\\,\\text{V}$ 가까운 과전압이 걸리므로, 중성선에는 절대 퓨즈·단극 차단기를 넣지 않고 3상 불평형률 $30\\%$ 이내 관리 및 중성선 단선 보호계전기를 적용합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["LDC(선로전압강하보상) 동작 원리, 등가회로 도식 및 송출전압 정정식($V_s = V_{\\text{ref}} + I Z_c$)", "분산전원 연계 시 LDC 오동작 원인 및 해결 대책 (ADMS VVO·SVR 병용)", "설비 불평형률 공식(단상 3선식 $40\\%$, 3상 4선식 $30\\%$) 및 중성선 단선 시 직렬 분압 계산", "중성선 단선 방지 대책 (중성선 개폐기 금지, 접속부 열화상 점검, 3고조파 억제)"], "must_keywords": ["LDC (OLTC + R_c, X_c)", "분산전원 역조류 오동작", "불평형률 (단상 40% · 3상 30%)", "중성선 단선 → 경부하측 과전압", "중성선 퓨즈 금지"], "sh_n_notes": ["주1: 중성선 단선 계산에서 '용량이 작은(경부하) 쪽이 저항 $R = V^2/P$가 크므로 전압이 몰린다'는 직관 1줄을 꼭 명시", "주2: LDC 방식과 SVR(자동전압조정기)의 차이: LDC는 변전소 OLTC 제어 로직, SVR은 배전선로 도중에 설치하는 단권변압기"]}}, {"id": "T11-CC-Q1", "core_id": "c-pq", "linked_boxes": ["qx-134-3-5", "qx-135-1-5", "qx-139-1-13"], "question": "전력품질 3대 장해인 플리커(Flicker)·고조파(Harmonics)·전압불평형률($V_2/V_1$)의 발생 원인, 정량 평가 지표($\\Delta V_{10}$, $\\text{THD}$, $P_{st}$), 및 억제 대책은?", "exam_intent": "134회 3-5(플리커·고조파), 135회 1-5(전압불평형률), 139회 1-13(전압 과·저 영향) 기출입니다. 플리커의 $\\Delta V_{10}$(10Hz 환산 시감도, $0.45\\,\\text{V}$ 이하), 고조파의 $\\text{THD}$ 및 직렬리액터($6\\%$ vs $13\\%$)·능동필터(AF), 전압불평형률($\\frac{V_2}{V_1}\\times 100 \\le 2\\%$)과 유도전동기 역상과열 영향을 정량 수치와 함께 제시해야 70점대 답안이 됩니다.", "stage1_understanding": {"intuition": "전력품질은 전기가 얼마나 깨끗한 정현파($60\\,\\text{Hz}$, 일정 전압, 3상 대칭)인가를 따집니다. ① **플리커**는 제강용 아크로·용접기가 무효전력을 불규칙하게 확확 잡아당겨 조명이 깜빡거리는 현상(사람 눈은 $10\\,\\text{Hz}$ 깜빡임에 가장 예민!), ② **고조파**는 인버터·정류기 같은 비선형 부하가 정현파를 찌그러뜨려 $3, 5, 7$배수 주파수를 만드는 현상(콘덴서 과열·중성선 과열·변압기 소음), ③ **전압불평형**은 3상 전압 크기나 위상이 어긋나 역상분($V_2$)이 생기는 현상으로, 유도전동기에 역회전 토크와 극심한 회전자 과열을 일으킵니다.", "derivation_steps": ["플리커 평가 지표: ① $\\Delta V_{10}$(10Hz 등가 변동전압, 국내 기준 $0.45\\,\\text{V}$ 이하 또는 최대 $0.6\\,\\text{V}$), ② IEC $P_{st}$(단시간 플리커, $10\\,\\text{분}$ 측정, $\\le 1.0$) / $P_{lt}$(장시간, $2\\,\\text{시간}$, $\\le 0.8$). 대책: **전원측**(전용선·단락용량 증대·승압) + **수용가측**(SVC/STATCOM 고속 무효전력 보상, 직렬콘덴서).", "고조파 평가 지표($\\text{THD}$, 종합고조파왜형률): $$\\text{THD} = \\frac{\\sqrt{\\sum_{h=2}^{\\infty} V_h^2}}{V_1}\\times 100\\;[\\%]$$ 대책: ① 컨버터 다펄스화($6\\text{펄스} \\to 12\\text{펄스}$, $h = kp \\pm 1$로 5·7고조파 제거), ② 수동필터(L-C 동조필터, 콘덴서 직렬리액터 $6\\%$→5고조파 / $13\\%$→3고조파 억제), ③ **능동필터(Active Filter, 역위상 고조파 전류 주입)**, ④ 변압기 $\\Delta$결선(3의 배수 고조파 환류 차단).", "전압 불평형률(대칭좌표법 정의, IEC/IEEE 기준 $2\\%$ 이하): $$\\text{VUF} = \\frac{|V_2|}{|V_1|}\\times 100\\;[\\%]$$ 유도전동기 영향: 역상임피던스가 정상임피던스의 약 $1/5\\sim 1/7$에 불과해, 전압 불평형 $3\\%$만 생겨도 역상전류는 $15\\sim 20\\%$까지 폭증 → 회전자 과열·소음·출력 저감(Derating) 필수."], "worked_example": "전력용 콘덴서($X_C = 100\\,\\Omega$)에 제5고조파가 유입될 때 직렬리액터($X_L$)의 공진 조건은 $5 X_L = X_C / 5 \\implies X_L = \\frac{1}{25}X_C = 4\\%\\,X_C$이다. 여유를 두어 **$X_L = 6\\%\\,X_C$**를 달면 제5고조파에서 $5X_L - X_C/5 = 30 - 20 = +10\\,\\Omega$(유도성)가 되어 직렬공진·콘덴서 소손을 방지한다. (제3고조파 억제 시 $1/3^2 = 11.1\\% \\implies$ 여유 포함 **$13\\%$** 리액터 적용!)", "plant_matching": "발전소 $480\\,\\text{V}/6.9\\,\\text{kV}$ 인버터(VFD) 구동 펌프·팬 다수 설치 구역에서는 12펄스/18펄스 정류기나 능동고조파필터(AHF)로 IEEE 519 기준($\\text{THD}_V \\le 5\\%$)을 만족시키고, 콘덴서 뱅크에는 $6\\%$ 직렬리액터를 표준 부착합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["플리커(Flicker) 원인(아크로·용접기), 평가 지표($\\Delta V_{10} \\le 0.45\\,\\text{V}$, $P_{st}/P_{lt}$) 및 전원측/수용가측 대책", "고조파(Harmonics) 원인, $\\text{THD}$ 수식, 장해 5종 및 억제 대책 (다펄스화·직렬리액터 $6\\%/13\\%$·능동필터)", "전압 불평형률($\\frac{V_2}{V_1}\\times 100$) 정의 및 유도전동기 역상과열 영향·대책", "전압 과·저(과전압·저전압) 시 설비별 영향 비교표 (전동기·조명·변압기·콘덴서)"], "must_keywords": ["ΔV₁₀ ≤ 0.45V · P_st", "THD · 다펄스화(kp±1)", "직렬리액터 6%(5차) / 13%(3차)", "능동필터(AF)", "전압불평형률 V₂/V₁ ≤ 2%"], "sh_n_notes": ["주1: 직렬리액터 $6\\%$($>4\\%=1/5^2$)와 $13\\%$($>11.1\\%=1/3^2$)의 수학적 근거를 1줄로 적으면 채점관 즉각 호평", "주2: 유도전동기 전압 저하 시 $T \\propto V^2$로 토크 급감 + 일정 부하 유지 위해 전류 증가 → 권선 과열 소손"]}}]}</script>
+<script>
+const CORE_LABELS = JSON.parse(document.getElementById('core-labels').textContent);
+const DATA = JSON.parse(document.getElementById('pack-data').textContent);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function fmt(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+const root = document.getElementById('app');
+root.innerHTML = DATA.items.map((it, idx) => {
+  const core = CORE_LABELS[it.core_id] || it.core_id;
+  const boxes = it.linked_boxes.map(b => b.replace(/^(bk|qx)-/, '')).join(' · ');
+  const s1 = it.stage1_understanding;
+  const s2 = it.stage2_answer_blueprint;
+  const steps = s1.derivation_steps.map(s => `<li>${fmt(s)}</li>`).join('');
+  const skel = s2.hrdk_skeleton.map(s => `<li>${fmt(s)}</li>`).join('');
+  const kws = s2.must_keywords.map(k => `<span class="kw">${esc(k)}</span>`).join('');
+  const notes = s2.sh_n_notes.map(n => `<div class="shn">${fmt(n)}</div>`).join('');
+  return `
+    <article class="card">
+      <div class="meta">
+        <span class="badge core">${esc(core)}</span>
+        <span class="badge box">기출 ${esc(boxes)}</span>
+      </div>
+      <h2>Q${idx+1}. ${fmt(it.question)}</h2>
+      <div class="intent">
+        <div class="lbl">출제 의도 (왜 물어보는가?)</div>
+        <p>${fmt(it.exam_intent)}</p>
+      </div>
+      <details class="sec" open>
+        <summary>1단계 · 원리 이해 및 생략 없는 유도</summary>
+        <div class="body">
+          <div class="subttl">핵심 물리 직관</div>
+          <p>${fmt(s1.intuition)}</p>
+          <div class="subttl">단계별 수식 유도</div>
+          <ol class="steps">${steps}</ol>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>실전 수치 계산 &amp; 발전소 현장 매칭</summary>
+        <div class="body">
+          <div class="subttl">실제 숫자 시뮬레이션</div>
+          <p class="calc">${fmt(s1.worked_example)}</p>
+          <div class="subttl">발전소 현장 설비 매칭 (345kV / 11kV / 480V)</div>
+          <p class="plant">${fmt(s1.plant_matching)}</p>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>2단계 · 22줄 답안 서술 뼈대 (69~73점 핵심)</summary>
+        <div class="body">
+          <ol class="skel">${skel}</ol>
+          <div class="kws">${kws}</div>
+          <div class="notes">${notes}</div>
+        </div>
+      </details>
+    </article>`;
+}).join('');
+const tryMath = () => {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  } else {
+    setTimeout(tryMath, 80);
+  }
+};
+tryMath();
+</script>
+</body>
+</html>

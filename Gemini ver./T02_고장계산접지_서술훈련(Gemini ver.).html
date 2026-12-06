@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>테마 2 · 고장계산·중성점 접지 (Gemini ver.)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  --bg:#f6f1e8; --card:#fffdf9; --ink:#2e241b; --sub:#6b5a48;
+  --line:#e2d7c5; --g:#2f6f4e; --r:#b54a2a; --b:#275d8a;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.72;
+  -webkit-text-size-adjust:100%;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+main { max-width:740px; margin:0 auto; padding:18px 16px 80px; }
+header { margin-bottom:16px; }
+header .tag { display:inline-block; font-size:12px; font-weight:800; color:#fff; background:var(--b); padding:2px 8px; border-radius:6px; margin-bottom:6px; }
+header h1 { font-size:22px; margin:0 0 4px; line-height:1.3; }
+header p { margin:0; font-size:13.5px; color:var(--sub); }
+.card {
+  background:var(--card); border:1px solid var(--line);
+  border-radius:14px; padding:18px 16px; margin:16px 0;
+  box-shadow:0 1px 3px rgba(58,46,34,.05);
+}
+.meta { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; align-items:center; }
+.badge { font-size:12px; font-weight:700; padding:3px 8px; border-radius:6px; }
+.badge.core { background:#eaf3ee; color:var(--g); }
+.badge.box { background:#f3ece1; color:var(--sub); }
+.card h2 { font-size:18px; margin:4px 0 12px; line-height:1.45; }
+.intent {
+  background:#fff6ef; border-left:4px solid var(--r);
+  border-radius:0 10px 10px 0; padding:10px 13px; margin-bottom:12px;
+}
+.intent .lbl { font-size:12.5px; font-weight:800; color:var(--r); margin-bottom:3px; }
+.intent p { margin:0; font-size:14.5px; }
+details.sec {
+  border:1px solid var(--line); border-radius:10px;
+  margin:10px 0; background:#fff; overflow:hidden;
+}
+details.sec summary {
+  padding:11px 14px; font-weight:700; font-size:15px;
+  cursor:pointer; list-style:none; background:#faf6ef;
+  display:flex; justify-content:space-between; align-items:center;
+}
+details.sec summary::-webkit-details-marker { display:none; }
+details.sec summary::after { content:"＋"; color:var(--sub); font-weight:700; }
+details.sec[open] summary::after { content:"－"; }
+.body { padding:13px 15px; font-size:15px; }
+.body p { margin:0 0 10px; }
+.subttl { font-size:13px; font-weight:800; color:var(--g); margin:12px 0 6px; }
+.subttl:first-child { margin-top:0; }
+ol.steps, ol.skel { margin:0 0 8px; padding-left:22px; }
+ol.steps li, ol.skel li { margin:8px 0; }
+.katex-display { overflow-x:auto; overflow-y:hidden; padding:6px 0; margin:6px 0 !important; }
+.calc {
+  background:#f4f8fb; border-left:3px solid var(--b);
+  padding:10px 12px; border-radius:0 8px 8px 0; font-size:14.5px;
+}
+.plant {
+  background:#f2f8f4; border-left:3px solid var(--g);
+  padding:10px 12px; border-radius:0 8px 8px 0; font-size:14.5px;
+}
+.kws { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+.kw {
+  background:#3a2e22; color:#fffdf9; font-size:12.5px;
+  font-weight:600; padding:3px 9px; border-radius:999px;
+}
+.shn {
+  font-size:13.5px; color:#5a3a1b; background:#fdf5e6;
+  border:1px dashed #d8b98a; border-radius:8px;
+  padding:7px 10px; margin-top:6px;
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="tag">Gemini ver.</span>
+    <h1>테마 2 · 고장계산·중성점 접지</h1>
+    <p>69~73점 안정 합격용 세로 스크롤 서술 훈련판 (KaTeX 수식 무손실 적용)</p>
+  </header>
+  <div id="app"></div>
+</main>
+<script type="application/json" id="core-labels">{"c-trf": "CORE 01 · 변압기 등가회로·%Z·전압변동률·단권", "c-tloss": "CORE 02 · 변압기 손실·최고효율·전일효율", "c-para": "CORE 03 · 변압기 병렬운전", "c-diff": "CORE 04 · 여자돌입전류·비율차동보호(87T)", "c-fault": "CORE 05 · 고장계산·대칭좌표법·%Z", "c-ground": "CORE 06 · 중성점 접지방식·유효접지", "c-syngen": "CORE 07 · 동기발전기·단락비·병렬운전", "c-cap": "CORE 08 · 가능출력곡선·진상운전 / 송전용량·전력원선도", "c-dg": "CORE 09 · 분산전원 계통연계·FRT", "c-prot": "CORE 10/A · 보호계전·배전 보호협조·거리계전기", "c-breaker": "CORE 11 · 차단기·TRV·가혹차단·제어회로", "c-freq": "CORE A · 주파수·유효전력 제어·관성", "c-flow": "CORE B · 조류계산·최적조류(OPF)", "c-hvdc": "CORE A · HVDC 변환 원리(LCC·VSC·SCR)", "c-acdc": "CORE B · HVAC vs HVDC·충전장해·해상풍력", "c-wind": "CORE A · 풍력발전·출력제어·Type 1~4", "c-recon": "CORE B · 신재생 송전연계·FRT·GFM·STATCOM", "c-gdesign": "CORE A · 접지설계(Mesh·61.8% 법칙)", "c-gsys": "CORE B · 계통접지·케이블 시스·GTR·변압기 절연", "c-stab": "CORE A · 계통안정도·동요방정식·등면적법·PSS·SSR", "c-vq": "CORE B · 전압·무효전력·P-V/Q-V·FACTS", "c-ops": "CORE C · 안전도제어·SPS·SAIFI/SAIDI·경제운용", "c-line": "CORE A · 선로정수·진행파·SIL", "c-env": "CORE C · 유도장해·전선진동·이도·코로나", "c-dcfg": "CORE A · 배전계통 구성·3분할3연계·ADMS", "c-dload": "CORE B · 부하계수·손실계수·LDC·중성선 단선", "c-pq": "CORE C · 전력품질(플리커·고조파·불평형)", "c-steam": "CORE A · 기력발전(랭킨·재열·재생·환경설비)", "c-gt": "CORE B · 가스터빈·복합발전(CCPP)·HRSG", "c-nuc": "CORE C · 원자력(PWR/BWR·SMR·고속증식로·해체)", "c-hydro": "CORE D · 수력·비속도·캐비테이션·가변속 양수", "c-ess": "CORE A · 에너지저장(ESS)·열폭주·발전제약완화", "c-res": "CORE B · 태양광 직병렬·연료전지·초전도", "c-grid": "CORE C · VPP·NWA·재생입찰·AI 데이터센터", "c-sub": "CORE B · 변전설비(1.5CB·GIS·DGA·피뢰기·철공진)", "c-cable": "CORE C · 지중케이블(열화진단·전식·잼레이쇼·손실)"}</script>
+<script type="application/json" id="pack-data">{"schema_version": "1.2", "math_format": "latex", "version_tag": "Gemini ver.", "theme_id": "02", "theme_file": "02_테마2_고장계산접지_위치복원.html", "theme_name": "테마 2 · 고장계산·중성점 접지", "target_score": "69~73점 안정 합격용 서술 훈련팩", "updated_at": "2026-12-06", "items": [{"id": "T02-C05-Q1", "core_id": "c-fault", "linked_boxes": ["bk-58", "bk-75-4-4", "bk-125-4-2"], "question": "1선 지락 고장 시 정상·역상·영상 등가회로가 왜 '직렬'로 연결되고, 고장점 저항 $R_F$에는 왜 3배($3R_F$)가 붙는가?", "exam_intent": "대칭좌표법 공식을 단순 암기한 수험생과, 고장점의 물리적 경계조건($I_b=I_c=0$, $V_a=R_F I_a$)에서 등가회로를 스스로 도출할 수 있는 실무자를 가려내기 위한 핵심 문항입니다. $3R_F$(또는 중성점 저항 $3R_n$)를 빠뜨려 계산을 틀리는 함정이 매년 반복됩니다.", "stage1_understanding": {"intuition": "3상 중 $a$상 한 가닥만 땅에 닿아 전류가 빠져나가므로 건전상 $b, c$상 전류는 $0$입니다. 대칭분(정상·역상·영상) 입장에서는 $a$상이라는 단 하나의 통로를 같이 통과해야 하므로 세 회로의 전류가 똑같아지고($I_{a1}=I_{a2}=I_{a0}$), 전류가 같은 회로는 전기공학에서 곧 '직렬 연결'입니다. 또한 땅으로 빠지는 전체 지락전류는 $I_a = 3I_{a0}$인데 영상회로에는 대표 전류 $I_{a0}$만 흐르는 것으로 그리므로, 동일한 전압강하($I_a R_F = 3I_{a0} R_F$)를 맞추기 위해 저항을 3배($3R_F$)로 키워 넣습니다.", "derivation_steps": ["경계조건 설정 ($a$상 지락, 고장점 저항 $R_F$): $$I_b = 0,\\quad I_c = 0,\\quad V_a = R_F I_a$$", "대칭분 전류 변환식 대입: $$\\begin{bmatrix} I_{a0} \\\\ I_{a1} \\\\ I_{a2} \\end{bmatrix} = \\frac{1}{3}\\begin{bmatrix} 1 & 1 & 1 \\\\ 1 & a & a^2 \\\\ 1 & a^2 & a \\end{bmatrix}\\begin{bmatrix} I_a \\\\ 0 \\\\ 0 \\end{bmatrix} \\implies I_{a0} = I_{a1} = I_{a2} = \\frac{1}{3}I_a$$ 세 대칭분 전류가 동일하므로 등가회로는 **직렬 접속**됩니다.", "전압 경계조건 전개: $$V_a = V_{a0} + V_{a1} + V_{a2} = R_F I_a = (3R_F) I_{a0}$$", "발전기 기본식($V_{a1}=E_a-Z_1 I_{a1}$, $V_{a2}=-Z_2 I_{a2}$, $V_{a0}=-Z_0 I_{a0}$)을 합산 정리: $$E_a - (Z_1 + Z_2 + Z_0)I_{a1} = 3R_F I_{a1} \\implies I_{a1} = \\frac{E_a}{Z_1 + Z_2 + Z_0 + 3R_F}$$", "최종 1선 지락전류 (중성점 접지저항 $R_n$ 존재 시 $Z_0$에 $3R_n$ 추가): $$I_g = I_a = 3I_{a1} = \\frac{3E_a}{Z_1 + Z_2 + Z_0 + 3R_F}$$"], "worked_example": "$154\\,\\text{kV}$ 계통($100\\,\\text{MVA}$ 기준, $I_{\\text{base}} = \\frac{100\\times 10^3}{\\sqrt{3}\\times 154} = 374.9\\,\\text{A}$)에서 $\\%X_1=\\%X_2=15\\%$, $\\%X_0=30\\%$, 고장점 저항 $R_F=10\\,\\Omega$라 하자. 기준 임피던스 $Z_{\\text{base}} = \\frac{154^2}{100} = 237.16\\,\\Omega$이므로 $\\%R_F = \\frac{10}{237.16}\\times 100 = 4.22\\%$이며, 직렬 회로에는 $3\\%R_F = 12.66\\%$가 들어간다. $$I_{1\\text{LG}} = \\frac{3\\times 100}{\\sqrt{12.66^2 + (15+15+30)^2}}\\times 374.9 = \\frac{300}{61.32}\\times 374.9 = 1{,}834\\,\\text{A}$$ 만약 $3$배를 잊고 $4.22\\%$만 넣으면 오차가 커지며, $22.9\\,\\text{kV}$ 배전계통에서는 $R_F$ 비중이 훨씬 커져 치명적 오답이 된다.", "plant_matching": "발전소 $345\\,\\text{kV}$ 주변압기($\\Delta\\text{-}Y_g$) 2차측 중성점을 직접접지하면 영상전류 $3I_0$가 대지→중성점→변압기 권선으로 귀환하며 $\\Delta$권선이 순환전류를 받아줘 $Z_0$가 작아집니다. 반면 $11\\,\\text{kV}$ 발전기 중성점은 고저항접지(변압기+2차 저항, 등가 $R_n$ 수백~수천 $\\Omega$)를 써서 $3R_n$을 극대화해 지락전류를 $5\\sim 10\\,\\text{A}$ 이하로 억제하여 고정자 철심 소손을 방지합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["1선 지락 고장의 경계조건 ($I_b=I_c=0$, $V_a=R_F I_a$)", "대칭분 전류 유도 및 직렬 등가회로 도식 ($3R_F$, $3R_n$ 명시)", "1선 지락전류($I_g$) 및 건전상 전압($V_b, V_c$) 산출식", "실무 검토 (고장저항 3배 반영 이유 및 보호계전 SGR/51G 정정 영향)"], "must_keywords": ["경계조건", "직렬접속", "3R_F", "3R_n", "영상귀로", "고정자 철심 소손 방지"], "sh_n_notes": ["주1: 영상회로 전류는 $I_{a0}$지만 실제 접지점 전류는 $3I_{a0}$ → 등가회로 저항 3배 필수", "주2: $\\Delta$결선은 영상전류의 '벽(차단)'이자 '순환통로' → 전원측 영상임피던스 분리"]}}, {"id": "T02-C05-Q2", "core_id": "c-fault", "linked_boxes": ["bk-119-4-3", "bk-112-2-1", "bk-108-2-4"], "question": "발전기 2상 단락전류가 3상 단락전류의 정확히 $86.6\\%$($\\frac{\\sqrt{3}}{2}$)가 되는 조건과 물리적 이유는 무엇이며, 고장 종류별 등가 정상 임피던스는 어떻게 정리되는가?", "exam_intent": "2상 단락(LL)이 대지와 무관하여 영상분이 $0$임을 이해하고 있는지, 그리고 '$X_1 = X_2$'라는 가정(정지기기 또는 발전기 차과도 상태)이 깨질 때(과도·동기 상태)는 $86.6\\%$가 성립하지 않는다는 공학적 전제를 짚어낼 수 있는지 검증하는 문제입니다.", "stage1_understanding": {"intuition": "$b$상과 $c$상이 서로 맞붙는 2상 단락은 대지로 전류가 빠지지 않으므로 영상분($I_{a0}$)이 $0$입니다. 전류가 $b$상으로 나가서 $c$상으로 그대로 돌아오므로 정상분과 역상분이 크기 같고 방향 반대($I_{a1}=-I_{a2}$)가 되며 두 등가회로는 '병렬'로 연결됩니다. 구동 전압은 선간전압($\\sqrt{3}E_a$)이지만 전류가 두 상($Z_1+Z_2$)을 왕복하므로 분모가 2배가 되어 자연스럽게 $\\frac{\\sqrt{3}}{2} \\approx 86.6\\%$가 됩니다.", "derivation_steps": ["3상 단락전류 기준식: $$I_{3\\phi} = \\frac{E_a}{Z_1}$$", "2상 단락($b\\text{-}c$상) 경계조건: $$I_a = 0,\\quad I_b + I_c = 0\\;(I_c = -I_b),\\quad V_b = V_c$$", "대칭분 전류 변환: $$I_{a0} = \\frac{1}{3}(I_a+I_b+I_c) = 0,\\quad I_{a1} = -I_{a2} = \\frac{a - a^2}{3}I_b = \\frac{j}{\\sqrt{3}}I_b$$", "전압 조건($V_b=V_c$) 대입: $$a^2 V_{a1} + a V_{a2} = a V_{a1} + a^2 V_{a2} \\implies V_{a1} = V_{a2}\\;\\text{(정상·역상 병렬 접속)}$$", "발전기 기본식 대입 및 $b$상 고장전류 크기 도출: $$E_a - Z_1 I_{a1} = Z_2 I_{a1} \\implies I_{a1} = \\frac{E_a}{Z_1 + Z_2},\\quad |I_{2\\phi}| = |I_b| = \\frac{\\sqrt{3}E_a}{Z_1 + Z_2}$$", "3상 단락전류 대비 비율 ($Z_1 \\approx Z_2$ 조건일 때 성립): $$\\frac{|I_{2\\phi}|}{|I_{3\\phi}|} = \\frac{\\sqrt{3}Z_1}{Z_1 + Z_2} \\xrightarrow{\\;Z_1 = Z_2\\;} \\frac{\\sqrt{3}}{2} \\approx 0.866\\;(86.6\\%)$$"], "worked_example": "$11\\,\\text{kV}$, $100\\,\\text{MVA}$ 발전기($I_n = 5{,}249\\,\\text{A}$)에서 차과도 리액턴스 $X''_d = 15\\%$, 역상 리액턴스 $X_2 = 15\\%$라면 $I_{3\\phi} = \\frac{100}{15}\\times 5{,}249 = 34{,}993\\,\\text{A}$, $I_{2\\phi} = \\frac{\\sqrt{3}\\times 100}{15+15}\\times 5{,}249 = 30{,}305\\,\\text{A}$($86.6\\%$)이다. 만약 고장 지속 후 과도 상태($X'_d=25\\%$, $X_2=15\\%$)로 넘어가면 비율은 $\\frac{\\sqrt{3}\\times 25}{25+15} = 1.083\\,(108.3\\%)$로 오히려 2상 단락전류가 3상 단락전류보다 커지는 역전 현상이 발생한다.", "plant_matching": "발전소 $480\\,\\text{V}$ 소내 전동기반이나 $6.9\\,\\text{kV}$ 고압반 차단기 차단용량(IC) 선정 시에는 최악 조건인 3상 단락($100\\%$)을 기준으로 하지만, 보호계전기(51/50 OCR) 최소 동작전류 정정 시에는 선로 말단 2상 단락전류($86.6\\%$)에서도 확실히 동작하도록 감도(Sensitivity)를 검증합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["2상 단락 고장의 경계조건 및 대칭분 등가회로 (정상·역상 병렬, 영상 분리)", "2상 단락전류 유도 및 3상 단락전류 대비 비율($\\frac{\\sqrt{3}}{2}=86.6\\%$) 증명", "고장 종류별 등가 정상 고장임피던스($Z_f$) 비교표 ($3\\phi: 0$, $2\\phi: Z_2$, $1\\text{LG}: Z_2+Z_0$, $2\\text{LG}: Z_2 \\parallel Z_0$)", "실무 검토 ($X_1 \\neq X_2$인 발전기 과도/정상상태 예외 및 계전기 감도 정정 적용)"], "must_keywords": ["영상분 0", "정상·역상 병렬접속", "Z1=Z2 조건", "86.6%", "등가 정상 임피던스"], "sh_n_notes": ["주1: $86.6\\%$는 반드시 $Z_1 = Z_2$일 때만 성립(발전기 과도·동기 상태에서는 $X_1 > X_2$로 $86.6\\%$ 초과 가능)", "주2: 보호계전기 최소 감도 검토는 '말단 2상 단락전류' 기준"]}}, {"id": "T02-C05-Q3", "core_id": "c-fault", "linked_boxes": ["bk-115-3-5", "bk-75-4-3"], "question": "전압 계급이 섞인 계통($345\\,\\text{kV}$–$154\\,\\text{kV}$–$22.9\\,\\text{kV}$)에서 $\\%Z$법이 $\\Omega$법보다 압도적으로 유리한 이유와, 기준용량 환산 및 $\\Delta\\text{-}Y_g$ 변압기 영상회로 처리 규칙은?", "exam_intent": "25점형 단락·지락 계산 문제에서 수험생들이 가장 많이 실수하는 '기준용량(MVA) 미통일'과 '$\\Delta$결선 뒤쪽 전원측 영상임피던스 포함 오류'를 정확히 걸러내는 실전 계산 핵심입니다.", "stage1_understanding": {"intuition": "$\\Omega$법으로 계산하면 변압기를 지날 때마다 권수비의 제곱($a^2$)을 곱해 전압 계급을 일일이 환산해야 합니다. 반면 $\\%Z$는 '정격전류를 흘렸을 때 정격전압 대비 몇 $\\%$의 전압강하가 생기는가'라는 무차원 비율이므로 변압기 1차측에서 보나 2차측에서 보나 값이 똑같습니다(권수비 환산 소멸). 단, 기기마다 자기 정격용량 기준으로 $\\%Z$가 적혀 있으므로 계통 전체를 하나의 공통 기준용량(보통 $100\\,\\text{MVA}$)으로 체급을 통일해 주어야 더할 수 있습니다.", "derivation_steps": ["$\\%Z$ 정의식 ($V$: 선간전압 $\\text{kV}$, $P_{\\text{base}}$: 3상 기준용량 $\\text{MVA}$, $Z$: 1상 $\\Omega$): $$\\%Z = \\frac{I_n Z}{V_n}\\times 100 = \\frac{Z}{Z_{\\text{base}}}\\times 100,\\qquad Z_{\\text{base}} = \\frac{V^2}{P_{\\text{base}}}\\;[\\Omega]$$", "기준용량 환산식 (기준용량이 커지면 $\\%Z$도 비례 증가): $$\\%Z_{\\text{new}} = \\%Z_{\\text{old}} \\times \\frac{P_{\\text{base}}}{P_{\\text{old}}}$$", "3상 단락전류 및 단락용량 산출식: $$I_s = \\frac{100}{\\%Z_1}\\cdot I_{\\text{base}},\\qquad P_s = \\frac{100}{\\%Z_1}\\cdot P_{\\text{base}}$$", "$\\Delta\\text{-}Y_g$ 변압기 영상회로 규칙: $\\Delta$측은 영상전류가 선로로 나가지 못하고 권선 내부에서 순환하므로 영상등가회로에서 $\\Delta$측 선로는 **개방(차단)**, 변압기 권선은 **대지 단락** 처리합니다. 따라서 $Y_g$측 지락 시 $\\Delta$ 너머 전원측 $\\%Z_0$는 직렬 합산에서 반드시 제외합니다."], "worked_example": "$22.9\\,\\text{kV}$ 배전계통($100\\,\\text{MVA}$ 기준, $I_{\\text{base}} = 2{,}521\\,\\text{A}$)에서 $154/22.9\\,\\text{kV}$ $\\Delta\\text{-}Y_g$ 주변압기($45\\,\\text{MVA}$, $\\%X=12\\%$), 배전선로($\\%X_1=15\\%$, $\\%X_0=45\\%$), 전원측($\\%X_1=5\\%$, $\\%X_0=8\\%$)인 경우: ① 변압기 환산 $\\%X_T = 12\\%\\times\\frac{100}{45} = 26.67\\%$. ② 정상분 합계 $\\%X_{1,\\text{tot}} = 5 + 26.67 + 15 = 46.67\\%$ → $I_{3\\phi} = \\frac{100}{46.67}\\times 2{,}521 = 5{,}402\\,\\text{A}$. ③ 영상분 합계 $\\%X_{0,\\text{tot}} = 0\\,(\\Delta\\text{측 차단!}) + 26.67 + 45 = 71.67\\%$. 전원측 $\\%X_0(8\\%)$를 실수로 더하면 오답!", "plant_matching": "발전소 $345\\,\\text{kV}$ 송전망—주변압기($345\\,\\text{kV}\\;Y_g / 11\\,\\text{kV}\\;\\Delta$)—발전기($11\\,\\text{kV}\\;Y$) 계통에서 $345\\,\\text{kV}$ 모선 지락 시, 주변압기 저압측이 $\\Delta$결선이므로 발전기측 영상임피던스는 $345\\,\\text{kV}$ 지락전류에 전혀 기여하지 않으며 오직 주변압기 자체의 $\\%X_0$와 $345\\,\\text{kV}$ 계통측 $\\%X_0$만 병렬로 기여합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["계산 조건 정리 및 기준용량($100\\,\\text{MVA}$)·기준전류($I_{\\text{base}}$) 산출", "기기별 $\\%Z$ 기준용량 환산 및 정상분/영상분 $\\%$임피던스도 ($\\Delta$측 개방 표시)", "3상 단락전류($I_{3\\phi}$) 및 1선 지락전류($I_{1\\text{LG}}$, $3\\%R_F$ 포함) 산출", "결과 비교표 및 실무 검토 (차단기 정격차단전류·보호계전기 정정)"], "must_keywords": ["기준용량 통일", "권수비 환산 불필요", "Δ-Yg 영상분 차단", "Z_base = V²/P_base", "3%R_F"], "sh_n_notes": ["주1: 단위 실수 방지를 위해 $Z_{\\text{base}} = \\text{kV}^2 / \\text{MVA}$를 먼저 구한 뒤 $\\%Z = (Z/Z_{\\text{base}})\\times 100$ 적용", "주2: $\\Delta$결선 뒤 전원측 $\\%Z_0$ 제외 여부를 채점관이 가장 먼저 확인"]}}, {"id": "T02-C06-Q1", "core_id": "c-ground", "linked_boxes": ["bk-99-4-5", "bk-140-4-1"], "question": "중성점 접지 방식(비접지·소호리액터·저항·직접접지)을 선택할 때 왜 '지락전류 크기'와 '건전상 전위상승'이 항상 시소 관계(트레이드오프)를 이루는가?", "exam_intent": "4가지 접지방식 표를 기계적으로 외우는 것이 아니라, 중성점 임피던스($Z_n$) 크기가 영상임피던스($Z_0 = Z_{0s}+3Z_n$)를 지배하며 그 결과 지락전류·이상전압·절연레벨·유도장해·보호계전 감도가 한 줄의 인과관계로 결정됨을 설명할 수 있는지 평가합니다.", "stage1_understanding": {"intuition": "중성점은 3상 전압 삼각형의 '중심축(압정)'입니다. 압정(직접접지, $Z_n=0$)을 땅에 꽉 박아두면 $a$상이 땅에 닿아도 중심축이 안 움직여 건전상 전압이 거의 안 오르지만(절연 유리), 대신 고장전류가 엄청나게 솟구칩니다(유도장해·차단기 부담). 반대로 압정을 뽑아두면(비접지, $Z_n=\\infty$) 땅으로 흐르는 전류는 대지정전용량 충전전류뿐이라 매우 작지만, $a$상이 $0\\,\\text{V}$로 주저앉는 순간 중심축이 통째로 들려 건전상 전압이 선간전압($\\sqrt{3}$배 $= 173\\%$)까지 치솟습니다.", "derivation_steps": ["중성점 전위상승식 ($Z_0$에 $3Z_n$ 포함): $$V_n = -V_{a0} = \\frac{Z_0}{Z_1 + Z_2 + Z_0} E_a$$", "비접지($Z_n = \\infty \\implies Z_0 \\gg Z_1, Z_2$): $V_n \\approx E_a$가 되어 건전상 전압이 $V_b = E_b - E_a = \\sqrt{3}E_a\\angle -150^\\circ$($173\\%$, 아크 지락 시 $3\\sim 6$배 이상전압)로 상승. 반면 지락전류는 $I_g = 3\\omega C_s E_a$ 수준으로 매우 작음.", "직접접지($Z_n = 0 \\implies Z_0 \\approx Z_1$): $V_n \\le \\frac{1}{3}E_a$로 억제되어 건전상 전압이 $1.25\\sim 1.38$배($\\le 1.4$배) 이내 → 변압기 단절연(Graded Insulation) 채택 가능. 대신 $I_g = \\frac{3E_a}{Z_1+Z_2+Z_0}$가 3상 단락전류에 육박.", "중간 타협: 저항접지($R_n$으로 $I_g$ 제한) 및 소호리액터접지($\\omega L = \\frac{1}{3\\omega C_s}$ 병렬공진으로 지락전류 상쇄·자연소호)."], "worked_example": "$345\\,\\text{kV}$ 초고압 송전선로에서 만약 비접지를 쓰면 건전상 상전압이 $199.2\\,\\text{kV} \\to 345\\,\\text{kV}$($1.73$배, 아크 시 $1{,}000\\,\\text{kV}$ 이상)로 치솟아 철탑 애자·변압기 절연비가 천문학적으로 상승한다. 그래서 $154\\,\\text{kV}$·$345\\,\\text{kV}$·$765\\,\\text{kV}$는 반드시 직접접지(유효접지)를 써서 건전상 전압을 $1.4$배 이하로 눌러 절연비를 줄이고, 큰 지락전류는 고속차단기($2\\sim 3$사이클)와 재폐로로 해결한다.", "plant_matching": "한 발전소 안에서도 전압 계급별로 3가지 방식이 공존합니다: ① $345\\,\\text{kV}$ 스위치야드·주변압기 고압측 = 직접접지(절연비 저감 최우선), ② $11\\,\\text{kV}$ 발전기·$6.9\\,\\text{kV}$ 소내 고압반 = 고저항/저저항 접지(고정자 철심 소손 방지), ③ $480\\,\\text{V}$ 소내 필수 저압반 = 비접지 또는 고저항접지(1선 지락 시 발전소 정지 방지)."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["중성점 접지의 목적 및 4가지 방식 분류 (비접지·소호리액터·저항·직접)", "중성점 임피던스($Z_n$)에 따른 지락전류($I_g$)와 건전상 전위상승($V_b, V_c$) 관계식 및 페이저도", "4가지 접지방식 핵심 비교표 (지락전류·이상전압·절연방식·유도장해·보호계전·적용전압)", "국내 계통 및 발전소 전압계급별 적용 현황 ($345\\,\\text{kV}/154\\,\\text{kV}/22.9\\,\\text{kV}\\text{-}y/11\\,\\text{kV}/480\\,\\text{V}$)"], "must_keywords": ["트레이드오프", "건전상 전위상승(√3배)", "단절연(Graded Insulation)", "소호리액터 병렬공진", "고속재폐로"], "sh_n_notes": ["주1: 4방식 비교표는 '전류·전압·절연·유도·계전·적용' 6개 행으로 고정하면 10분 내 작성 가능", "주2: 비접지 1선 지락 시 $V_a=0$, $V_b=\\sqrt{3}E_a$, $V_c=\\sqrt{3}E_a$ 페이저 삼각형 이동 도식 필수"]}}, {"id": "T02-C06-Q2", "core_id": "c-ground", "linked_boxes": ["bk-140-4-1"], "question": "유효접지(Effective Grounding)의 정량 조건($\\frac{X_0}{X_1} \\le 3$, $\\frac{R_0}{X_1} \\le 1$)에서 왜 '$I_{1\\text{LG}} \\ge 0.6 I_{3\\phi}$($60\\%$)'가 도출되며, 건전상 전위상승은 왜 $1.4$배 이하로 제한되는가?", "exam_intent": "140회 4교시 1번 최신 기출 원형으로, 유효접지 조건($\\frac{X_0}{X_1}\\le 3$, $\\frac{R_0}{X_1}\\le 1$)을 단순 암기하는 수준을 넘어 실제 지락전류식과 3상 단락전류식의 비율($60\\%$) 및 접지계수($1.4$배 = 선간전압의 $80\\%$)를 수식으로 직접 증명할 수 있는지 묻는 고득점 변별 문항입니다.", "stage1_understanding": {"intuition": "유효접지란 '직접접지를 했는데 계통 임피던스상 정말로 직접접지 효과(건전상 전압 $\\le 1.4$배)가 나는가?'를 판정하는 합격 기준선입니다. 저항을 무시한 한계점($X_0=3X_1$, $X_2=X_1$)을 대입하면 1선 지락 회로의 전체 임피던스는 $X_1+X_1+3X_1=5X_1$이 됩니다. 1선 지락전류는 분자에 $3$이 곱해지므로 $I_{1\\text{LG}} = \\frac{3E}{5X_1} = 0.6\\,I_{3\\phi}$, 즉 정확히 3상 단락전류의 $60\\%$가 됩니다.", "derivation_steps": ["유효접지 정의(IEEE/KEC): 1선 지락 시 건전상 대지전압이 평상시 선간전압의 $80\\%$ 이하($= 0.8\\sqrt{3}E_a = 1.386 E_a \\approx 1.4 E_a$ 이하).", "임피던스 조건 (단, $X_1 \\approx X_2$, $R_1 \\approx 0$ 가정): $$0 < \\frac{X_0}{X_1} \\le 3,\\qquad 0 \\le \\frac{R_0}{X_1} \\le 1$$", "한계조건($R_0=0$, $X_0=3X_1$)에서 1선 지락전류 대 3상 단락전류 비율 유도: $$I_{3\\phi} = \\frac{E_a}{X_1},\\qquad I_{1\\text{LG}} = \\frac{3E_a}{X_1 + X_2 + X_0} = \\frac{3E_a}{X_1 + X_1 + 3X_1} = \\frac{3}{5}\\frac{E_a}{X_1} = 0.6\\,I_{3\\phi}$$ 따라서 $\\frac{X_0}{X_1} \\le 3$이면 분모가 $5X_1$ 이하이므로 항상 $I_{1\\text{LG}} \\ge 0.6\\,I_{3\\phi}$ ($60\\%$ 이상) 성립.", "건전상 전위상승 검증 ($\\frac{X_0}{X_1}=3$, $R_0=0$일 때): $$\\left|\\frac{V_b}{E_a}\\right| = \\left|a^2 - \\frac{Z_0 - Z_1}{2Z_1 + Z_0}\\right| = \\left|(-0.5 - j0.866) - \\frac{2}{5}\\right| = \\sqrt{0.9^2 + 0.866^2} = 1.249\\text{배}$$ ($\\frac{R_0}{X_1}=1$까지 포함하면 최대 $1.386\\text{배} \\le 1.4\\text{배}$)", "비접지 중성점 전위상승 $\\le$ 상전압 $\\times 85\\%$의 목적: 비접지·고저항접지 계통에서 상시 불평형이나 1선 지락 시 중성점 전위가 과도하게 상승해 피뢰기 오동작·GPT 소손·절연파괴가 일어나는 것을 방지하기 위한 기준."], "worked_example": "$154\\,\\text{kV}$ 변전소에서 $X_1=X_2=10\\%$일 때: ① $X_0=25\\%$이면 $\\frac{X_0}{X_1}=2.5\\le 3$(유효접지 합격) → $\\frac{I_{1\\text{LG}}}{I_{3\\phi}} = \\frac{3}{1+1+2.5}=66.7\\%$($\\ge 60\\%$), 건전상 전압 $\\approx 1.20$배 → $154\\,\\text{kV}$ 피뢰기 정격전압을 $144\\,\\text{kV}$(유효접지용, $80\\%$급)로 낮춰 BIL $650\\,\\text{kV}$(저감절연) 적용 가능. ② 주변압기 중성점 접지를 일부 개방해 $X_0=40\\%$가 되면 $\\frac{X_0}{X_1}=4>3$(유효접지 탈락) → $I_{1\\text{LG}}/I_{3\\phi}=50\\%$($<60\\%$), 건전상 전압 $1.4$배 초과 위험으로 피뢰기 소손 우려 발생.", "plant_matching": "발전소 $345\\,\\text{kV}$ 스위치야드에서는 지락전류가 너무 커서 차단기 정격을 넘을 우려가 있을 때, 여러 대의 주변압기 중 일부의 중성점 접지 단로기(NGDS)를 개방하여 $X_0$를 키웁니다. 이때 $\\frac{X_0}{X_1}$이 $3$을 넘지 않도록(유효접지 유지 범위 내에서만) 개방 대수를 결정하는 것이 현장 계통운용의 핵심입니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["유효접지의 정의 및 임피던스 조건 ($\\frac{X_0}{X_1}\\le 3$, $\\frac{R_0}{X_1}\\le 1$, 접지계수 $\\le 80\\%$)", "$I_{1\\text{LG}} \\ge 0.6 I_{3\\phi}$ ($60\\%$) 수식 증명 및 $X_0/X_1$ 변화 곡선 도식", "건전상 전위상승($\\le 1.4$배) 유도 및 저감절연·피뢰기 정격전압 저감 효과", "비접지 중성점 전위상승($\\le 85\\%$) 제한 목적 및 실무 운용(변압기 중성점 개방 한계)"], "must_keywords": ["X0/X1 ≤ 3", "R0/X1 ≤ 1", "I_1LG ≥ 0.6 I_3φ", "접지계수 80%(1.4배)", "저감절연(BIL)", "피뢰기 정격전압 저감"], "sh_n_notes": ["주1: $\\frac{3}{1+1+3} = \\frac{3}{5} = 0.6\\,(60\\%)$ 한 줄 유도가 140회 4-1 채점의 핵심 득점 포인트", "주2: 유효접지 → 피뢰기 정격전압 $80\\%$ 저감 → 변압기 BIL 저감 → 단절연 채택의 경제성 연결고리 강조"]}}, {"id": "T02-C06-Q3", "core_id": "c-ground", "linked_boxes": ["bk-99-4-5"], "question": "비접지 계통에서 1선 지락 시 영상전압($V_0$)은 어떻게 검출(GPT 오픈델타)하며, 왜 고장점 저항($R_F$)이 커지거나 선로가 길어지면 선택지락계전기(SGR) 감도가 떨어지는가?", "exam_intent": "비접지 배전·구내 계통($6.6\\,\\text{kV}/3.3\\,\\text{kV}$) 보호의 핵심인 GPT(접지형 계기용변압기) + CLR(한류저항기) + ZCT + SGR의 동작 원리를 '영상전압 산출식'과 '충전전류 위상'으로 설명할 수 있는지 평가합니다.", "stage1_understanding": {"intuition": "비접지 계통은 지락전류가 수 $\\text{A}$ 이하로 너무 작아 일반 과전류계전기(OCR)로는 지락을 못 잡습니다. 대신 1선 지락 시 계통 전체의 중성점이 $E_a$만큼 확 들리므로, GPT 2차측을 삼각형으로 열고 한 귀퉁이를 끊어둔 '오픈델타(Open-Delta)' 단자에서 3상 전압의 합($V_a+V_b+V_c = 3V_0$)을 뽑아내 지락을 감지합니다. 이때 고장점 저항 $R_F$가 크면 전류가 못 흘러 중성점이 덜 들리므로 $V_0$가 뚝 떨어지고, 선로가 길어지면 대지정전용량 $C$가 커져 고장저항과 분압이 심해지고 위상이 틀어져 SGR 부동작이 생깁니다.", "derivation_steps": ["비접지 계통 1선 지락 시 3상 대지 어드미턴스($Y_0 = j3\\omega C$)와 고장점 컨덕턴스($G_F = \\frac{1}{R_F}$)의 영상등가회로 구성.", "중성점 영상전압($V_0$) 분압식 유도: $$V_0 = -E_a \\frac{G_F}{G_F + j3\\omega C} = \\frac{-E_a}{1 + j3\\omega C R_F}$$", "영상전압 크기 및 위상각 정리: $$|V_0| = \\frac{E_a}{\\sqrt{1 + (3\\omega C R_F)^2}},\\qquad \\theta = \\tan^{-1}(3\\omega C R_F)$$", "GPT 오픈델타 출력전압: $V_{\\text{od}} = \\frac{1}{n_{\\text{GPT}}}\\cdot 3V_0$ (완전 지락 $R_F=0$일 때 상전압 $110\\,\\text{V}$ 기준 $190\\,\\text{V}$ 또는 권수비 조정 시 $110\\,\\text{V}$ 출력).", "SGR 감도 저하 원인 2가지: 식 $|V_0| = \\frac{E_a}{\\sqrt{1+(3\\omega C R_F)^2}}$에서 ① 고장점 저항 $R_F$ 증가 또는 ② 선로 연장·케이블화로 대지정전용량 $C$ 증가 시 분모가 커져 $|V_0|$ 급감 + 위상각 $\\theta$ 이동으로 SGR 최대감도각 이탈."], "worked_example": "$6.6\\,\\text{kV}$($E_a = 3{,}810\\,\\text{V}$) 비접지 구내 계통, $60\\,\\text{Hz}$, 총 대지정전용량 $3C = 3\\,\\mu\\text{F}$($3\\omega C = 1.131\\,\\text{mS}$)라 하자. ① 완전 지락($R_F=0\\,\\Omega$): $|V_0|=3{,}810\\,\\text{V}$($100\\%$, 확실 동작). ② 고저항 지락($R_F=2{,}000\\,\\Omega$): $3\\omega C R_F = 2.262$이므로 $$|V_0| = \\frac{3{,}810}{\\sqrt{1 + 2.262^2}} = 1{,}541\\,\\text{V}\\;(40.4\\%,\\;\\theta=66^\\circ)$$ 만약 SGR 영상전압 정정치가 $30\\%$이고 $R_F \\ge 3{,}000\\,\\Omega$이면 $|V_0|$가 $28\\%$ 이하로 떨어져 부동작(미검출) 발생!", "plant_matching": "발전소 $6.9\\,\\text{kV}$ 소내 모선이나 $480\\,\\text{V}$ 비접지 반에 설치된 GPT 3차 오픈델타 단자에는 반드시 CLR(한류저항기)을 달아 철공진(Ferroresonance)을 억제합니다. 지중 케이블 비중이 높은 발전소 소내 계통은 $C$가 크므로, SGR 대신 방향성 지락계전기(67G)와 고감도 ZCT를 조합해 부동작을 막습니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["비접지 계통 1선 지락 등가회로 및 영상전압 산출식 유도 ($|V_0| = \\frac{E_a}{\\sqrt{1+(3\\omega C R_F)^2}}$)", "GPT 오픈델타 검출 원리 및 CLR(한류저항기) 역할 도식", "SGR(선택지락계전기) 감도 저하 원인 ($R_F$ 증가·케이블 $C$ 증가·위상각 이탈·ZCT 잔류전류)", "감도 향상 및 오·부동작 방지 대책 (CLR 적정 선정, 고감도 ZCT, 고저항접지 전환 검토)"], "must_keywords": ["GPT 오픈델타(3V0)", "CLR(철공진 방지)", "|V0| = Ea/√(1+(3ωC RF)²)", "SGR 최대감도각", "ZCT 잔류전류"], "sh_n_notes": ["주1: 분모 $\\sqrt{1 + (3\\omega C R_F)^2}$에서 $3$이 빠지지 않도록 주의(3상 대지정전용량 합계 $3C$)", "주2: GPT 3차 CLR은 '철공진 억제'와 '유효분 영상전류 공급(SGR 감도 보강)' 두 가지 역할을 동시에 수행"]}}]}</script>
+<script>
+const CORE_LABELS = JSON.parse(document.getElementById('core-labels').textContent);
+const DATA = JSON.parse(document.getElementById('pack-data').textContent);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function fmt(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+const root = document.getElementById('app');
+root.innerHTML = DATA.items.map((it, idx) => {
+  const core = CORE_LABELS[it.core_id] || it.core_id;
+  const boxes = it.linked_boxes.map(b => b.replace(/^(bk|qx)-/, '')).join(' · ');
+  const s1 = it.stage1_understanding;
+  const s2 = it.stage2_answer_blueprint;
+  const steps = s1.derivation_steps.map(s => `<li>${fmt(s)}</li>`).join('');
+  const skel = s2.hrdk_skeleton.map(s => `<li>${fmt(s)}</li>`).join('');
+  const kws = s2.must_keywords.map(k => `<span class="kw">${esc(k)}</span>`).join('');
+  const notes = s2.sh_n_notes.map(n => `<div class="shn">${fmt(n)}</div>`).join('');
+  return `
+    <article class="card">
+      <div class="meta">
+        <span class="badge core">${esc(core)}</span>
+        <span class="badge box">기출 ${esc(boxes)}</span>
+      </div>
+      <h2>Q${idx+1}. ${fmt(it.question)}</h2>
+      <div class="intent">
+        <div class="lbl">출제 의도 (왜 물어보는가?)</div>
+        <p>${fmt(it.exam_intent)}</p>
+      </div>
+      <details class="sec" open>
+        <summary>1단계 · 원리 이해 및 생략 없는 유도</summary>
+        <div class="body">
+          <div class="subttl">핵심 물리 직관</div>
+          <p>${fmt(s1.intuition)}</p>
+          <div class="subttl">단계별 수식 유도</div>
+          <ol class="steps">${steps}</ol>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>실전 수치 계산 &amp; 발전소 현장 매칭</summary>
+        <div class="body">
+          <div class="subttl">실제 숫자 시뮬레이션</div>
+          <p class="calc">${fmt(s1.worked_example)}</p>
+          <div class="subttl">발전소 현장 설비 매칭 (345kV / 11kV / 480V)</div>
+          <p class="plant">${fmt(s1.plant_matching)}</p>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>2단계 · 22줄 답안 서술 뼈대 (69~73점 핵심)</summary>
+        <div class="body">
+          <ol class="skel">${skel}</ol>
+          <div class="kws">${kws}</div>
+          <div class="notes">${notes}</div>
+        </div>
+      </details>
+    </article>`;
+}).join('');
+const tryMath = () => {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  } else {
+    setTimeout(tryMath, 80);
+  }
+};
+tryMath();
+</script>
+</body>
+</html>

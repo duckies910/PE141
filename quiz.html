@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>1일 생존 퀴즈 · 제141회 발송배전기술사</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f6f1e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="PE141 퀴즈">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="_tools/sync.js"></script>
+<style>
+:root{
+  --bg:#f6f1e8;--card:#fffdf9;--ink:#2e241b;--sub:#6b5a48;--line:#e2d7c5;
+  --g:#3f7d5c;--g-bg:#eaf4ee;--r:#b5532f;--r-bg:#fdf0eb;--b:#275d8a;--b-bg:#eef5fa;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 32px)}
+
+/* 상단 고정 진행률 바 */
+.top-sticky{
+  position:sticky;top:0;z-index:40;
+  background:rgba(246,241,232,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 10px;
+}
+.top-inner{max-width:680px;margin:0 auto}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.top-title{font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px;min-width:0}
+.pill{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.pill.gate{background:var(--r);color:#fff}
+.pill.pass{background:var(--g);color:#fff}
+.pill.normal{background:var(--b);color:#fff}
+.top-count{font-size:13.5px;font-weight:800;color:var(--g);white-space:nowrap}
+.prog-track{height:9px;background:#e7dccb;border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;width:0;background:linear-gradient(90deg,#3f7d5c,#55a076);border-radius:999px;transition:width .28s ease}
+.top-sub{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;font-size:12px;color:var(--sub)}
+.top-sub a{color:var(--b);text-decoration:none;font-weight:700}
+
+main{max-width:680px;margin:0 auto;padding:14px 14px 60px}
+
+.gate-banner{
+  background:#fff6ef;border:1.5px solid #e6b89c;border-left:5px solid var(--r);
+  border-radius:0 12px 12px 0;padding:12px 14px;margin-bottom:14px;
+}
+.gate-banner h1{font-size:17px;margin:0 0 4px;color:#8e3418}
+.gate-banner p{margin:0;font-size:13.5px;color:#5d3b2b}
+
+.hero{margin:4px 0 14px}
+.hero h1{font-size:20px;margin:0 0 4px;line-height:1.35}
+.hero p{margin:0;font-size:13.5px;color:var(--sub)}
+
+.pass-card{
+  background:linear-gradient(180deg,#f0f9f3,#fffdf9);
+  border:2px solid var(--g);border-radius:16px;padding:22px 18px;
+  text-align:center;margin:14px 0;
+  box-shadow:0 4px 14px rgba(63,125,92,.12);
+}
+.pass-icon{font-size:44px;line-height:1;margin-bottom:8px}
+.pass-card h2{font-size:21px;margin:0 0 6px;color:#21573b}
+.pass-card .meta{font-size:14px;color:var(--sub);margin:0 0 14px}
+.pass-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  background:#fff;border:1px solid #cde2d5;border-radius:12px;padding:10px 8px;margin:0 0 16px;
+}
+.pass-stats b{display:block;font-size:19px;color:var(--g)}
+.pass-stats span{font-size:11.5px;color:var(--sub)}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font:inherit;font-size:15px;font-weight:700;
+  border:1.5px solid var(--g);background:var(--g);color:#fff;
+  border-radius:10px;padding:11px 16px;min-height:44px;
+  cursor:pointer;text-decoration:none;
+}
+.btn.o{background:#fff;color:var(--g)}
+.btn.b{border-color:var(--b);background:var(--b);color:#fff}
+.btn.full{width:100%}
+
+/* 문제 카드 */
+.q-card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:16px 14px;margin:14px 0;
+  box-shadow:0 1px 4px rgba(58,46,34,.05);
+}
+.q-card.solved-ok{border-color:#9bc9ae}
+.q-card.solved-no{border-color:#e2ad98}
+.q-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.q-num{font-size:12px;font-weight:800;background:#3a2e22;color:#fff;padding:2px 8px;border-radius:6px}
+.q-tag{font-size:12px;font-weight:700;background:var(--b-bg);color:var(--b);padding:2px 8px;border-radius:6px}
+.q-box{font-size:11.5px;font-weight:600;background:#f3ece1;color:var(--sub);padding:2px 8px;border-radius:6px;text-decoration:none}
+.q-prompt{font-size:16px;font-weight:700;line-height:1.6;margin:4px 0 12px;color:var(--ink);word-break:keep-all}
+
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt-btn{
+  width:100%;text-align:left;font:inherit;font-size:15px;line-height:1.55;
+  color:var(--ink);background:#fff;border:1.5px solid var(--line);
+  border-radius:11px;padding:11px 12px;min-height:48px;cursor:pointer;
+  display:flex;align-items:flex-start;gap:10px;
+  transition:border-color .15s,background .15s,transform .08s;
+  word-break:keep-all;
+}
+.opt-btn:active:not(:disabled){transform:scale(.99)}
+.opt-btn:hover:not(:disabled){border-color:var(--b);background:#fbfdff}
+.opt-btn:disabled{cursor:default}
+.opt-idx{
+  flex:none;width:24px;height:24px;border-radius:50%;
+  background:#efe7da;color:var(--ink);font-size:12.5px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;margin-top:1px;
+}
+.opt-txt{flex:1;min-width:0;overflow-x:auto}
+.opt-btn.correct{border-color:var(--g);background:var(--g-bg);color:#17472c}
+.opt-btn.correct .opt-idx{background:var(--g);color:#fff}
+.opt-btn.wrong{border-color:var(--r);background:var(--r-bg);color:#7c2912}
+.opt-btn.wrong .opt-idx{background:var(--r);color:#fff}
+
+.exp-box{
+  margin-top:12px;padding:11px 13px;border-radius:10px;
+  font-size:14.3px;line-height:1.72;display:none;
+}
+.exp-box.show{display:block}
+.exp-box.ok{background:var(--g-bg);border:1px solid #b8d8c5;color:#1e4630}
+.exp-box.no{background:var(--r-bg);border:1px solid #e7bfb0;color:#622614}
+.exp-head{font-weight:800;margin-bottom:4px;font-size:14px}
+.exp-link{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--b);text-decoration:none}
+
+.katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:4px 0;margin:4px 0!important}
+.katex{font-size:1.02em}
+.loading,.err-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 16px;text-align:center;color:var(--sub);margin:14px 0}
+.err-box{border-color:var(--r);color:var(--r)}
+
+@media (max-width:640px){
+  main{padding:12px 12px 60px}
+  .q-card{padding:14px 12px}
+  .q-prompt{font-size:15.5px}
+  .opt-btn{font-size:14.5px;padding:10px 11px}
+  .btn-row{flex-direction:column}
+  .btn-row .btn{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="top-sticky" id="topBar">
+  <div class="top-inner">
+    <div class="top-row">
+      <div class="top-title">
+        <span class="pill normal" id="modePill">1일 생존 퀴즈</span>
+        <span id="barLabel">오늘 할당량 진행률</span>
+      </div>
+      <div class="top-count" id="barCount">0 / 3</div>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="barFill"></div></div>
+    <div class="top-sub">
+      <span id="syncBadge">로컬 저장 중</span>
+      <a href="index.html" id="homeLink">← 학습계획</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div id="gateHeader"></div>
+  <div id="passZone"></div>
+  <div id="quizZone"><div class="loading">퀴즈 데이터를 불러오는 중입니다...</div></div>
+</main>
+
+<script>
+(function(){
+  'use strict';
+
+  var THEME_FILES = {
+    '01': '01_테마1_변압기_위치복원.html',
+    '02': '02_테마2_고장계산접지_위치복원.html',
+    '03': '03_테마3_동기발전기_위치복원.html',
+    '04': '04_테마4_계통연계보호차단기_위치복원.html',
+    '05': '05_테마5_주파수제어·조류.html',
+    '06': '06_테마6_HVDC직류송전.html',
+    '07': '07_테마7_풍력·신재생연계.html',
+    '08': '08_테마8_접지.html',
+    '09': '09_테마9_계통안정도·전압무효전력.html',
+    '10': '10_테마10_송전선로.html',
+    '11': '11_테마11_배전계통·전기품질.html',
+    '12': '12_테마12_발전공학.html',
+    '13': '13_테마13_신재생·ESS·미래계통.html',
+    '14': '14_테마14_보호계전·변전·지중케이블.html'
+  };
+
+  var params = new URLSearchParams(location.search);
+  var isGate = params.get('gate') === '1';
+  var QUIZ_JSON_URL = encodeURI('Gemini ver./daily_quiz(Gemini ver.).json');
+
+  var quizData = null;
+  var dailyQuota = 3;
+  var sessionQuestions = [];
+  var answeredMap = {}; // qId -> { chosen, correct }
+  var practiceMode = false;
+  var passAlreadyTriggered = false;
+
+  var elModePill = document.getElementById('modePill');
+  var elBarLabel = document.getElementById('barLabel');
+  var elBarCount = document.getElementById('barCount');
+  var elBarFill = document.getElementById('barFill');
+  var elSyncBadge = document.getElementById('syncBadge');
+  var elGateHeader = document.getElementById('gateHeader');
+  var elPassZone = document.getElementById('passZone');
+  var elQuizZone = document.getElementById('quizZone');
+
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+
+  function renderMath(target){
+    if(typeof window.renderMathInElement === 'function'){
+      window.renderMathInElement(target, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '$', right: '$', display: false}
+        ],
+        throwOnError: false
+      });
+    } else {
+      setTimeout(function(){ renderMath(target); }, 80);
+    }
+  }
+
+  function dateSeed(str){
+    var h = 2166136261;
+    for(var i=0;i<str.length;i++){
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function pickQuestions(allQs, count, seedExtra){
+    var arr = allQs.slice();
+    var seed = dateSeed(PE141Sync.getTodayKey() + (seedExtra || ''));
+    // Fisher-Yates with deterministic daily seed
+    for(var i = arr.length - 1; i > 0; i--){
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      var j = seed % (i + 1);
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr.slice(0, Math.min(count, arr.length));
+  }
+
+  function updateProgressBar(){
+    var passed = PE141Sync.isTodayPassed();
+    var answeredCount = Object.keys(answeredMap).length;
+    var target = practiceMode ? sessionQuestions.length : dailyQuota;
+
+    if(passed && !practiceMode){
+      elModePill.className = 'pill pass';
+      elModePill.textContent = '오늘 통과 ✓';
+      elBarLabel.textContent = '1일 생존 할당량 달성';
+      elBarCount.textContent = dailyQuota + ' / ' + dailyQuota + ' 완료';
+      elBarFill.style.width = '100%';
+      return;
+    }
+
+    var pct = target ? Math.min(100, Math.round((answeredCount / target) * 100)) : 0;
+    if(isGate && !passed){
+      elModePill.className = 'pill gate';
+      elModePill.textContent = '🔒 생존 관문';
+      elBarLabel.textContent = dailyQuota + '문제 완료 시 통과';
+    } else if(practiceMode){
+      elModePill.className = 'pill normal';
+      elModePill.textContent = '추가 연습';
+      elBarLabel.textContent = '추가 문제 풀이 중';
+    } else {
+      elModePill.className = 'pill normal';
+      elModePill.textContent = '1일 생존 퀴즈';
+      elBarLabel.textContent = '오늘 할당량 진행률';
+    }
+    elBarCount.textContent = answeredCount + ' / ' + target;
+    elBarFill.style.width = pct + '%';
+  }
+
+  function renderHeader(){
+    var passed = PE141Sync.isTodayPassed();
+    var title = (quizData && quizData.title) || '발송배전기술사 1일 생존 퀴즈';
+    if(isGate && !passed){
+      elGateHeader.innerHTML =
+        '<div class="gate-banner">' +
+          '<h1>🔒 1일 생존 퀴즈 관문 (하루 ' + dailyQuota + '문제)</h1>' +
+          '<p>오늘 생존 할당량 ' + dailyQuota + '문제를 완료하면 당일 통과가 기록되고 맥북·아이패드·아이폰에 자동 동기화됩니다.</p>' +
+        '</div>';
+    } else {
+      elGateHeader.innerHTML =
+        '<div class="hero">' +
+          '<h1>' + esc(title) + '</h1>' +
+          '<p>하루 ' + dailyQuota + '문제 · 핵심 수식과 채점 포인트를 5분 안에 점검합니다 (' + esc(PE141Sync.getTodayKey()) + ')</p>' +
+        '</div>';
+    }
+  }
+
+  function renderPassCard(rec, showExtraBtn){
+    var today = PE141Sync.getTodayKey();
+    var correct = (rec && typeof rec.correct === 'number') ? rec.correct : '-';
+    var total = (rec && typeof rec.total === 'number') ? rec.total : dailyQuota;
+    var tStr = '';
+    if(rec && rec.completedAt){
+      try {
+        var d = new Date(rec.completedAt);
+        tStr = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+      } catch(e){}
+    }
+    var syncMsg = PE141Sync.getUrl() ? 'Google Sheets 동기화 대상' : '로컬 저장 완료';
+    elPassZone.innerHTML =
+      '<section class="pass-card" id="passBanner">' +
+        '<div class="pass-icon">✅</div>' +
+        '<h2>오늘 1일 생존 할당량 통과!</h2>' +
+        '<p class="meta">' + esc(today) + (tStr ? ' · ' + esc(tStr) + ' 완료' : '') + ' · ' + esc(syncMsg) + '</p>' +
+        '<div class="pass-stats">' +
+          '<div><b>PASS</b><span>오늘 관문</span></div>' +
+          '<div><b>' + esc(correct) + ' / ' + esc(total) + '</b><span>정답 수</span></div>' +
+          '<div><b>' + esc(Object.keys(PE141Sync.read().dailyDone || {}).filter(function(k){ return PE141Sync.read().dailyDone[k] && PE141Sync.read().dailyDone[k].passed; }).length) + '일</b><span>누적 생존일</span></div>' +
+        '</div>' +
+        '<div class="btn-row">' +
+          '<a class="btn" href="index.html">학습계획으로 돌아가기</a>' +
+          (showExtraBtn ? '<button type="button" class="btn o" id="btnExtra">추가 문제 더 풀기</button>' : '') +
+        '</div>' +
+      '</section>';
+
+    var btnExtra = document.getElementById('btnExtra');
+    if(btnExtra){
+      btnExtra.addEventListener('click', function(){
+        startPracticeRound();
+      });
+    }
+  }
+
+  function renderQuestions(){
+    var html = sessionQuestions.map(function(q, idx){
+      var themeFile = THEME_FILES[q.theme] || '';
+      var boxClean = (q.box_id || '').replace(/^(bk|qx)-/, '');
+      var boxHref = themeFile && q.box_id ? (encodeURI(themeFile) + '#' + encodeURIComponent(q.box_id)) : '';
+      var optsHtml = (q.options || []).map(function(opt, oi){
+        return '<button type="button" class="opt-btn" data-qid="' + esc(q.id) + '" data-oi="' + oi + '">' +
+          '<span class="opt-idx">' + (oi + 1) + '</span>' +
+          '<span class="opt-txt">' + esc(opt) + '</span>' +
+        '</button>';
+      }).join('');
+
+      return '<article class="q-card" data-card="' + esc(q.id) + '">' +
+        '<div class="q-meta">' +
+          '<span class="q-num">Q' + (idx + 1) + ' / ' + sessionQuestions.length + '</span>' +
+          '<span class="q-tag">테마 ' + esc(q.theme || '-') + '</span>' +
+          (boxHref ? '<a class="q-box" href="' + boxHref + '">기출 ' + esc(boxClean) + ' →</a>' : '') +
+        '</div>' +
+        '<div class="q-prompt">' + esc(q.prompt) + '</div>' +
+        '<div class="opts">' + optsHtml + '</div>' +
+        '<div class="exp-box" id="exp-' + esc(q.id) + '"></div>' +
+      '</article>';
+    }).join('');
+
+    elQuizZone.innerHTML = html;
+
+    elQuizZone.querySelectorAll('.opt-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        handleAnswer(btn.dataset.qid, Number(btn.dataset.oi));
+      });
+    });
+
+    renderMath(elQuizZone);
+    updateProgressBar();
+  }
+
+  function handleAnswer(qId, chosenIdx){
+    if(answeredMap[qId]) return;
+    var q = sessionQuestions.find(function(x){ return x.id === qId; });
+    if(!q) return;
+
+    var isCorrect = chosenIdx === Number(q.answer_index);
+    answeredMap[qId] = { chosen: chosenIdx, correct: isCorrect };
+
+    var card = elQuizZone.querySelector('[data-card="' + qId + '"]');
+    if(card){
+      card.classList.add(isCorrect ? 'solved-ok' : 'solved-no');
+      card.querySelectorAll('.opt-btn').forEach(function(b){
+        var oi = Number(b.dataset.oi);
+        b.disabled = true;
+        if(oi === Number(q.answer_index)){
+          b.classList.add('correct');
+        } else if(oi === chosenIdx && !isCorrect){
+          b.classList.add('wrong');
+        }
+      });
+    }
+
+    var expEl = document.getElementById('exp-' + qId);
+    if(expEl){
+      var themeFile = THEME_FILES[q.theme] || '';
+      var boxHref = themeFile && q.box_id ? (encodeURI(themeFile) + '#' + encodeURIComponent(q.box_id)) : '';
+      expEl.className = 'exp-box show ' + (isCorrect ? 'ok' : 'no');
+      expEl.innerHTML =
+        '<div class="exp-head">' + (isCorrect ? '⭕ 정답입니다!' : '❌ 오답 — 핵심 포인트를 확인하세요') + '</div>' +
+        '<div>' + esc(q.explanation || '') + '</div>' +
+        (boxHref ? '<a class="exp-link" href="' + boxHref + '">해당 테마 22줄 모범답안 바로 보기 →</a>' : '');
+      renderMath(expEl);
+    }
+
+    updateProgressBar();
+
+    // 할당량 달성 체크
+    var doneCount = Object.keys(answeredMap).length;
+    if(!practiceMode && doneCount >= dailyQuota && !passAlreadyTriggered){
+      passAlreadyTriggered = true;
+      var correctCount = Object.keys(answeredMap).filter(function(k){ return answeredMap[k].correct; }).length;
+      PE141Sync.markTodayPassed({
+        correct: correctCount,
+        total: sessionQuestions.length,
+        quota: dailyQuota,
+        ids: sessionQuestions.map(function(x){ return x.id; })
+      });
+      renderHeader();
+      renderPassCard(PE141Sync.getTodayRecord(), true);
+      updateProgressBar();
+      var pb = document.getElementById('passBanner');
+      if(pb) pb.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function startPracticeRound(){
+    if(!quizData || !Array.isArray(quizData.questions)) return;
+    practiceMode = true;
+    answeredMap = {};
+    elPassZone.innerHTML = '';
+    sessionQuestions = pickQuestions(quizData.questions, dailyQuota, 'extra-' + Date.now());
+    renderHeader();
+    renderQuestions();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderApp(){
+    renderHeader();
+    if(PE141Sync.isTodayPassed() && !practiceMode){
+      renderPassCard(PE141Sync.getTodayRecord(), true);
+      elQuizZone.innerHTML = '';
+      updateProgressBar();
+      return;
+    }
+    elPassZone.innerHTML = '';
+    if(!sessionQuestions.length && quizData && Array.isArray(quizData.questions)){
+      sessionQuestions = pickQuestions(quizData.questions, dailyQuota, '');
+    }
+    renderQuestions();
+  }
+
+  PE141Sync.onStatus(function(st){
+    elSyncBadge.textContent = (st.state === 'ok' ? '☁ ' : st.state === 'syncing' ? '↻ ' : '') + (st.message || '로컬 저장 중');
+  });
+
+  PE141Sync.onUpdate(function(){
+    if(PE141Sync.isTodayPassed() && !practiceMode && !passAlreadyTriggered){
+      renderApp();
+    }
+  });
+
+  // 페이지 진입 시 원격 상태 Pull (다른 기기에서 이미 오늘 통과했다면 즉시 반영)
+  if(PE141Sync.getUrl()){
+    PE141Sync.syncNow();
+  }
+
+  fetch(QUIZ_JSON_URL, { cache: 'no-store' })
+    .then(function(res){
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function(data){
+      quizData = data;
+      dailyQuota = Number(data.daily_quota) > 0 ? Number(data.daily_quota) : 3;
+      renderApp();
+    })
+    .catch(function(err){
+      elQuizZone.innerHTML =
+        '<div class="err-box">' +
+          '<b>퀴즈 데이터를 불러오지 못했습니다.</b><br>' +
+          '<span style="font-size:13px">' + esc(err && err.message || err) + '</span><br>' +
+          '<span style="font-size:12.5px;color:#6b5a48">로컬 파일(file://)로 직접 열었을 경우 보안 정책으로 JSON 로드가 차단될 수 있습니다. GitHub Pages 주소 또는 로컬 웹서버로 열어 주세요.</span>' +
+        '</div>';
+    });
+})();
+</script>
+</body>
+</html>

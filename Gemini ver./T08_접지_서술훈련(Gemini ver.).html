@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>테마 8 · 접지 (Gemini ver.)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  --bg:#f6f1e8; --card:#fffdf9; --ink:#2e241b; --sub:#6b5a48;
+  --line:#e2d7c5; --g:#2f6f4e; --r:#b54a2a; --b:#275d8a;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.72;
+  -webkit-text-size-adjust:100%;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+main { max-width:740px; margin:0 auto; padding:18px 16px 80px; }
+header { margin-bottom:16px; }
+header .tag { display:inline-block; font-size:12px; font-weight:800; color:#fff; background:var(--b); padding:2px 8px; border-radius:6px; margin-bottom:6px; }
+header h1 { font-size:22px; margin:0 0 4px; line-height:1.3; }
+header p { margin:0; font-size:13.5px; color:var(--sub); }
+.card {
+  background:var(--card); border:1px solid var(--line);
+  border-radius:14px; padding:18px 16px; margin:16px 0;
+  box-shadow:0 1px 3px rgba(58,46,34,.05);
+}
+.meta { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; align-items:center; }
+.badge { font-size:12px; font-weight:700; padding:3px 8px; border-radius:6px; }
+.badge.core { background:#eaf3ee; color:var(--g); }
+.badge.box { background:#f3ece1; color:var(--sub); }
+.card h2 { font-size:18px; margin:4px 0 12px; line-height:1.45; }
+.intent {
+  background:#fff6ef; border-left:4px solid var(--r);
+  border-radius:0 10px 10px 0; padding:10px 13px; margin-bottom:12px;
+}
+.intent .lbl { font-size:12.5px; font-weight:800; color:var(--r); margin-bottom:3px; }
+.intent p { margin:0; font-size:14.5px; }
+details.sec {
+  border:1px solid var(--line); border-radius:10px;
+  margin:10px 0; background:#fff; overflow:hidden;
+}
+details.sec summary {
+  padding:11px 14px; font-weight:700; font-size:15px;
+  cursor:pointer; list-style:none; background:#faf6ef;
+  display:flex; justify-content:space-between; align-items:center;
+}
+details.sec summary::-webkit-details-marker { display:none; }
+details.sec summary::after { content:"＋"; color:var(--sub); font-weight:700; }
+details.sec[open] summary::after { content:"－"; }
+.body { padding:13px 15px; font-size:15px; }
+.body p { margin:0 0 10px; }
+.subttl { font-size:13px; font-weight:800; color:var(--g); margin:12px 0 6px; }
+.subttl:first-child { margin-top:0; }
+ol.steps, ol.skel { margin:0 0 8px; padding-left:22px; }
+ol.steps li, ol.skel li { margin:8px 0; }
+.katex-display { overflow-x:auto; overflow-y:hidden; padding:6px 0; margin:6px 0 !important; }
+.calc {
+  background:#f4f8fb; border-left:3px solid var(--b);
+  padding:10px 12px; border-radius:0 8px 8px 0; font-size:14.5px;
+}
+.plant {
+  background:#f2f8f4; border-left:3px solid var(--g);
+  padding:10px 12px; border-radius:0 8px 8px 0; font-size:14.5px;
+}
+.kws { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+.kw {
+  background:#3a2e22; color:#fffdf9; font-size:12.5px;
+  font-weight:600; padding:3px 9px; border-radius:999px;
+}
+.shn {
+  font-size:13.5px; color:#5a3a1b; background:#fdf5e6;
+  border:1px dashed #d8b98a; border-radius:8px;
+  padding:7px 10px; margin-top:6px;
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="tag">Gemini ver.</span>
+    <h1>테마 8 · 접지</h1>
+    <p>69~73점 안정 합격용 세로 스크롤 서술 훈련판 (KaTeX 수식 무손실 적용)</p>
+  </header>
+  <div id="app"></div>
+</main>
+<script type="application/json" id="core-labels">{"c-trf": "CORE 01 · 변압기 등가회로·%Z·전압변동률·단권", "c-tloss": "CORE 02 · 변압기 손실·최고효율·전일효율", "c-para": "CORE 03 · 변압기 병렬운전", "c-diff": "CORE 04 · 여자돌입전류·비율차동보호(87T)", "c-fault": "CORE 05 · 고장계산·대칭좌표법·%Z", "c-ground": "CORE 06 · 중성점 접지방식·유효접지", "c-syngen": "CORE 07 · 동기발전기·단락비·병렬운전", "c-cap": "CORE 08 · 가능출력곡선·진상운전 / 송전용량·전력원선도", "c-dg": "CORE 09 · 분산전원 계통연계·FRT", "c-prot": "CORE 10/A · 보호계전·배전 보호협조·거리계전기", "c-breaker": "CORE 11 · 차단기·TRV·가혹차단·제어회로", "c-freq": "CORE A · 주파수·유효전력 제어·관성", "c-flow": "CORE B · 조류계산·최적조류(OPF)", "c-hvdc": "CORE A · HVDC 변환 원리(LCC·VSC·SCR)", "c-acdc": "CORE B · HVAC vs HVDC·충전장해·해상풍력", "c-wind": "CORE A · 풍력발전·출력제어·Type 1~4", "c-recon": "CORE B · 신재생 송전연계·FRT·GFM·STATCOM", "c-gdesign": "CORE A · 접지설계(Mesh·61.8% 법칙)", "c-gsys": "CORE B · 계통접지·케이블 시스·GTR·변압기 절연", "c-stab": "CORE A · 계통안정도·동요방정식·등면적법·PSS·SSR", "c-vq": "CORE B · 전압·무효전력·P-V/Q-V·FACTS", "c-ops": "CORE C · 안전도제어·SPS·SAIFI/SAIDI·경제운용", "c-line": "CORE A · 선로정수·진행파·SIL", "c-env": "CORE C · 유도장해·전선진동·이도·코로나", "c-dcfg": "CORE A · 배전계통 구성·3분할3연계·ADMS", "c-dload": "CORE B · 부하계수·손실계수·LDC·중성선 단선", "c-pq": "CORE C · 전력품질(플리커·고조파·불평형)", "c-steam": "CORE A · 기력발전(랭킨·재열·재생·환경설비)", "c-gt": "CORE B · 가스터빈·복합발전(CCPP)·HRSG", "c-nuc": "CORE C · 원자력(PWR/BWR·SMR·고속증식로·해체)", "c-hydro": "CORE D · 수력·비속도·캐비테이션·가변속 양수", "c-ess": "CORE A · 에너지저장(ESS)·열폭주·발전제약완화", "c-res": "CORE B · 태양광 직병렬·연료전지·초전도", "c-grid": "CORE C · VPP·NWA·재생입찰·AI 데이터센터", "c-sub": "CORE B · 변전설비(1.5CB·GIS·DGA·피뢰기·철공진)", "c-cable": "CORE C · 지중케이블(열화진단·전식·잼레이쇼·손실)"}</script>
+<script type="application/json" id="pack-data">{"schema_version": "1.2", "math_format": "latex", "version_tag": "Gemini ver.", "theme_id": "08", "theme_file": "08_테마8_접지.html", "theme_name": "테마 8 · 접지", "target_score": "69~73점 안정 합격용 서술 훈련팩", "updated_at": "2026-12-06", "items": [{"id": "T08-CA-Q1", "core_id": "c-gdesign", "linked_boxes": ["qx-134-2-4"], "question": "변전소 Mesh 접지설계에서 허용 접촉전압($E_{\\text{touch}}$)·허용 보폭전압($E_{\\text{step}}$)은 왜 각각 다르게 계산되며, 대지전위상승($\\text{GPR}$)과 Mesh 전압($E_m$)을 비교해 어떻게 안전성을 판정·보강하는가?", "exam_intent": "134회 2-4 대표 25점형 기출입니다. IEEE Std 80 수식을 무작정 외우는 것이 아니라 '인체 전류 경로(손→양발 병렬 vs 왼발→오른발 직렬)'의 차이가 계수 $1.5C_s\\rho_s$와 $6C_s\\rho_s$를 만들고, 결국 $E_m < E_{\\text{touch}}$ 및 $E_s < E_{\\text{step}}$ 판정과 쇄석·메쉬 간격 축소 대책으로 이어지는 설계 논리를 평가합니다.", "stage1_understanding": {"intuition": "지락전류가 접지망으로 흘러들면 변전소 땅 전체가 수천 $\\text{V}$로 떠오르지만($\\text{GPR} = I_G R_g$), 사람은 '절대 높이'가 아니라 두 신체 부위 사이의 '전위 차이' 때문에 감전됩니다. 접촉전압은 손으로 철구를 잡고 두 발로 땅을 딛는 구조라 양발 접촉저항($R_f/2$)이 **병렬**로 줄어들어 위험하고, 보폭전압은 두 발 사이($1\\,\\text{m}$)를 거치므로 양발 접촉저항($2R_f$)이 **직렬**로 더해져 상대적으로 허용치가 큽니다.", "derivation_steps": ["인체 허용전류(Dalziel 식, 체중 $50\\,\\text{kg}$ 기준 $k=0.116$, $70\\,\\text{kg}$ 기준 $k=0.157$): $$I_B = \\frac{k}{\\sqrt{t_s}}$$ ($t_s$: 고장지속시간 $[\\text{s}]$, 인체 저항 $R_B = 1{,}000\\,\\Omega$)", "발바닥 1개 대지접촉저항(IEEE Std 80): $$R_f = 3 C_s \\rho_s$$ ($\\rho_s$: 지표면 쇄석 저항률 $[\\Omega\\cdot\\text{m}]$, $C_s$: 쇄석 두께 저감계수)", "허용 접촉전압 (인체 $R_B$ + 양발 병렬 $R_f/2 = 1.5 C_s \\rho_s$): $$E_{\\text{touch},50} = (1{,}000 + 1.5 C_s \\rho_s)\\frac{0.116}{\\sqrt{t_s}}$$", "허용 보폭전압 (인체 $R_B$ + 양발 직렬 $2R_f = 6 C_s \\rho_s$): $$E_{\\text{step},50} = (1{,}000 + 6 C_s \\rho_s)\\frac{0.116}{\\sqrt{t_s}}$$", "설계 판정 흐름: ① 대지전위상승 $\\text{GPR} = I_G R_g$ 산출 → ② $\\text{GPR} < E_{\\text{touch}}$이면 즉시 안전 확정 → ③ 초과 시 실제 메쉬전압 $E_m = \\frac{\\rho K_m K_i I_G}{L_M}$ 및 보폭전압 $E_s$를 계산해 $E_m < E_{\\text{touch}}$, $E_s < E_{\\text{step}}$ 만족 여부 판정."], "worked_example": "$154\\,\\text{kV}$ 변전소, 고장지속시간 $t_s = 0.5\\,\\text{s}$($50\\,\\text{kg}$ 기준), 쇄석 $\\rho_s = 3{,}000\\,\\Omega\\cdot\\text{m}$, $C_s = 0.75$라 하자. ① 허용 접촉전압: $$E_{\\text{touch},50} = (1{,}000 + 1.5\\times 0.75\\times 3{,}000)\\times\\frac{0.116}{\\sqrt{0.5}} = 4{,}375\\times 0.164 = 718\\,\\text{V}$$ ② 허용 보폭전압: $$E_{\\text{step},50} = (1{,}000 + 6\\times 0.75\\times 3{,}000)\\times 0.164 = 14{,}500\\times 0.164 = 2{,}378\\,\\text{V}$$ 만약 쇄석 없이 맨땅($\\rho_s=100\\,\\Omega\\cdot\\text{m}$, $C_s=1$)이면 $E_{\\text{touch},50} = 1{,}150\\times 0.164 = 189\\,\\text{V}$로 급감한다. 즉 쇄석 포설만으로 허용 접촉전압이 약 $3.8$배 높아진다!", "plant_matching": "발전소 $345\\,\\text{kV}$ 옥외 스위치야드 바닥에 두께 $10\\sim 15\\,\\text{cm}$의 자갈(쇄석)을 깔아두는 핵심 이유가 바로 $\\rho_s$를 $3{,}000\\,\\Omega\\cdot\\text{m}$ 이상으로 올려 $E_{\\text{touch}}$·$E_{\\text{step}}$을 키우기 위함입니다. 또한 변전소 울타리(외곽) 부근에서 메쉬전압이 가장 크므로 외곽 도체 간격을 좁히고(부등간격 포설) 심타 접지봉을 외곽에 집중 배치합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["Mesh 접지설계 목적 및 대지전위상승($\\text{GPR} = I_G R_g$) 개념도", "허용 접촉전압($E_{\\text{touch}}$)과 허용 보폭전압($E_{\\text{step}}$) 유도 및 인체 등가회로 도식", "IEEE Std 80 설계 순서도 ($\\text{GPR}$ 비교 → $E_m, E_s$ 검토 → 불만족 시 반복설계)", "위험전압 저감 대책 (고저항 쇄석 포설, 외곽 메쉬 간격 축소·접지봉 병용, 고장제거시간 $t_s$ 단축)"], "must_keywords": ["GPR = I_G R_g", "1.5 C_s ρ_s (병렬)", "6 C_s ρ_s (직렬)", "Dalziel 식", "E_m < E_touch", "쇄석 포설"], "sh_n_notes": ["주1: 접촉전압은 양발 병렬($R_f/2 = 1.5C_s\\rho_s$), 보폭전압은 양발 직렬($2R_f = 6C_s\\rho_s$) — 계수 4배 차이의 물리적 근거", "주2: $\\text{GPR} > E_{\\text{touch}}$라고 무조건 불합격이 아니라, 실제 메쉬전압 $E_m < E_{\\text{touch}}$만 만족하면 합격"]}}, {"id": "T08-CA-Q2", "core_id": "c-gdesign", "linked_boxes": ["qx-138-1-11"], "question": "접지저항 측정 시 전위강하법(3전극법)에서 보조 전위극(P)을 왜 피측정 접지극(E)과 전류극(C) 사이 거리의 $61.8\\%$ 지점에 설치하는가?", "exam_intent": "138회 1-11 10점형 단골 기출입니다. '$61.8\\%$'라는 숫자만 적으면 5점, 반구형 전극의 전위 분포식에서 $R_{\\text{meas}} = R_E$가 되는 조건을 직접 미분/방정식으로 풀어 황금비 $\\frac{\\sqrt{5}-1}{2} = 0.618$을 유도해 내면 8점 이상(70점대 답안)을 받습니다.", "stage1_understanding": {"intuition": "피측정 접지극($E$)에서 전류 $I$가 땅으로 퍼져나가면 전위가 반비례($1/x$)로 떨어지고, 보조 전류극($C$)으로 전류가 빨려 들어가면 거꾸로 음의 전위 우물($-1/(D-x)$)이 생깁니다. 전위극($P$)을 너무 $E$에 붙이면 $E$의 전위 강하를 다 못 읽고, 너무 $C$에 붙이면 $C$의 전위 우물에 빠져 값이 과대 측정됩니다. 두 전극의 왜곡 효과가 정확히 상쇄되어 진짜 접지저항 $R_E$만 남는 유일한 균형점이 바로 $0.618D$입니다.", "derivation_steps": ["반구형 접지극($E$, 반경 $a$)과 전류극($C$, 거리 $D$) 사이 임의의 거리 $x$ 지점($P$)의 대지 전위: $$V(x) = \\frac{\\rho I}{2\\pi}\\left(\\frac{1}{x} - \\frac{1}{D-x}\\right)$$", "접지극($E$) 표면($x=a$)의 전위 (단, $D \\gg a$): $$V_E = \\frac{\\rho I}{2\\pi}\\left(\\frac{1}{a} - \\frac{1}{D}\\right)$$", "측정되는 겉보기 저항 $R_{\\text{meas}} = \\frac{V_E - V(x)}{I}$: $$R_{\\text{meas}} = \\frac{\\rho}{2\\pi}\\left(\\frac{1}{a} - \\frac{1}{D} - \\frac{1}{x} + \\frac{1}{D-x}\\right)$$", "참 접지저항 $R_E = \\frac{\\rho}{2\\pi a}$와 일치하기 위한 조건(오차항 $= 0$): $$-\\frac{1}{D} - \\frac{1}{x} + \\frac{1}{D-x} = 0 \\implies \\frac{1}{D-x} = \\frac{1}{D} + \\frac{1}{x}$$", "양변에 $xD(D-x)$를 곱해 정리 ($k = x/D$ 치환): $$k^2 + k - 1 = 0 \\implies k = \\frac{-1 + \\sqrt{5}}{2} \\approx 0.618\\;(61.8\\%)$$"], "worked_example": "변전소 접지극 $E$와 전류극 $C$를 $D = 100\\,\\text{m}$ 떨어뜨려 설치했다면, 전위극 $P$는 $E$로부터 $x = 61.8\\,\\text{m}$ 지점에 꽂아야 참값 $R_E$가 나온다. 실제 현장에서는 $52\\,\\text{m}$, $61.8\\,\\text{m}$, $72\\,\\text{m}$ 세 지점에서 측정해 저항값이 평탄(Flat)하게 일치하는지 확인(3점 검증)하며, 만약 $D$가 접지망 대각선 길이의 $5$배 미만이면 평탄구간이 사라져 오차가 커진다.", "plant_matching": "발전소 대형 접지망(대각선 길이 $L = 100\\,\\text{m}$ 이상)은 $D \\ge 5L = 500\\,\\text{m}$ 확보가 어려워 전류극을 울타리 밖으로 길게 빼거나, 인접 $154\\,\\text{kV}$ 가공지선·매설지선과 결합된 상태에서는 분리 측정이 불가하므로 고주파 접지저항계나 교차법(전위극 각도 $90^\\circ$ 배치)을 병행합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["전위강하법(3전극법) 측정 원리 및 $E\\text{-}P\\text{-}C$ 배치도·전위분포 곡선(평탄구간 표시)", "$61.8\\%$ 법칙 수식 증명 ($k^2 + k - 1 = 0 \\implies k = 0.618$)", "측정 시 주의사항 및 적용 한계 (균일 토양·점전극 가정, 대형 메쉬 접지 시 $D \\ge 5L$ 확보 및 $52\\%/62\\%/72\\%$ 검증)"], "must_keywords": ["전위강하법(3전극법)", "평탄구간(Flat Region)", "k² + k - 1 = 0", "0.618 (61.8%)", "D ≥ 5L"], "sh_n_notes": ["주1: $k^2+k-1=0$ 이차방정식 도출 4줄이 10점형 만점의 결정타", "주2: $61.8\\%$는 '균일 대지 + 소형 전극($D \\gg a$)' 전제이므로 대형 변전소에서는 $61.8\\%$ 전후 3점 측정 필수"]}}, {"id": "T08-CB-Q1", "core_id": "c-gsys", "linked_boxes": ["qx-138-4-2"], "question": "KEC(한국전기설비규정) 계통접지 문자의 의미와 5가지 접지시스템($\\text{TN-S}$, $\\text{TN-C}$, $\\text{TN-C-S}$, $\\text{TT}$, $\\text{IT}$)의 구조·특징·적용처 및 $\\text{PEN}$ 도체 주의사항은?", "exam_intent": "138회 4-2 25점형 최신 기출입니다. 구 내선규정(제1·2·3종 접지)에서 KEC(IEC 60364 기반)로 전면 개편된 핵심 내용으로, 5가지 계통도를 정확히 그리고 'TN-C에서 PEN 도체 단선 시 외함 전위상승 위험'과 'TT/IT의 보호장치 차이'를 실무적으로 서술하는지 평가합니다.", "stage1_understanding": {"intuition": "KEC 계통접지 기호는 딱 두 글자 암호입니다. **첫 글자는 전원(변압기) 상태**(T=땅에 직접접지, I=비접지 또는 고임피던스 접지), **둘째 글자는 기기 외함(노출도전부) 상태**(T=독립 땅에 접지, N=전원 중성선에 연결)입니다. TN 뒤에 붙는 S/C는 보호도체(PE)와 중성선(N)을 **분리(Separate)**하느냐 **공용(Combined, PEN)**하느냐의 차이입니다.", "derivation_steps": ["문자 정의: 제1문자(전원측) $\\text{T}$(Terre, 직접접지) / $\\text{I}$(Isolated, 비접지·고임피던스접지); 제2문자(부하 외함) $\\text{T}$(독립접지) / $\\text{N}$(전원 중성점 연결); 제3·4문자 $\\text{S}$(PE·N 분리) / $\\text{C}$(PEN 공용).", "고장루프 임피던스 비교: $\\text{TN}$ 계통은 지락전류가 도체(PE/PEN)를 타고 전원으로 바로 귀환하므로 루프임피던스 $Z_s$가 매우 작아 일반 차단기(MCCB/OCPD)만으로 고속 차단($0.4\\,\\text{s}$ 이내) 가능.", "$\\text{TT}$ 계통은 지락전류가 대지를 거쳐 돌아오므로 $Z_s = R_A + R_B$가 커서 지락전류가 작음 → 반드시 누전차단기(RCD, $R_A I_{\\Delta n} \\le 50\\,\\text{V}$) 설치 필수.", "$\\text{IT}$ 계통은 1차 지락 시 지락전류가 충전전류 수준으로 극소하여 운전 지속 가능(절연감시장치 IMD 경보) → 단, 2차 지락(이종상 지락) 시 선간단락으로 확대되므로 보호장치 동작 필수.", "$\\text{TN-C}$ 및 $\\text{TN-C-S}$ 주의: $\\text{PEN}$ 도체는 최소 단면적(구리 $10\\,\\text{mm}^2$, 알루미늄 $16\\,\\text{mm}^2$ 이상) 준수, $\\text{TN-C-S}$에서 한 번 분리한 PE와 N은 하류에서 절대 재결합 금지."], "worked_example": "$220\\,\\text{V}$($U_0$) 계통에서 기기 외함 지락 시: ① $\\text{TN-S}$ 계통(도체 루프 $Z_s = 0.5\\,\\Omega$): $I_f = 220/0.5 = 440\\,\\text{A}$ → 정격 $20\\,\\text{A}$ 차단기 순시 트립($0.1\\,\\text{s}$ 이내). ② $\\text{TT}$ 계통(외함 접지저항 $R_A = 30\\,\\Omega$, 전원 접지 $R_B = 10\\,\\Omega$): $I_f = 220/40 = 5.5\\,\\text{A}$ → 일반 차단기 부동작! 감도전류 $I_{\\Delta n} = 30\\,\\text{mA}$ RCD 적용 시 $R_A I_{\\Delta n} = 30\\times 0.03 = 0.9\\,\\text{V} \\le 50\\,\\text{V}$로 완벽 보호.", "plant_matching": "발전소 $480\\,\\text{V}$ 소내 필수 동력반(보일러 급수펌프·윤활유 펌프 등 정지 시 설비 손상 우려)은 **IT 계통(+IMD 절연감시장치)**을 채택해 1선 지락에도 운전을 유지하고, 일반 건축물·변전소 제어실 분전반은 **TN-S**(고조파·EMC 유리) 또는 **TT(+RCD)**를 적용합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["KEC 계통접지 기호(제1·2·3·4문자) 정의", "5가지 접지시스템($\\text{TN-S}$, $\\text{TN-C}$, $\\text{TN-C-S}$, $\\text{TT}$, $\\text{IT}$) 결선도 5종 도식", "시스템별 핵심 비교표 (지락전류·보호장치·EMC·단선위험·적용처)", "실무 설계 유의사항 (PEN 단선 위험 및 최소 굵기, TN-C-S 재결합 금지, TT 계통 $R_A I_{\\Delta n} \\le 50\\,\\text{V}$)"], "must_keywords": ["T/I/N/S/C 문자정의", "PEN 도체 단선 위험", "TN-C-S 재결합 금지", "TT + RCD (50V 이하)", "IT + IMD (운전 지속성)"], "sh_n_notes": ["주1: TN-C에서는 PEN 도체에 개폐기·누전차단기(RCD) 설치 불가(PEN 단선 시 외함에 상전압 인가)", "주2: 5개 계통도를 좌측 전원–우측 부하 외함으로 깔끔하게 도식화하면 25점형에서 18점 이상 확보"]}}, {"id": "T08-CB-Q2", "core_id": "c-gsys", "linked_boxes": ["qx-139-3-2"], "question": "$154\\,\\text{kV}$ 지중케이블에서 금속 시스(Sheath)를 왜 접지해야 하며, 3가지 시스 접지방식(양단·편단·크로스본딩)의 원리와 $\\text{SVL}$(시스전압제한기) 결선·역할은?", "exam_intent": "139회 3-2 25점형 최신 기출입니다. 도체 전류가 시스에 유도전압을 발생시키는 물리적 메커니즘과, '양단접지(순환전류 손실) ↔ 편단접지(유도전압 상승) ↔ 크로스본딩(둘 다 해결!)'의 진화 논리를 그림과 함께 정확히 서술하는지 평가합니다.", "stage1_understanding": {"intuition": "단심 케이블의 중심 도체와 바깥 금속 시스는 사실상 **1차 권선과 2차 권선(변압기)** 관계입니다. 도체에 큰 전류가 흐르면 시스에 전자유도 전압이 걸립니다. 시스 양쪽을 다 땅에 묶으면(양단접지) 전압은 $0\\,\\text{V}$로 안전하지만 시스끼리 폐회로가 생겨 막대한 순환전류가 흘러 케이블이 뜨거워지고 송전용량이 떨어집니다. 한쪽만 접지하면(편단접지) 순환전류는 없지만 열린 끝단 전압이 치솟습니다. 그래서 선로를 3등분해 $a\\text{-}b\\text{-}c$상 시스를 엇갈려 연결(**크로스본딩**)하면 3상 유도전압의 벡터합($E_a+E_b+E_c=0$)이 상쇄되어 전압도 낮추고 순환전류도 없앱니다.", "derivation_steps": ["도체 전류 $I$에 의한 단위길이당 시스 유도전압: $$E_s = \\omega M I = 2\\pi f \\cdot \\left(2\\times 10^{-7}\\ln\\frac{S}{r_m}\\right) I\\;[\\text{V/m}]$$ ($S$: 케이블 중심 간격, $r_m$: 시스 평균반경)", "양단접지: 시스 폐회로 형성 → 유도전압 $E_s \\approx 0$이지만 시스 순환전류 $I_s = \\frac{E_s}{\\sqrt{R_s^2 + X_s^2}}$ 발생 → 시스손 $I_s^2 R_s$ 증가로 허용전류 감소.", "편단접지: 개방단 전압 $V_{\\text{open}} = E_s \\cdot L$ (상시 허용치 보통 $65\\,\\text{V}$ 또는 $100\\,\\text{V}$ 이하 제한) → 단거리(수백 $\\text{m}$ 이내)만 적용, 개방단에 $\\text{SVL}$ 설치.", "크로스본딩(Cross-Bonding): 3개 소구간($L_1=L_2=L_3$)을 1대구간으로 묶고 접속함(IJ)에서 시스를 순환 교차 접속 → 전체 유도전압 합 $\\vec{E}_a + \\vec{E}_b + \\vec{E}_c = 0$ → 순환전류 $\\approx 0$, 상시 시스전압 억제, 장거리 $154\\,\\text{kV}/345\\,\\text{kV}$ 지중선로 표준.", "$\\text{SVL}$(Sheath Voltage Limiter) 역할: 낙뢰·개폐 서지 또는 계통 지락 시 절연접속함(IJ)과 편단 개방단에 순간적으로 걸리는 이상전압을 제한해 케이블 방식층(Jacket) 절연파괴 방지 (결선: 보통 $\\text{Y}$결선 또는 $\\Delta$결선)."], "worked_example": "$154\\,\\text{kV}$ 지중케이블($I = 1{,}000\\,\\text{A}$, $f=60\\,\\text{Hz}$, $S/r_m = 4$)에서 단위길이당 유도전압은 $E_s = 377\\times 2\\times 10^{-7}\\times \\ln(4)\\times 1{,}000 = 0.1045\\,\\text{V/m}$이다. 편단접지로 $1\\,\\text{km}$를 포설하면 개방단 전압이 $104.5\\,\\text{V}$로 한계를 넘는다. 이를 $333\\,\\text{m}$씩 3등분해 크로스본딩하면 각 절연접속함 전압은 $34.8\\,\\text{V}$로 안전하고, 1대구간 끝에서는 벡터합이 $0\\,\\text{V}$가 되어 순환전류 손실이 사라진다.", "plant_matching": "발전소 주변압기–$345\\,\\text{kV}$ GIS 간 인출 구간(수십~수백 $\\text{m}$ 단거리)은 시공이 단순한 **편단접지 + 개방단 SVL + 병행지선(ECC)**을 쓰고, 변전소 간 장거리 $154\\,\\text{kV}/345\\,\\text{kV}$ 지중송전선로는 반드시 **크로스본딩 + IJ함 내 SVL**을 설치하며 정기 점검 시 SVL 열화(누설전류)를 확인합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["지중케이블 시스 접지의 목적 (감전방지·방식층 보호·고장전류 귀로·유도장해 저감)", "시스 접지 3방식(양단·편단·크로스본딩) 결선도 및 전압분포 도식", "3방식 비교표 (유도전압·순환전류·송전용량·적용거리·SVL 필요성)", "SVL(시스전압제한기)의 역할, Y/Δ 결선도 및 현장 유지보수 포인트(병행지선 ECC 포함)"], "must_keywords": ["시스 순환전류 손실", "크로스본딩(3상 벡터합=0)", "절연접속함(IJ)", "SVL (방식층 보호)", "병행지선(ECC)"], "sh_n_notes": ["주1: 크로스본딩 결선도에서 보통접속함(NJ, 직접접지)과 절연접속함(IJ, 교차+SVL)을 구분해 그리면 고득점", "주2: 편단접지 시 고장전류 귀로 확보를 위해 병행접지선(ECC)을 함께 포설한다는 실무 문장 1줄 추가"]}}, {"id": "T08-CB-Q3", "core_id": "c-gsys", "linked_boxes": ["qx-138-3-5"], "question": "중성점이 없는 $\\Delta$결선 계통에 인공 중성점을 만드는 접지변압기($\\text{GTR}$) 2종(지그재그 vs $\\text{Y-}\\Delta$)의 동작 원리(정상분 차단 · 영상분 통과)와 비교는?", "exam_intent": "138회 3-5 25점형 기출입니다. 왜 지그재그(Zig-Zag) 변압기가 평소(정상분)에는 여자전류만 흐르는 높은 임피던스였다가, 1선 지락(영상분) 순간에는 자기력이 상쇄되어 영상전류를 쫙 통과시키는 저임피던스로 변신하는지 '기자력 상쇄 원리'로 설명할 수 있는지 검증합니다.", "stage1_understanding": {"intuition": "접지변압기(GTR)는 평소에는 계통에 짐이 되지 않도록 '문 닫고 숨어 있다가(고임피던스)', 1선 지락이 터지는 순간에만 '문을 활짝 열어(저임피던스)' 영상전류 $3I_0$를 땅으로 빼주는 특수 밸브입니다. 지그재그 권선은 한 철심 다리에 서로 다른 상의 코일을 반대로 감아두어, 위상이 $120^\\circ$ 다른 정상전류는 자속이 상쇄되지 않아 막고, 위상이 똑같은 영상전류($I_0$)는 위아래 코일 자속이 정확히 반대로 부딪혀 상쇄되므로 누설리액턴스만 남아 쉽게 통과합니다.", "derivation_steps": ["설치 목적: $\\Delta$결선 변압기 2차측 등 중성점이 없는 계통에 인공 중성점을 구성해 지락전류 귀로 제공 및 건전상 이상전압 억제.", "지그재그(Zig-Zag) GTR 원리: 3개 철심 각에 권선을 2분할해 서로 다른 상을 역극성 직렬 결선 → ① 평상시(정상분): 각 철심의 두 권선 전류가 $120^\\circ$ 위상차 → 자속 합이 커서 높은 여자임피던스(미소 여자전류만 흐름). ② 지락시(영상분): 동상 전류 $I_0$가 한 철심의 두 권선에 반대 방향으로 흐름 → 기자력 상쇄($N I_0 - N I_0 = 0$) → 매우 낮은 영상임피던스($X_0$) 형성.", "$\\text{Y-}\\Delta$ GTR 원리: 1차 $Y$ 중성점을 접지하고 2차 $\\Delta$를 폐회로로 단락(또는 소내 보조부하 겸용) → 지락 시 1차 영상전류 $I_0$에 대응하는 순환전류가 2차 $\\Delta$ 권선에 흘러 기자력 상쇄 → 저영상임피던스 제공.", "정격 선정 특징: GTR은 단시간 정격(보통 $10\\,\\text{초}$ 또는 $60\\,\\text{초}$)으로 설계하여 동급 연속정격 변압기 대비 크기와 비용을 대폭 절감."], "worked_example": "$22.9\\,\\text{kV}$ 태양광/풍력 연계 변전소에서 연계 변압기가 $\\Delta\\text{-}\\Delta$ 결선이라 지락 검출이 안 될 때, $22.9\\,\\text{kV}$ 모선에 지그재그 GTR(단시간 정격 $10\\,\\text{초}$, 영상임피던스 $X_0 = 15\\,\\Omega$/상)을 설치하면, 지락 시 $I_g = 3I_0$가 GTR 중성점으로 흘러 지락과전류계전기(51G)가 즉시 동작하고 단독운전 시 건전상 과전압을 $1.4$배 이내로 억제한다.", "plant_matching": "발전소 $11\\,\\text{kV}$ 발전기 중성점 고저항접지용 단상 접지변압기(NGRT)와는 별개로, 소내 $6.9\\,\\text{kV}$ $\\Delta$계통이나 신재생에너지 연계 변전소 모선에는 지그재그 GTR을 설치해 중성점을 확보합니다. 2차측에 소내 전원 공급이 동시에 필요하면 $\\text{Y-}\\Delta$ GTR을, 순수 접지 전용으로 경제성이 중요하면 지그재그 GTR(2차 권선 불필요로 용량 약 $1/\\sqrt{3}$ 절감)을 택합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["접지변압기(GTR) 설치 목적 및 적용 계통 ($\\Delta$결선 계통 인공 중성점 구성)", "지그재그(Zig-Zag) GTR 결선도 및 정상분 차단·영상분 통과(기자력 상쇄) 원리", "$\\text{Y-}\\Delta$ GTR 결선도 및 동작 원리", "지그재그 vs $\\text{Y-}\\Delta$ 비교표 (권선 수·경제성·보조부하 겸용·영상임피던스) 및 단시간 정격 유의사항"], "must_keywords": ["인공 중성점", "기자력 상쇄", "정상분 고임피던스 / 영상분 저임피던스", "지그재그 vs Y-Δ", "단시간 정격(10초)"], "sh_n_notes": ["주1: 지그재그 철심 3개 다리에 역극성 화살표로 $I_0$ 기자력 상쇄를 그려 넣으면 채점관 즉각 가점", "주2: 지그재그 GTR은 2차 권선이 없어 동일 지락전류 기준 $\\text{Y-}\\Delta$ 대비 변압기 등가용량이 약 $57.7\\%$($1/\\sqrt{3}$)로 경제적"]}}, {"id": "T08-CB-Q4", "core_id": "c-gsys", "linked_boxes": ["qx-131-3-5"], "question": "중성점 접지방식에 따라 변압기 절연방식 4가지(전절연·단절연·반절연·저감절연)가 어떻게 달라지며, 초고압($154\\,\\text{kV}$ 이상)에서 단절연·저감절연을 채택하는 공학적 근거는?", "exam_intent": "131회 3-5 25점형 기출입니다. 테마 2(유효접지)와 테마 8(접지설계)을 관통하는 연결 문제로, '유효접지 → 건전상 전압 $\\le 1.4$배 → 피뢰기 정격전압 $80\\%$ 저감 → 변압기 BIL 저감(저감절연) + 중성점 절연 축소(단절연)'의 논리 사슬을 정확히 서술하는지 평가합니다.", "stage1_understanding": {"intuition": "변압기 코일에서 선로 쪽 끝단(고압 부싱)은 항상 최고 전압에 노출되지만, 반대쪽 끝단인 **중성점**의 전압은 접지방식에 따라 하늘과 땅 차이입니다. 비접지 계통은 지락 시 중성점도 상전압($100\\%$)까지 뜨므로 코일 전체를 똑같이 두껍게 감아야 합니다(**전절연**). 반면 직접접지(유효접지) 계통은 중성점이 땅($0\\,\\text{V}$)에 묶여 있으므로 선로 쪽에서 중성점으로 갈수록 절연 두께를 계단처럼 얇게 줄여(**단절연**) 변압기 크기·무게·가격을 획기적으로 줄입니다.", "derivation_steps": ["전절연(Full Insulation): 선로단부터 중성점까지 동일 절연강도(BIL) 적용 → 비접지·소호리액터접지 계통(중성점 전위상승 큼).", "단절연(Graded Insulation): 선로단은 기준 BIL, 중성점으로 갈수록 절연강도를 단계적으로 저감 → 직접접지(유효접지) $154\\,\\text{kV}$ 이상 초고압 변압기 표준 (단, 유도내전압시험으로 시험하며 상용주파 내전압시험 불가).", "반절연(Semi-Graded / Half Insulation): 중성점 측 절연을 선로단의 약 $50\\%$ 수준으로 저감 → 저항접지 계통($22.9\\,\\text{kV}$급 또는 과거 $66\\,\\text{kV}$급).", "저감절연(Reduced Insulation): 유효접지로 건전상 이상전압이 $1.4$배 이하로 억제되면 피뢰기 정격전압을 $80\\%$급으로 낮출 수 있고, 이에 따라 선로단 자체의 BIL 등급을 1~2단 낮추는 방식(예: $154\\,\\text{kV}$ 기준 BIL $750\\,\\text{kV} \\to 650\\,\\text{kV}$)."], "worked_example": "$154\\,\\text{kV}$(최고전압 $170\\,\\text{kV}$) 변압기 비교: ① 비접지였다면 피뢰기 정격전압 $170\\,\\text{kV}$ 이상 필요 → 변압기 BIL $750\\,\\text{kV}$ 전절연 필수. ② 국내 유효접지 적용 시 건전상 최대전압 $\\le 170\\times 0.8 = 136\\,\\text{kV}$ → 피뢰기 정격 $144\\,\\text{kV}$ 채택 → 제한전압이 낮아져 변압기 BIL $650\\,\\text{kV}$(**저감절연**) + 중성점 BIL $95\\sim 110\\,\\text{kV}$(**단절연**) 적용으로 변압기 체적·비용을 $20\\sim 30\\%$ 절감!", "plant_matching": "발전소 $345\\,\\text{kV}$ 주변압기($\\Delta\\text{-}Y_g$) 고압측은 저감절연 + 단절연 구조이므로, **중성점 접지를 절대 임의로 완전 개방한 채 가압하면 안 됩니다**(중성점 절연파괴 직결). 만약 계통 지락전류 억제를 위해 일부 변압기 중성점을 개방 운용할 때는 반드시 중성점에 **중성점 전용 피뢰기(NLA)**를 설치해 보호합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["중성점 접지방식과 변압기 절연협조의 관계 (유효접지 → 피뢰기 → BIL 저감 논리)", "변압기 절연방식 4가지(전절연·단절연·반절연·저감절연) 권선 절연분포 도식", "4가지 절연방식 비교표 (적용 접지방식·선로단/중성점 BIL·절연시험법·경제성)", "단절연 변압기 실무 운용 시 주의사항 (중성점 피뢰기 설치, 유도내전압시험 적용)"], "must_keywords": ["전절연·단절연·반절연·저감절연", "유효접지(80% 피뢰기)", "BIL 저감(750→650kV)", "유도내전압시험", "중성점 피뢰기(NLA)"], "sh_n_notes": ["주1: '단절연(중성점 쪽만 낮춤)'과 '저감절연(선로단 BIL 자체를 1~2단 낮춤)'의 개념을 명확히 구분하면 감점 0", "주2: 단절연 변압기는 중성점 절연이 약해 상용주파 가압시험 대신 '유도내전압시험(2배 전압, 고주파)'을 실시"]}}]}</script>
+<script>
+const CORE_LABELS = JSON.parse(document.getElementById('core-labels').textContent);
+const DATA = JSON.parse(document.getElementById('pack-data').textContent);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function fmt(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+const root = document.getElementById('app');
+root.innerHTML = DATA.items.map((it, idx) => {
+  const core = CORE_LABELS[it.core_id] || it.core_id;
+  const boxes = it.linked_boxes.map(b => b.replace(/^(bk|qx)-/, '')).join(' · ');
+  const s1 = it.stage1_understanding;
+  const s2 = it.stage2_answer_blueprint;
+  const steps = s1.derivation_steps.map(s => `<li>${fmt(s)}</li>`).join('');
+  const skel = s2.hrdk_skeleton.map(s => `<li>${fmt(s)}</li>`).join('');
+  const kws = s2.must_keywords.map(k => `<span class="kw">${esc(k)}</span>`).join('');
+  const notes = s2.sh_n_notes.map(n => `<div class="shn">${fmt(n)}</div>`).join('');
+  return `
+    <article class="card">
+      <div class="meta">
+        <span class="badge core">${esc(core)}</span>
+        <span class="badge box">기출 ${esc(boxes)}</span>
+      </div>
+      <h2>Q${idx+1}. ${fmt(it.question)}</h2>
+      <div class="intent">
+        <div class="lbl">출제 의도 (왜 물어보는가?)</div>
+        <p>${fmt(it.exam_intent)}</p>
+      </div>
+      <details class="sec" open>
+        <summary>1단계 · 원리 이해 및 생략 없는 유도</summary>
+        <div class="body">
+          <div class="subttl">핵심 물리 직관</div>
+          <p>${fmt(s1.intuition)}</p>
+          <div class="subttl">단계별 수식 유도</div>
+          <ol class="steps">${steps}</ol>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>실전 수치 계산 &amp; 발전소 현장 매칭</summary>
+        <div class="body">
+          <div class="subttl">실제 숫자 시뮬레이션</div>
+          <p class="calc">${fmt(s1.worked_example)}</p>
+          <div class="subttl">발전소 현장 설비 매칭 (345kV / 11kV / 480V)</div>
+          <p class="plant">${fmt(s1.plant_matching)}</p>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>2단계 · 22줄 답안 서술 뼈대 (69~73점 핵심)</summary>
+        <div class="body">
+          <ol class="skel">${skel}</ol>
+          <div class="kws">${kws}</div>
+          <div class="notes">${notes}</div>
+        </div>
+      </details>
+    </article>`;
+}).join('');
+const tryMath = () => {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  } else {
+    setTimeout(tryMath, 80);
+  }
+};
+tryMath();
+</script>
+</body>
+</html>

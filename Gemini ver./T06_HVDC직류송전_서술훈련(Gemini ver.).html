@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>테마 6 · HVDC 직류송전 (Gemini ver.)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  --bg:#f6f1e8; --card:#fffdf9; --ink:#2e241b; --sub:#6b5a48;
+  --line:#e2d7c5; --g:#2f6f4e; --r:#b54a2a; --b:#275d8a;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.72;
+  -webkit-text-size-adjust:100%;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+main { max-width:740px; margin:0 auto; padding:18px 16px 80px; }
+header { margin-bottom:16px; }
+header .tag { display:inline-block; font-size:12px; font-weight:800; color:#fff; background:var(--b); padding:2px 8px; border-radius:6px; margin-bottom:6px; }
+header h1 { font-size:22px; margin:0 0 4px; line-height:1.3; }
+header p { margin:0; font-size:13.5px; color:var(--sub); }
+.card {
+  background:var(--card); border:1px solid var(--line);
+  border-radius:14px; padding:18px 16px; margin:16px 0;
+  box-shadow:0 1px 3px rgba(58,46,34,.05);
+}
+.meta { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; align-items:center; }
+.badge { font-size:12px; font-weight:700; padding:3px 8px; border-radius:6px; }
+.badge.core { background:#eaf3ee; color:var(--g); }
+.badge.box { background:#f3ece1; color:var(--sub); }
+.card h2 { font-size:18px; margin:4px 0 12px; line-height:1.45; }
+.intent {
+  background:#fff6ef; border-left:4px solid var(--r);
+  border-radius:0 10px 10px 0; padding:10px 13px; margin-bottom:12px;
+}
+.intent .lbl { font-size:12.5px; font-weight:800; color:var(--r); margin-bottom:3px; }
+.intent p { margin:0; font-size:14.5px; }
+details.sec {
+  border:1px solid var(--line); border-radius:10px;
+  margin:10px 0; background:#fff; overflow:hidden;
+}
+details.sec summary {
+  padding:11px 14px; font-weight:700; font-size:15px;
+  cursor:pointer; list-style:none; background:#faf6ef;
+  display:flex; justify-content:space-between; align-items:center;
+}
+details.sec summary::-webkit-details-marker { display:none; }
+details.sec summary::after { content:"＋"; color:var(--sub); font-weight:700; }
+details.sec[open] summary::after { content:"－"; }
+.body { padding:13px 15px; font-size:15px; }
+.body p { margin:0 0 10px; }
+.subttl { font-size:13px; font-weight:800; color:var(--g); margin:12px 0 6px; }
+.subttl:first-child { margin-top:0; }
+ol.steps, ol.skel { margin:0 0 8px; padding-left:22px; }
+ol.steps li, ol.skel li { margin:8px 0; }
+.katex-display { overflow-x:auto; overflow-y:hidden; padding:6px 0; margin:6px 0 !important; }
+.calc {
+  background:#f4f8fb; border-left:3px solid var(--b);
+  padding:10px 12px; border-radius:0 8px 8px 0; font-size:14.5px;
+}
+.plant {
+  background:#f2f8f4; border-left:3px solid var(--g);
+  padding:10px 12px; border-radius:0 8px 8px 0; font-size:14.5px;
+}
+.kws { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+.kw {
+  background:#3a2e22; color:#fffdf9; font-size:12.5px;
+  font-weight:600; padding:3px 9px; border-radius:999px;
+}
+.shn {
+  font-size:13.5px; color:#5a3a1b; background:#fdf5e6;
+  border:1px dashed #d8b98a; border-radius:8px;
+  padding:7px 10px; margin-top:6px;
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="tag">Gemini ver.</span>
+    <h1>테마 6 · HVDC 직류송전</h1>
+    <p>69~73점 안정 합격용 세로 스크롤 서술 훈련판 (KaTeX 수식 무손실 적용)</p>
+  </header>
+  <div id="app"></div>
+</main>
+<script type="application/json" id="core-labels">{"c-trf": "CORE 01 · 변압기 등가회로·%Z·전압변동률·단권", "c-tloss": "CORE 02 · 변압기 손실·최고효율·전일효율", "c-para": "CORE 03 · 변압기 병렬운전", "c-diff": "CORE 04 · 여자돌입전류·비율차동보호(87T)", "c-fault": "CORE 05 · 고장계산·대칭좌표법·%Z", "c-ground": "CORE 06 · 중성점 접지방식·유효접지", "c-syngen": "CORE 07 · 동기발전기·단락비·병렬운전", "c-cap": "CORE 08 · 가능출력곡선·진상운전 / 송전용량·전력원선도", "c-dg": "CORE 09 · 분산전원 계통연계·FRT", "c-prot": "CORE 10/A · 보호계전·배전 보호협조·거리계전기", "c-breaker": "CORE 11 · 차단기·TRV·가혹차단·제어회로", "c-freq": "CORE A · 주파수·유효전력 제어·관성", "c-flow": "CORE B · 조류계산·최적조류(OPF)", "c-hvdc": "CORE A · HVDC 변환 원리(LCC·VSC·SCR)", "c-acdc": "CORE B · HVAC vs HVDC·충전장해·해상풍력", "c-wind": "CORE A · 풍력발전·출력제어·Type 1~4", "c-recon": "CORE B · 신재생 송전연계·FRT·GFM·STATCOM", "c-gdesign": "CORE A · 접지설계(Mesh·61.8% 법칙)", "c-gsys": "CORE B · 계통접지·케이블 시스·GTR·변압기 절연", "c-stab": "CORE A · 계통안정도·동요방정식·등면적법·PSS·SSR", "c-vq": "CORE B · 전압·무효전력·P-V/Q-V·FACTS", "c-ops": "CORE C · 안전도제어·SPS·SAIFI/SAIDI·경제운용", "c-line": "CORE A · 선로정수·진행파·SIL", "c-env": "CORE C · 유도장해·전선진동·이도·코로나", "c-dcfg": "CORE A · 배전계통 구성·3분할3연계·ADMS", "c-dload": "CORE B · 부하계수·손실계수·LDC·중성선 단선", "c-pq": "CORE C · 전력품질(플리커·고조파·불평형)", "c-steam": "CORE A · 기력발전(랭킨·재열·재생·환경설비)", "c-gt": "CORE B · 가스터빈·복합발전(CCPP)·HRSG", "c-nuc": "CORE C · 원자력(PWR/BWR·SMR·고속증식로·해체)", "c-hydro": "CORE D · 수력·비속도·캐비테이션·가변속 양수", "c-ess": "CORE A · 에너지저장(ESS)·열폭주·발전제약완화", "c-res": "CORE B · 태양광 직병렬·연료전지·초전도", "c-grid": "CORE C · VPP·NWA·재생입찰·AI 데이터센터", "c-sub": "CORE B · 변전설비(1.5CB·GIS·DGA·피뢰기·철공진)", "c-cable": "CORE C · 지중케이블(열화진단·전식·잼레이쇼·손실)"}</script>
+<script type="application/json" id="pack-data">{"schema_version": "1.2", "math_format": "latex", "version_tag": "Gemini ver.", "theme_id": "06", "theme_file": "06_테마6_HVDC직류송전.html", "theme_name": "테마 6 · HVDC 직류송전", "target_score": "69~73점 안정 합격용 서술 훈련팩", "updated_at": "2026-12-06", "items": [{"id": "T06-CA-Q1", "core_id": "c-hvdc", "linked_boxes": ["qx-135-1-2", "qx-132-2-5", "qx-133-3-6", "qx-139-3-1"], "question": "전류형(LCC) vs 전압형(VSC) HVDC의 변환 원리·스위칭 소자·무효전력·전류실패·블랙스타트 차이점과, LCC에서 왜 단락비($\\text{SCR} \\ge 3$)가 필수인가?", "exam_intent": "132·133·135·139회 연속 출제된 초고빈도 25점형입니다. 사이리스터(LCC, 자연전류 → 교류전원 필수 → 전류실패 위험·무효전력 $50\\sim 60\\%$ 소비)와 IGBT(VSC, 자기소호 → $P/Q$ 독립제어·블랙스타트 가능·전류실패 없음)의 물리적 차이를 1:1 대조하고, $\\text{SCR} = P_s / P_{\\text{dc}} \\ge 3$의 의미를 정확히 서술해야 70점대가 나옵니다.", "stage1_understanding": {"intuition": "LCC(전류형)의 핵심 소자인 **사이리스터**는 켤 수는 있어도 스스로 끄지 못해 교류 계통 전압이 반대로 뒤집어질 때 힘을 빌려 꺼집니다(**타려식/자연전류**). 그래서 연결된 교류 계통이 약하면($\\text{SCR} < 3$) 전압이 흔들려 스위치 끄기에 실패(**전류실패**)하고, 정전된 계통을 혼자 살릴 수도(**블랙스타트 불가**) 없습니다. 반면 VSC(전압형)의 **IGBT(MMC 모듈)**는 원할 때 스스로 켜고 끌 수 있어(**자려식**), 약한 계통·해상풍력·정전 계통(블랙스타트)에서도 전압과 주파수를 스스로 만들어내며 유효($P$)·무효전력($Q$)을 독립 제어합니다.", "derivation_steps": ["LCC 직류전압 제어식 (점호각 $\\alpha$, 중첩각 $u$): $$V_d = \\frac{3\\sqrt{2}}{\\pi} E_{LL}\\cos\\alpha - \\frac{3}{\\pi}\\omega L_c I_d$$ ($0^\\circ < \\alpha < 90^\\circ$: 순변환/정류기, $90^\\circ < \\alpha < 180^\\circ$: 역변환/인버터). 항상 전류 위상이 전압보다 뒤져 **유효전력의 $50\\sim 60\\%$에 해당하는 지상 무효전력을 소비** → 대용량 AC 필터·조상설비 필수.", "LCC 단락비($\\text{SCR}$, Short Circuit Ratio) 정의: $$\\text{SCR} = \\frac{P_{s,\\text{AC}}\\;[\\text{MVA}]}{P_{\\text{dc}}\\;[\\text{MW}]}$$ $\\text{SCR} \\ge 3$이면 강계통(안정 운전), $2 \\le \\text{SCR} < 3$이면 약계통, $\\text{SCR} < 2$이면 극약계통(전압불안정·전류실패 빈발 → 동기조상기 보강 또는 VSC 채택).", "전력 조류 반전(방향 전환) 차이: ① LCC는 전류 방향 고정 → **직류 전압 극성 반전** 필요(케이블 공간전하 축적 문제로 XLPE 적용 불리, MI 케이블 사용). ② VSC는 전압 극성 고정 → **직류 전류 방향 반전**으로 즉시 전환(XLPE 케이블 적용 및 다단자 MTDC 구축에 압도적 유리).", "VSC-MMC(Modular Multilevel Converter): 수백 개 서브모듈(SM)을 직렬 적층해 정현파에 가까운 다레벨 파형 생성 → 고조파 필터 대폭 축소, 스위칭 손실 저감($\\approx 0.7\\sim 1\\%$/변환소)."], "worked_example": "$500\\,\\text{kV}$, $2{,}000\\,\\text{MW}$ LCC HVDC(예: 동해안–수도권)를 연계하는 $345\\,\\text{kV}$ 교류 모선의 3상 단락용량이 $P_s = 8{,}000\\,\\text{MVA}$라면 $\\text{SCR} = \\frac{8{,}000}{2{,}000} = 4.0 \\ge 3$으로 강계통 조건을 만족한다. 이때 LCC 변환소 1개소당 소비하는 무효전력은 $2{,}000\\times 0.55 = 1{,}100\\,\\text{Mvar}$에 달해, 대규모 AC 고조파 필터 겸용 콘덴서 뱅크가 필수적이다. 반면 같은 용량을 VSC-MMC로 구성하면 $\\text{SCR} < 2$ 약계통에서도 동작하며 무효전력 자체 공급(STATCOM 기능)이 가능하다.", "plant_matching": "국내 현황: ① **제주–해남/진도 #1, #2** 및 **북당진–고덕, 동해안–신가평 $500\\,\\text{kV}$** = 대용량 장거리 **LCC** 중심, ② **완도–동제주 #3($200\\,\\text{MW}$)** 및 서해안 해상풍력 연계 = 약계통 대응·블랙스타트·양방향 신속 조류전환이 가능한 **VSC-MMC** 도입 확산."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["HVDC 기본 구성도 (변환용 변압기 – 변환기 – 평활리액터 – DC/AC 필터 – 전극선)", "LCC(전류형) vs VSC(전압형·MMC) 핵심 비교표 (소자·전류방식·P/Q 제어·전류실패·조류반전·블랙스타트·케이블·손실)", "LCC 단락비($\\text{SCR} = P_s / P_{\\text{dc}} \\ge 3$)의 공학적 의미 및 전류실패 원인·대책", "국내 $500\\,\\text{kV}$ 동해안–수도권(LCC) 및 완도–제주 #3(VSC) 적용 현황과 서해안 에너지고속도로 전망"], "must_keywords": ["LCC(사이리스터·타려식) vs VSC(IGBT·자려식)", "전류실패 · 무효전력 50~60%", "SCR = P_s/P_dc ≥ 3", "전압극성 반전 vs 전류방향 반전", "블랙스타트 · MMC · MTDC"], "sh_n_notes": ["주1: LCC에서 조류 반전 시 전압 극성이 바뀌어 XLPE 케이블 절연 내 공간전하(Space Charge) 축적으로 절연파괴 위험이 있음을 쓰면 73점급", "주2: 국내 최신 현황으로 동해안–신가평 $500\\,\\text{kV}$(LCC)와 완도–동제주 #3(국내 최초 VSC)을 정확히 구분해 기재"]}}, {"id": "T06-CB-Q1", "core_id": "c-acdc", "linked_boxes": ["qx-134-3-4", "qx-135-3-6", "qx-140-4-6"], "question": "장거리 송전 및 해상풍력 연계에서 교류(HVAC)와 직류(HVDC)의 손익분기거리(Break-Even Distance)가 생기는 이유와, 지중·해저 케이블의 '선로충전장해' 한계는?", "exam_intent": "134회 3-4, 135회 3-6, 140회 4-6 최신 기출입니다. 'HVDC는 변환소 초기비가 비싸고 선로비가 싸다'는 경제성 그래프(가공 $600\\sim 800\\,\\text{km}$ vs 해저케이블 $50\\sim 80\\,\\text{km}$)와, 해저 HVAC 케이블에서 충전전류 $I_c = \\omega C V$가 거리에 비례해 커져 $80\\sim 100\\,\\text{km}$ 이상에서는 유효전력을 아예 못 보내게 되는 물리적 한계를 수식으로 증명해야 합니다.", "stage1_understanding": {"intuition": "HVAC와 HVDC의 비용 대결은 **택시 기본요금 vs 주행요금**과 같습니다. HVDC는 양 끝에 비싼 변환소(기본요금 높음)를 지어야 하지만, 선로 자체는 2가닥(양극·음극)만 깔고 철탑도 작으며 손실도 적어 주행요금이 쌉니다. 특히 **해저 케이블**은 교류로 보내면 도체와 바다(접지) 사이의 거대한 정전용량($C$) 때문에 전선 전체가 충전전류($I_c$)로 꽉 차버려(선로충전장해) $50\\sim 80\\,\\text{km}$만 넘어도 교류는 물리적으로 송전이 불가능해지므로, 해상풍력 장거리 연계에서는 HVDC가 유일한 해답이 됩니다.", "derivation_steps": ["교류(HVAC) 선로 단위길이당 충전전류 및 충전용량: $$I_c = 2\\pi f C V_{\\text{ph}} L,\\qquad Q_c = 3\\omega C V_{\\text{ph}}^2 L = \\omega C V_{LL}^2 L$$ (케이블은 가공선로 대비 정전용량 $C$가 약 $20\\sim 30$배 큼!).", "HVAC 케이블 임계송전거리($L_{\\text{crit}}$): 충전전류 $I_c$가 케이블 허용전류 $I_{\\max}$와 같아지면 유효전류 $I_p = \\sqrt{I_{\\max}^2 - I_c^2} = 0$이 되어 송전 불가! (예: $345\\,\\text{kV}$ 해저케이블은 $60\\sim 80\\,\\text{km}$ 부근에서 한계 도달).", "HVDC의 선로충전장해 해소: 직류는 주파수 $f = 0$이므로 정상상태 충전전류 $I_c = 2\\pi(0)CV = 0$, 리액턴스 $X = 2\\pi(0)L = 0$ → 송전거리 제한 없음, 표피효과 없음, 유전체손($\\omega C V^2 \\tan\\delta$) 없음.", "경제성 손익분기거리(Break-Even Distance): ① 가공송전선로: 약 $600\\sim 800\\,\\text{km}$, ② 지중·해저 케이블: 약 $50\\sim 80\\,\\text{km}$ (해저 케이블 단가·충전보상 분로리액터 비용 때문에 훨씬 짧음).", "HVDC 추가 장점 3가지: ① 이주파수·비동기 계통 연계 가능, ② 고장전류(단락용량) 증가 없음(사고 파급 차단), ③ 고속 유효전력 제어로 교류 계통 과도안정도 향상."], "worked_example": "$154\\,\\text{kV}$ 해저 XLPE 케이블($C = 0.25\\,\\mu\\text{F/km}$, 허용전류 $I_{\\max} = 800\\,\\text{A}$, $f=60\\,\\text{Hz}$)의 $1\\,\\text{km}$당 충전전류는 $I_{c1} = 377\\times 0.25\\times 10^{-6}\\times\\frac{154{,}000}{\\sqrt{3}} = 8.38\\,\\text{A/km}$이다. 송전거리가 $L = 80\\,\\text{km}$이면 충전전류만 $670\\,\\text{A}$에 달해, 남은 유효전류 여력은 $\\sqrt{800^2 - 670^2} = 437\\,\\text{A}$(송전용량의 $54\\%$)로 반 토막 나고 페란티 전압상승이 극심해진다. 반면 HVDC는 $f=0$이므로 $800\\,\\text{A}$ 전량을 $100\\%$ 유효전력으로 수백 $\\text{km}$까지 보낼 수 있다.", "plant_matching": "국내 대규모 해상풍력 단지(신안·서남해·울산 부유식 등) 연계 시 해안에서 $50\\,\\text{km}$ 이내 근해 단지는 $154\\,\\text{kV}/345\\,\\text{kV}$ **HVAC + 해상변전소 분로리액터**를 쓰고, $50\\sim 80\\,\\text{km}$ 이상 원거리 대용량($1\\,\\text{GW}$급) 단지는 **VSC-HVDC(해상 컨버터 플랫폼)**를 표준으로 채택합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["HVAC vs HVDC 비용-거리 그래프 (손익분기거리: 가공 $600\\sim 800\\,\\text{km}$, 해저 $50\\sim 80\\,\\text{km}$ 도식)", "해저·지중 HVAC 케이블 선로충전장해 수식($I_c = \\omega C V L$, $I_p = \\sqrt{I_{\\max}^2 - I_c^2}$) 및 페란티·자기여자 현상", "HVAC vs HVDC 기술적·경제적 종합 비교표 (선로구성·손실·단락용량·비동기연계·차단기·변환설비)", "해상풍력 연계 방식 선정 기준 (거리·용량별 HVAC vs VSC-HVDC) 및 DC 차단기·MTDC 향후 과제"], "must_keywords": ["손익분기거리(가공 600~800km / 해저 50~80km)", "충전전류 I_c = ωCVL", "유효전류 I_p = √(I_max²-I_c²)", "단락용량 미증가 · 비동기 연계", "해상풍력 VSC-HVDC"], "sh_n_notes": ["주1: 140회 4-6(해상풍력 HVAC vs HVDC)에서는 반드시 '50~80km 기준'과 '해상변전소 중량·분로리액터 공간 vs 해상 컨버터 플랫폼 비용'의 트레이드오프를 서술", "주2: HVDC의 단점(변환소 고가, 고조파 발생, 직류차단기(DCCB) 고난도, 다단자 분기 어려움)도 균형 있게 3줄 제시해야 70점대"]}}, {"id": "T06-CA-Q2", "core_id": "c-hvdc", "linked_boxes": ["qx-135-1-2", "qx-132-2-5"], "question": "전류형(LCC) HVDC 변환소의 6대 핵심 설비(변환용 변압기·사이리스터 밸브·평활리액터·AC/DC 필터·무효전력 보상기·접지전극)의 구성도와 각 설비의 역할은?", "exam_intent": "135회 1-2(10점형), 132회 2-5(25점형) 대표 기출입니다. 변환소 단선도를 왼쪽(교류모선)에서 오른쪽(직류선로) 순서대로 한 줄로 쫙 그린 뒤, 6개 설비 각각의 존재 이유를 1줄씩 정확히 쓰면 기초가 부족해도 무조건 70점대 점수가 나오는 암기 효자 문항입니다.", "stage1_understanding": {"intuition": "HVDC 변환소는 교류를 직류로 바꾸는 **대형 정류기 공장**입니다. ① **변환용 변압기**($Y\\text{-}Y$와 $Y\\text{-}\\Delta$ 2대를 짝지어 $30^\\circ$ 위상차를 만들어 12펄스 정류 → 5·7고조파 제거!), ② **사이리스터 밸브**(실제 AC↔DC 스위칭), ③ **평활리액터**(직류 전류의 울퉁불퉁한 리플 제거 + DC 고장전류 상승률 억제), ④ **AC/DC 필터**(고조파 제거 + LCC가 먹는 무효전력 $50\\sim 60\\%$ 공급), ⑤ **전극선**(단극 운전 시 귀로 제공)으로 이루어집니다.", "derivation_steps": ["12펄스 변환기 구성 원리: 6펄스 브리지 2개를 직렬로 묶고, 변압기를 $Y\\text{-}Y$($0^\\circ$)와 $Y\\text{-}\\Delta$($30^\\circ$)로 공급 → AC측 고조파 차수 $h = 12k \\pm 1$ ($11, 13, 23, 25$차만 남고 가장 골치 아픈 $5, 7$고조파가 자동 상쇄!).", "DC측 고조파 차수: $h = 12k$ ($12, 24$차) → **평활리액터($L_d$)**와 **DC 필터**로 제거하여 통신선 유도장해 방지.", "변환용 변압기 특수 설계: 일반 변압기와 달리 ① 직류 바이어스 전압 절연 강화, ② 고조파 표유손실 대비 냉각 강화, ③ 넓은 OLTC 탭 범위($\\pm 15\\sim 20\\%$, 점호각 $\\alpha$를 최적 범위 $15^\\circ$ 부근으로 유지하기 위함).", "전극(Electrode) 및 귀로 방식: 정상 시 양극(Bipolar, $+V_d, -V_d$) 운전으로 대지 전류 $0$, 한 극 고장 시 대지귀로 또는 금속귀로(해양 부식 방지)로 $50\\%$ 연속 운전."], "worked_example": "$500\\,\\text{kV}$ 양극($\\pm 500\\,\\text{kV}$), $2{,}000\\,\\text{MW}$ LCC 변환소에서는 각 극($1{,}000\\,\\text{MW}$)마다 12펄스 변환기를 배치하고, 약 $1{,}100\\,\\text{Mvar}$의 무효전력을 보상하기 위해 AC 필터 뱅크(11차·13차 동조필터 + 고역필터)를 다단 설치한다. 이 때문에 LCC 변환소 전체 면적의 약 $50\\%$ 이상을 AC 필터와 조상설비가 차지한다.", "plant_matching": "국내 동해안–신가평 $500\\,\\text{kV}$ HVDC(LCC)는 대지귀로 시 지하 배관·해저 전식 문제가 생기지 않도록 **전용 금속귀로(DMR)**를 채택하며, 완도–제주 #3(VSC-MMC)는 다레벨 정현파 출력 덕분에 거대한 AC 필터 부지를 대폭 축소했습니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["전류형(LCC) HVDC 변환소 단선 구성도 (AC모선–AC필터–변환용변압기($Y\\text{-}Y/Y\\text{-}\\Delta$)–12펄스 밸브–평활리액터–DC필터–DC선로)", "6대 핵심 설비별 기능 및 설계 특징 정리표", "12펄스 변환을 통한 $5, 7$고조파 제거 원리($h = 12k \\pm 1$)", "양극(Bipolar) vs 단극(Monopolar) 운전 및 VSC-MMC 변환소와의 설비 간소화 비교"], "must_keywords": ["12펄스 (Y-Y / Y-Δ 30°)", "h = 12k ± 1 (5·7차 상쇄)", "평활리액터(리플·고장전류 억제)", "AC필터(고조파+무효전력 50~60%)", "넓은 OLTC 탭 · 금속귀로"], "sh_n_notes": ["주1: 변환소 단선도에서 변압기 2대를 $Y\\text{-}Y$와 $Y\\text{-}\\Delta$로 그려 넣으면 135회 1-2(10점형)에서 즉각 차별화", "주2: 평활리액터 역할 4가지(DC 리플 저감·DC 고장전류 상승률 억제·전류 불연속 방지·직류 공진 억제)를 꼭 암기"]}}, {"id": "T06-CA-Q3", "core_id": "c-hvdc", "linked_boxes": ["qx-133-3-6", "qx-139-3-1"], "question": "LCC HVDC의 전압·전류 제어 원리(순변환기 정전류 CC vs 역변환기 정소호각 CEA, $V_d\\text{-}I_d$ 특성곡선)와 '전류실패(Commutation Failure)' 원인·대책은?", "exam_intent": "133회 3-6(전압제어), 139회 3-1(LCC 전류실패) 핵심 심화입니다. $V_d\\text{-}I_d$ 평면에 순변환기(ㄱ자)와 역변환기(ㄴ자) 특성곡선이 교차하는 운전점을 그리고, 교류 전압 강하 시 소호각($\\gamma$)이 부족해져 전류실패가 발생하는 이유를 설명하면 73점 최상위 답안이 됩니다.", "stage1_understanding": {"intuition": "HVDC 선로에 전류를 흐르게 하려면 **보내는 쪽(정류기)은 전류 크기를 일정하게 밀어주고(정전류 제어, CC)**, **받는 쪽(인버터)은 전압을 최대한 높게 유지해 손실을 줄여줍니다(정소호각 제어, CEA)**. 그런데 받는 쪽 교류 계통에 지락 사고가 나서 교류 전압이 뚝 떨어지면, 사이리스터가 꺼질 여유 시간(**소호각 $\\gamma$**)이 부족해져 스위치가 안 꺼지고 직류선로가 단락되는 **전류실패**가 발생합니다.", "derivation_steps": ["직류 송전전류 기본식: $I_d = \\frac{V_{dr} - V_{di}}{R_d}$ (선로저항 $R_d$가 매우 작으므로 작은 전압 차로도 전류가 크게 변함 → 정밀한 정전류 제어 필수).", "정상 운전 제어 분담 ($V_d\\text{-}I_d$ 특성곡선 교점): ① **정류기(Rectifier)**: 정전류 제어(**CC**, 수직선) + 최소점호각 제한($\\alpha_{\\min} \\approx 5^\\circ$). ② **인버터(Inverter)**: 정소호각 제어(**CEA**, $\\gamma = 15\\sim 18^\\circ$ 일정 유지 → 최대 전압·최소 무효전력 소비) + 전류여유($\\Delta I_m = 0.1\\,\\text{pu}$) 제어.", "전류실패(Commutation Failure) 메커니즘: 인버터 측 교류 전압 저하($E_{LL}\\downarrow$) 또는 직류전류 급증($I_d\\uparrow$) → 전류 겹침각($u$) 증가 → 소호각 $\\gamma = 180^\\circ - (\\alpha + u)$가 최소 턴오프각($\\gamma_{\\min} \\approx 7\\sim 10^\\circ$) 이하로 감소 → 꺼져야 할 밸브가 다시 켜져 DC 단락·전력전송 일시 중단.", "전류실패 억제 대책: ① VDCOL(전압의존 전류제한기: 전압 저하 시 $I_d$ 지령 자동 감축), ② 인버터 측 단락용량 보강(동기조상기·STATCOM → $\\text{SCR} \\ge 3$ 유지), ③ 근본 해결책: **VSC-MMC(IGBT 자려식)** 전환."], "worked_example": "인버터가 소호각 $\\gamma = 18^\\circ$로 정상 운전 중($\\alpha = 142^\\circ$, 중첩각 $u = 20^\\circ$) 인근 $345\\,\\text{kV}$ 선로 1선 지락으로 AC 전압이 $20\\%$ 급락하면 중첩각 $u$가 $32^\\circ$로 늘어나 소호각 $\\gamma = 180^\\circ - (142^\\circ + 32^\\circ) = 6^\\circ < \\gamma_{\\min}(8^\\circ)$가 되어 즉시 전류실패가 발생한다. 이때 VDCOL이 $I_d$를 절반으로 줄여 $u$를 축소하고 정상 복귀를 돕는다.", "plant_matching": "수도권(고덕·신가평)처럼 대규모 LCC HVDC가 밀집 인입되는 지역에서는 $345\\,\\text{kV}$ AC 모선 사고 1건이 여러 LCC의 **동시 다중 전류실패(Multi-Infeed CF)**를 유발해 대규모 주파수 급락으로 번질 수 있어, 계통 검토 시 ESCR(유효단락비)과 동기조상기 보강을 필수 검토합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["LCC HVDC 전압·전류 제어 원리 ($V_d\\text{-}I_d$ 특성곡선: 정류기 CC vs 인버터 CEA·VDCOL 도식)", "전류실패(Commutation Failure) 발생 메커니즘 ($\\gamma = 180^\\circ - (\\alpha + u) < \\gamma_{\\min}$)", "전류실패의 계통 파급 영향 (순간 전력중단·다중 전류실패·주파수 급락)", "억제 대책 (VDCOL · 동기조상기/STATCOM SCR 보강 · VSC-MMC 전환)"], "must_keywords": ["V_d-I_d 특성곡선", "정류기 CC · 인버터 CEA", "소호각 γ = 180°-(α+u)", "전류실패 · VDCOL", "다중 전류실패 · VSC 전환"], "sh_n_notes": ["주1: $V_d\\text{-}I_d$ 특성곡선에 정류기(ㄱ자)와 인버터(ㄴ자) 교점, 전류여유 $\\Delta I_m = 10\\%$를 그리면 채점관 즉각 70점대 판정", "주2: VDCOL(Voltage Dependent Current Order Limiter)은 저전압 시 전류 지령을 줄여 회복을 돕는 필수 제어기"]}}, {"id": "T06-CB-Q2", "core_id": "c-acdc", "linked_boxes": ["qx-134-3-4", "qx-140-4-6"], "question": "직류차단기(DCCB)가 교류차단기(ACCB)보다 구현이 훨씬 어려운 물리적 이유와, 하이브리드 DCCB(기계식+반도체) 동작 원리 및 다단자 HVDC(MTDC) 구축 과제는?", "exam_intent": "HVDC의 대표적 약점인 '다단자(MTDC) 분기와 직류차단(DCCB)'을 묻는 심화 문항입니다. 교류는 1초에 120번 전류 영점이 자연히 오지만, **직류는 전류 영점이 없어 인공 전류영점을 만들어야 하고 선로 인덕턴스 에너지($\\frac{1}{2}L I^2$)를 서지흡수기(MOV)로 태워 없애야 한다**는 핵심 원리를 알면 어떤 HVDC 응용문제도 막히지 않습니다.", "stage1_understanding": {"intuition": "교류 차단기는 전류가 $0$을 지나는 순간을 기다려 불을 끄면 되지만, 직류는 물이 쉼 없이 쏟아지는 소방호스 같아서 **전류 영점($i=0$)이 절대 안 옵니다.** 게다가 직류는 선로 리액턴스가 작아 고장전류가 수 밀리초($2\\sim 5\\,\\text{ms}$) 만에 폭증합니다. 그래서 평상시엔 손실 없는 기계식 스위치로 흘리다가, 고장 순간에만 전류를 반도체(IGBT)로 옮겨 강제로 끄고 남은 에너지를 피뢰기(MOV)에 흡수시키는 것이 **하이브리드 DCCB**입니다.", "derivation_steps": ["DCCB 3대 난제: ① 자연 전류영점 부재 → 인공 영점 생성 필수, ② 초고속 차단 요구($2\\sim 5\\,\\text{ms}$ 이내, AC 차단기 $30\\sim 50\\,\\text{ms}$ 대비 10배 빠름), ③ 대용량 자기 에너지($\\frac{1}{2}L_{\\text{dc}} I_f^2$) 흡수 장치 필수.", "DCCB 3종 비교: ① 기계식(L-C 공진 인공영점, 저렴·느림 $10\\sim 20\\,\\text{ms}$), ② 순수 반도체식(IGBT, 초고속 $<1\\,\\text{ms}$·상시 통전손실 매우 큼), ③ **하이브리드 DCCB**(평상시 초고속 기계식 단로기 UFD+보조반도체로 저손실 통전 → 고장 시 주 반도체 분기로 전류 전환 후 차단 → MOV 서지흡수기로 에너지 소산, $2\\sim 5\\,\\text{ms}$ 차단).", "다단자 HVDC(MTDC, 슈퍼그리드·해상풍력 망): 3개 이상 변환소를 직류망으로 연결 → VSC-MMC(전압극성 고정) + 하이브리드 DCCB(고장 선로만 선택 차단, 전체 직류망 정지 방지)가 필수 핵심 기술."], "worked_example": "$500\\,\\text{kV}$ HVDC 선로(등가 인덕턴스 $L = 100\\,\\text{mH}$)에 $10\\,\\text{kA}$ 직류 단락전류가 흐를 때 선로에 저장된 자기 에너지는 $E = \\frac{1}{2}\\times 0.1\\times (10^4)^2 = 5\\,\\text{MJ}$에 달한다. 하이브리드 DCCB는 $3\\,\\text{ms}$ 만에 주 IGBT를 개방하고 이 $5\\,\\text{MJ}$ 에너지를 병렬 ZnO MOV 뱅크에서 열로 안전하게 흡수·소멸시킨다.", "plant_matching": "국내 서해안 대규모 해상풍력과 수도권을 잇는 **서해안 에너지고속도로(해저 HVDC 망)** 구축 시, 향후 다단자(MTDC) 확장을 위해 VSC-MMC 변환기와 초고속 하이브리드 DCCB 표준화가 핵심 기술 과제로 추진되고 있습니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["직류차단기(DCCB)의 3대 기술적 난제 (전류영점 부재·초고속 $2\\sim 5\\,\\text{ms}$·에너지 $\\frac{1}{2}LI^2$ 흡수)", "하이브리드 DCCB 회로 구성도 (저손실 주통전로 + 주 반도체 차단로 + MOV 에너지 흡수부) 및 동작 시퀀스", "DCCB 3종(기계식·반도체식·하이브리드) 비교표", "다단자 HVDC(MTDC) 및 해상풍력 슈퍼그리드 적용 전망"], "must_keywords": ["전류영점 부재(인공영점)", "초고속 차단(2~5ms)", "자기 에너지 1/2 L I² (MOV 흡수)", "하이브리드 DCCB (UFD + IGBT + MOV)", "MTDC · VSC-MMC"], "sh_n_notes": ["주1: 하이브리드 DCCB 3병렬 구조(① 저손실 통전 ② 주 IGBT 차단 ③ MOV 에너지 흡수)를 그림으로 그리면 73점급 완성", "주2: HVDC 특징(134회 3-4)이나 해상풍력 연계(140회 4-6)의 '향후 과제' 섹션에 DCCB·MTDC를 넣으면 고급 답안 완성"]}}]}</script>
+<script>
+const CORE_LABELS = JSON.parse(document.getElementById('core-labels').textContent);
+const DATA = JSON.parse(document.getElementById('pack-data').textContent);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function fmt(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+const root = document.getElementById('app');
+root.innerHTML = DATA.items.map((it, idx) => {
+  const core = CORE_LABELS[it.core_id] || it.core_id;
+  const boxes = it.linked_boxes.map(b => b.replace(/^(bk|qx)-/, '')).join(' · ');
+  const s1 = it.stage1_understanding;
+  const s2 = it.stage2_answer_blueprint;
+  const steps = s1.derivation_steps.map(s => `<li>${fmt(s)}</li>`).join('');
+  const skel = s2.hrdk_skeleton.map(s => `<li>${fmt(s)}</li>`).join('');
+  const kws = s2.must_keywords.map(k => `<span class="kw">${esc(k)}</span>`).join('');
+  const notes = s2.sh_n_notes.map(n => `<div class="shn">${fmt(n)}</div>`).join('');
+  return `
+    <article class="card">
+      <div class="meta">
+        <span class="badge core">${esc(core)}</span>
+        <span class="badge box">기출 ${esc(boxes)}</span>
+      </div>
+      <h2>Q${idx+1}. ${fmt(it.question)}</h2>
+      <div class="intent">
+        <div class="lbl">출제 의도 (왜 물어보는가?)</div>
+        <p>${fmt(it.exam_intent)}</p>
+      </div>
+      <details class="sec" open>
+        <summary>1단계 · 원리 이해 및 생략 없는 유도</summary>
+        <div class="body">
+          <div class="subttl">핵심 물리 직관</div>
+          <p>${fmt(s1.intuition)}</p>
+          <div class="subttl">단계별 수식 유도</div>
+          <ol class="steps">${steps}</ol>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>실전 수치 계산 &amp; 발전소 현장 매칭</summary>
+        <div class="body">
+          <div class="subttl">실제 숫자 시뮬레이션</div>
+          <p class="calc">${fmt(s1.worked_example)}</p>
+          <div class="subttl">발전소 현장 설비 매칭 (345kV / 11kV / 480V)</div>
+          <p class="plant">${fmt(s1.plant_matching)}</p>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>2단계 · 22줄 답안 서술 뼈대 (69~73점 핵심)</summary>
+        <div class="body">
+          <ol class="skel">${skel}</ol>
+          <div class="kws">${kws}</div>
+          <div class="notes">${notes}</div>
+        </div>
+      </details>
+    </article>`;
+}).join('');
+const tryMath = () => {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  } else {
+    setTimeout(tryMath, 80);
+  }
+};
+tryMath();
+</script>
+</body>
+</html>

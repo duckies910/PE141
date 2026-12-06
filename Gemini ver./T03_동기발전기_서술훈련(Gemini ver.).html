@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>테마 3 · 동기발전기·가능출력곡선 (Gemini ver.)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  --bg:#f6f1e8; --card:#fffdf9; --ink:#2e241b; --sub:#6b5a48;
+  --line:#e2d7c5; --g:#2f6f4e; --r:#b54a2a; --b:#275d8a;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.72;
+  -webkit-text-size-adjust:100%;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+main { max-width:740px; margin:0 auto; padding:18px 16px 80px; }
+header { margin-bottom:16px; }
+header .tag { display:inline-block; font-size:12px; font-weight:800; color:#fff; background:var(--b); padding:2px 8px; border-radius:6px; margin-bottom:6px; }
+header h1 { font-size:22px; margin:0 0 4px; line-height:1.3; }
+header p { margin:0; font-size:13.5px; color:var(--sub); }
+.card {
+  background:var(--card); border:1px solid var(--line);
+  border-radius:14px; padding:18px 16px; margin:16px 0;
+  box-shadow:0 1px 3px rgba(58,46,34,.05);
+}
+.meta { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; align-items:center; }
+.badge { font-size:12px; font-weight:700; padding:3px 8px; border-radius:6px; }
+.badge.core { background:#eaf3ee; color:var(--g); }
+.badge.box { background:#f3ece1; color:var(--sub); }
+.card h2 { font-size:18px; margin:4px 0 12px; line-height:1.45; }
+.intent {
+  background:#fff6ef; border-left:4px solid var(--r);
+  border-radius:0 10px 10px 0; padding:10px 13px; margin-bottom:12px;
+}
+.intent .lbl { font-size:12.5px; font-weight:800; color:var(--r); margin-bottom:3px; }
+.intent p { margin:0; font-size:14.5px; }
+details.sec {
+  border:1px solid var(--line); border-radius:10px;
+  margin:10px 0; background:#fff; overflow:hidden;
+}
+details.sec summary {
+  padding:11px 14px; font-weight:700; font-size:15px;
+  cursor:pointer; list-style:none; background:#faf6ef;
+  display:flex; justify-content:space-between; align-items:center;
+}
+details.sec summary::-webkit-details-marker { display:none; }
+details.sec summary::after { content:"＋"; color:var(--sub); font-weight:700; }
+details.sec[open] summary::after { content:"－"; }
+.body { padding:13px 15px; font-size:15px; }
+.body p { margin:0 0 10px; }
+.subttl { font-size:13px; font-weight:800; color:var(--g); margin:12px 0 6px; }
+.subttl:first-child { margin-top:0; }
+ol.steps, ol.skel { margin:0 0 8px; padding-left:22px; }
+ol.steps li, ol.skel li { margin:8px 0; }
+.katex-display { overflow-x:auto; overflow-y:hidden; padding:6px 0; margin:6px 0 !important; }
+.calc {
+  background:#f4f8fb; border-left:3px solid var(--b);
+  padding:10px 12px; border-radius:0 8px 8px 0; font-size:14.5px;
+}
+.plant {
+  background:#f2f8f4; border-left:3px solid var(--g);
+  padding:10px 12px; border-radius:0 8px 8px 0; font-size:14.5px;
+}
+.kws { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+.kw {
+  background:#3a2e22; color:#fffdf9; font-size:12.5px;
+  font-weight:600; padding:3px 9px; border-radius:999px;
+}
+.shn {
+  font-size:13.5px; color:#5a3a1b; background:#fdf5e6;
+  border:1px dashed #d8b98a; border-radius:8px;
+  padding:7px 10px; margin-top:6px;
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="tag">Gemini ver.</span>
+    <h1>테마 3 · 동기발전기·가능출력곡선</h1>
+    <p>69~73점 안정 합격용 세로 스크롤 서술 훈련판 (KaTeX 수식 무손실 적용)</p>
+  </header>
+  <div id="app"></div>
+</main>
+<script type="application/json" id="core-labels">{"c-trf": "CORE 01 · 변압기 등가회로·%Z·전압변동률·단권", "c-tloss": "CORE 02 · 변압기 손실·최고효율·전일효율", "c-para": "CORE 03 · 변압기 병렬운전", "c-diff": "CORE 04 · 여자돌입전류·비율차동보호(87T)", "c-fault": "CORE 05 · 고장계산·대칭좌표법·%Z", "c-ground": "CORE 06 · 중성점 접지방식·유효접지", "c-syngen": "CORE 07 · 동기발전기·단락비·병렬운전", "c-cap": "CORE 08 · 가능출력곡선·진상운전 / 송전용량·전력원선도", "c-dg": "CORE 09 · 분산전원 계통연계·FRT", "c-prot": "CORE 10/A · 보호계전·배전 보호협조·거리계전기", "c-breaker": "CORE 11 · 차단기·TRV·가혹차단·제어회로", "c-freq": "CORE A · 주파수·유효전력 제어·관성", "c-flow": "CORE B · 조류계산·최적조류(OPF)", "c-hvdc": "CORE A · HVDC 변환 원리(LCC·VSC·SCR)", "c-acdc": "CORE B · HVAC vs HVDC·충전장해·해상풍력", "c-wind": "CORE A · 풍력발전·출력제어·Type 1~4", "c-recon": "CORE B · 신재생 송전연계·FRT·GFM·STATCOM", "c-gdesign": "CORE A · 접지설계(Mesh·61.8% 법칙)", "c-gsys": "CORE B · 계통접지·케이블 시스·GTR·변압기 절연", "c-stab": "CORE A · 계통안정도·동요방정식·등면적법·PSS·SSR", "c-vq": "CORE B · 전압·무효전력·P-V/Q-V·FACTS", "c-ops": "CORE C · 안전도제어·SPS·SAIFI/SAIDI·경제운용", "c-line": "CORE A · 선로정수·진행파·SIL", "c-env": "CORE C · 유도장해·전선진동·이도·코로나", "c-dcfg": "CORE A · 배전계통 구성·3분할3연계·ADMS", "c-dload": "CORE B · 부하계수·손실계수·LDC·중성선 단선", "c-pq": "CORE C · 전력품질(플리커·고조파·불평형)", "c-steam": "CORE A · 기력발전(랭킨·재열·재생·환경설비)", "c-gt": "CORE B · 가스터빈·복합발전(CCPP)·HRSG", "c-nuc": "CORE C · 원자력(PWR/BWR·SMR·고속증식로·해체)", "c-hydro": "CORE D · 수력·비속도·캐비테이션·가변속 양수", "c-ess": "CORE A · 에너지저장(ESS)·열폭주·발전제약완화", "c-res": "CORE B · 태양광 직병렬·연료전지·초전도", "c-grid": "CORE C · VPP·NWA·재생입찰·AI 데이터센터", "c-sub": "CORE B · 변전설비(1.5CB·GIS·DGA·피뢰기·철공진)", "c-cable": "CORE C · 지중케이블(열화진단·전식·잼레이쇼·손실)"}</script>
+<script type="application/json" id="pack-data">{"schema_version": "1.2", "math_format": "latex", "version_tag": "Gemini ver.", "theme_id": "03", "theme_file": "03_테마3_동기발전기_위치복원.html", "theme_name": "테마 3 · 동기발전기·가능출력곡선", "target_score": "69~73점 안정 합격용 서술 훈련팩", "updated_at": "2026-12-06", "items": [{"id": "T03-C07-Q1", "core_id": "c-syngen", "linked_boxes": ["bk-71-1-4", "bk-93-1-6"], "question": "동기발전기에서 단락비($K_s$)가 크고 작음에 따라 기계의 크기·전압변동률·계통안정도·단락전류가 왜 정반대로 움직이며, 돌극기 출력식에서 '릴럭턴스 토크'가 생기는 물리적 이유는?", "exam_intent": "단락비($K_s = 1/X_s$)와 동기리액턴스($X_s$)의 역수 관계를 암기표가 아닌 '공극(Air-gap) 길이 → 전기자반작용 크기'라는 단일 물리 원리로 꿰뚫고 있는지, 그리고 돌극기 출력식 2항(전자력+릴럭턴스)의 부하각($\\delta$) 특성을 수식으로 설명할 수 있는지 평가합니다.", "stage1_understanding": {"intuition": "단락비 $K_s$는 쉽게 말해 발전기의 **체력(단단함)**입니다. 공극(Air-gap)을 넓게 만들면 자기저항이 커져 전기자반작용(부하 전류가 계자 자속을 방해하는 힘)이 약해지고 $X_s$가 작아집니다($K_s = 1/X_s$ 증가). 즉 계통이 흔들려도 전압이 덜 출렁이고 안정도가 좋지만, 넓은 공극을 채우려 자석을 크게 만들어야 하므로 덩치·가격·단락전류가 커집니다. 반대로 돌극기(수차발전기)는 $d$축(자극 중심)과 $q$축(자극 사이) 공극 길이가 달라($X_d > X_q$), 계자 전류가 0이어도 철심 자체가 자속이 잘 통하는 쪽으로 정렬하려는 **릴럭턴스 토크($\\sin 2\\delta$)**가 추가됩니다.", "derivation_steps": ["단락비 정의 및 동기임피던스와의 관계: $$K_s = \\frac{I_s}{I_n} = \\frac{1}{X_{s,\\text{pu}}} = \\frac{100}{\\%X_s}$$", "비돌극기(원통형 터빈발전기, $X_d = X_q = X_s$) 유효전력 출력식: $$P = \\frac{E V}{X_s}\\sin\\delta$$", "돌극기(수차발전기, $X_d > X_q$) 내부기전력 및 출력식 유도 ($I_d = \\frac{E - V\\cos\\delta}{X_d}$, $I_q = \\frac{V\\sin\\delta}{X_q}$): $$P = V(I_q\\cos\\delta + I_d\\sin\\delta) = \\underbrace{\\frac{EV}{X_d}\\sin\\delta}_{\\text{동기(여자) 출력}} + \\underbrace{\\frac{V^2}{2}\\left(\\frac{1}{X_q} - \\frac{1}{X_d}\\right)\\sin 2\\delta}_{\\text{릴럭턴스 출력}}$$", "일정 유효전력($P = \\text{const}$) 운전 시 계자전류 변화: $P = \\frac{EV}{X_s}\\sin\\delta = \\text{const}$이므로 계자전류를 늘려 $E$를 키우면 $E\\sin\\delta$는 일정 유지되면서 $\\delta$가 감소하고, 지상 무효전력($Q > 0$) 공급 증가(V곡선 우측 이동)."], "worked_example": "$100\\,\\text{MVA}$ 터빈발전기 2종 비교: ① $K_s = 0.5$($X_s = 2.0\\,\\text{pu}$) 기계는 최대출력 $P_{\\max} = E V / 2.0$로 안정도 여유가 작고 전압변동률이 크지만, 3상 단락전류는 정격의 $0.5$배(정상상태)로 작고 발전기가 소형·경량이다. ② $K_s = 1.0$($X_s = 1.0\\,\\text{pu}$) 수차발전기는 $P_{\\max}$가 $2$배 커서 안정도와 충전용량이 우수하지만 덩치·철손·단락전류가 커진다. 돌극기($X_d=1.0$, $X_q=0.6$, $E=1.2$, $V=1.0$, $\\delta=30^\\circ$)는 동기출력 $1.2\\times 0.5 = 0.60\\,\\text{pu}$에 릴럭턴스 출력 $\\frac{1}{2}(\\frac{1}{0.6}-1)\\sin 60^\\circ = 0.289\\,\\text{pu}$가 더해져 총 $0.889\\,\\text{pu}$를 낸다.", "plant_matching": "발전소 대형 $345\\,\\text{kV}$ 연계 화력·원자력 원통형 터빈발전기는 고속($3{,}600\\,\\text{rpm}$) 원심력 제한 때문에 공극을 크게 키우기 어렵고 경제성을 고려해 $K_s \\approx 0.45\\sim 0.6$으로 설계하며, 부족한 안정도는 고속 AVR(PSS 포함)로 보강합니다. 반면 저속 수차발전기는 돌극형으로 $K_s \\approx 0.9\\sim 1.2$로 설계합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["단락비($K_s$) 정의 및 동기임피던스($X_s$)·공극과의 물리적 관계", "단락비 대·소(철기계 vs 동기계) 특성 비교표 (크기·전압변동률·안정도·단락전류·충전용량)", "돌극기 벡터도 및 출력식($\\sin\\delta + \\sin 2\\delta$) 유도 + 일정 $P$ 운전 시 계자 변화", "실무 적용 (대용량 터빈발전기 저단락비 채택 이유와 AVR·PSS 보강 대책)"], "must_keywords": ["K_s = 1/X_s", "전기자반작용", "철기계 vs 동기계", "릴럭턴스 토크(sin 2δ)", "고속 AVR · PSS"], "sh_n_notes": ["주1: 돌극기 최대출력각은 $\\sin 2\\delta$ 항 때문에 $90^\\circ$보다 작은 $65^\\circ\\sim 75^\\circ$ 부근에서 발생", "주2: 현대 대용량 터빈발전기는 단락비를 낮춰(저단락비) 제작비를 줄이고, 대신 고속 여자제어(AVR+PSS)로 안정도를 확보"]}}, {"id": "T03-C07-Q2", "core_id": "c-syngen", "linked_boxes": ["bk-125-2-2"], "question": "동기발전기 계통 병입(병렬운전) 4대 조건과, 각 조건(전압 크기·위상·주파수·상회전)이 어긋난 채 투입했을 때 발생하는 물리적 현상(무효·유효 횡류)은?", "exam_intent": "125회 2-2 25점형 기출입니다. 4대 조건을 단순 나열하면 50점대, '크기 차 → 무효 횡류($90^\\circ$ 지연, 계자 조정)', '위상 차 → 유효 횡류(동기화력·충격 토크, 조속기 조정)'를 벡터도와 수식으로 구분하고 동기검정 램프(소등법·회전법)까지 그리면 70점대 답안이 됩니다.", "stage1_understanding": {"intuition": "이미 회전 중인 거대한 계통(무한대 모선)에 발전기 스위치를 닫는 것은 달리는 기차에 옆 열차를 연결하는 것과 같습니다. **전압 크기**만 다르면 두 기전력 차($\\Delta E$)가 리액턴스($jX_s$)를 통과하면서 위상이 $90^\\circ$ 뒤진 **무효 순환전류**가 흘러 전압을 스스로 맞추려 들고, **위상(각도)**이 다르면 전압 차가 전류와 동상인 **유효 순환전류(동기화력)**를 만들어 축을 강하게 비틀며 강제로 위상을 끌어당깁니다.", "derivation_steps": ["병입 4대 조건: ① 기전력 크기 일치($E_1 = E_2$), ② 주파수 일치($f_1 = f_2$), ③ 위상 일치($\\theta_1 = \\theta_2$), ④ 상회전(상순) 일치($a\\text{-}b\\text{-}c$).", "크기 차($E_1 > E_2$, 위상 동일) 발생 시 횡류 ($Z \\approx j2X_s$): $$I_c = \\frac{E_1 - E_2}{j2X_s} = -j\\frac{\\Delta E}{2X_s}$$ 전류가 전압보다 $90^\\circ$ 뒤진 **무효 횡류** → $E_1$은 감자작용(전압 하강), $E_2$는 증자작용(전압 상승)으로 자동 균형.", "위상 차($\\delta$ 존재, 크기 동일) 발생 시 횡류: $$I_s = \\frac{E\\angle\\delta - E\\angle 0}{j2X_s} \\approx \\frac{E\\cdot j\\delta}{j2X_s} = \\frac{E\\delta}{2X_s}$$ 전류가 기전력과 동상인 **유효 횡류(동기화 전류)** → 앞선 기계는 발전(감속), 뒤진 기계는 전동(가속)하며 동기화력 $P_s = \\frac{E^2}{2X_s}\\sin\\delta$ 발생.", "위상 $180^\\circ$ 역위상 오투입(Out-of-Phase Synchronization): 전압 차가 $2E$가 되어 3상 단락전류의 약 $2$배 충격전류 및 정격의 수 배 이상 축 비틀림 토크 발생 → 터빈·발전기 축 파손 위험!"], "worked_example": "$11\\,\\text{kV}$ 발전기($X_s = 15\\%$)를 계통에 병입할 때 위상각 오차가 $\\delta = 10^\\circ$($0.1745\\,\\text{rad}$) 이내라면 충격전류는 $I_s \\approx \\frac{0.1745}{0.15} = 1.16\\,\\text{pu}$ 수준으로 안전하지만, 만약 $120^\\circ$ 오투입 시 $|E\\angle 120^\\circ - E| = \\sqrt{3}E$가 되어 $I_s = \\frac{1.732}{0.15} = 11.5\\,\\text{pu}$의 치명적 충격전류가 발생한다. 그래서 현장 자동동기투입장치(ASS)는 보통 $|\\Delta V| \\le 5\\%$, $|\\Delta f| \\le 0.1\\,\\text{Hz}$, $|\\Delta\\theta| \\le 10^\\circ$ 이내에서만 투입을 허가한다.", "plant_matching": "발전소 중앙제어실(CCR)에서는 주발전기 병입 시 자동동기장치(ASS, 25번 동기검정계전기)가 조속기(주파수·위상)와 AVR(전압)을 미세 조정하고, 차단기 투입시간($3\\sim 5$사이클)을 선행 보상(Lead Angle)하여 정확히 위상차 $0^\\circ$ 순간에 $345\\,\\text{kV}$(또는 $11\\,\\text{kV}$ GCB) 차단기를 닫습니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["동기발전기 계통 병입 4대 조건 및 조정 설비(AVR·조속기)", "조건 불일치 시 현상 비교 (크기 차→무효 횡류, 위상 차→유효 횡류·동기화력, 주파수 차→맥동, 상순 불일치→단락)", "크기 차 vs 위상 차 벡터도 및 동기검정 램프(3등 소등법·회전법) 결선도", "현장 실무 적용 (자동동기장치 ASS, 25번 계전기 정정 기준 및 역위상 오투입 방지)"], "must_keywords": ["병입 4대 조건", "크기 차→무효 횡류", "위상 차→유효 횡류(동기화력)", "동기검정 램프(소등법·회전법)", "25번 계전기(ASS)"], "sh_n_notes": ["주1: 시험에서 '크기 차는 무효(계자), 위상 차는 유효(조속기)' 벡터도를 나란히 그리면 핵심 논리 완성", "주2: 발전기 병입 시 주파수를 계통보다 미세하게 높게($+0.05\\sim 0.1\\,\\text{Hz}$) 맞추는 이유: 투입 직후 역전력(32번 계전기) 트립 방지"]}}, {"id": "T03-C08-Q1", "core_id": "c-cap", "linked_boxes": ["qx-132-3-3", "qx-134-2-1"], "question": "발전기 가능출력곡선(Capability Curve)의 4가지 한계 경계선(터빈·전기자·계자·고정자 단부 과열/안정도)은 각각 어느 물리적 제약에서 나오며, 수소 냉각압력 변화 시 곡선은 어떻게 변하는가?", "exam_intent": "132회 3-3, 134회 2-1 등 최근 10회 최다 빈출 25점형 1순위입니다. $P\\text{-}Q$ 평면에 D자형 곡선과 원의 중심($(0, -V^2/X_s)$)을 정확히 그리고, 4개 경계선 각각의 열적·안정도 한계 원인과 냉각수소압력 상승 효과를 논리적으로 연결해야 70점대 고득점을 받습니다.", "stage1_understanding": {"intuition": "가능출력곡선은 발전기가 타지 않고 탈조하지 않으며 낼 수 있는 **유효전력($P$)과 무효전력($Q$)의 안전 운전 지도**입니다. 발전기에는 4명의 문지기가 있습니다: ① 상단 천장(또는 우측 끝)은 **터빈 최대출력** 한계, ② 정격역률 부근 호는 **전기자 권선 전류($I_a^2 R_a$ 동손)** 한계, ③ 지상(과여자) 영역 호는 **회전자 계자권선 전류($I_f^2 R_f$ 동손)** 한계, ④ 진상(저여자) 영역 경계는 **고정자 철심 단부(End-core) 과열 및 정태안정도(MEL)** 한계입니다.", "derivation_steps": ["전기자 전류 한계(정격 피상전력 $S = VI_a$): 원점 $(0, 0)$을 중심으로 반지름 $S_n = \\sqrt{P^2 + Q^2}$인 원호 → 정격역률($\\cos\\theta = 0.85\\sim 0.9$) 부근 지배.", "계자 전류 한계(과여자·지상 영역): 동기발전기 전력식 $P = \\frac{EV}{X_s}\\sin\\delta$, $Q = \\frac{EV}{X_s}\\cos\\delta - \\frac{V^2}{X_s}$에서 $\\delta$를 소거: $$P^2 + \\left(Q + \\frac{V^2}{X_s}\\right)^2 = \\left(\\frac{E_{\\max} V}{X_s}\\right)^2$$ 중심 $(0, -\\frac{V^2}{X_s})$, 반지름 $\\frac{E_{\\max}V}{X_s}$인 원호 → 지상 무효전력 공급 시 계자권선 온도상승 한계.", "진상(저여자) 영역 한계: ① 정태안정도 한계($\\delta = 90^\\circ$ 수평선 $Q = -\\frac{V^2}{X_s}$에 $10\\sim 15\\%$ 여유를 둔 저여자제한기 MEL 곡선), ② 고정자 철심 단부 과열 한계(저여자 시 축방향 누설자속 증가로 단부 와전류 손실 급증).", "터빈 출력 한계: 원동기(증기·가스터빈) 최대 출력 $P_{\\max}$ 직선.", "수소 냉각압력($\\text{H}_2$) 상승 효과: 수소 압력을 올리면(예: $30 \\to 45 \\to 60\\,\\text{psig}$) 냉각 효율 증가로 전기자·계자 허용전류가 커져 가능출력곡선 면적이 바깥쪽으로 확장됨."], "worked_example": "$500\\,\\text{MW}$, 정격역률 $0.85$($S_n = 588\\,\\text{MVA}$, $X_s = 2.0\\,\\text{pu}$) 대형 화력발전기를 보자. ① 정격 지상역률 $0.85$ 운전 시 $P=500\\,\\text{MW}$, $Q = +310\\,\\text{Mvar}$(계자·전기자 한계 교점). ② 심야 경부하 시 전압 억제를 위해 진상역률 $0.95$로 운전하면 $Q \\approx -164\\,\\text{Mvar}$까지 흡수 가능하지만, 그 이상 진상으로 내리면 고정자 단부 과열 또는 MEL(저여자제한기) 동작으로 제한된다.", "plant_matching": "발전소 중앙제어실 운전 화면에는 실시간 운전점 $(P, Q)$이 가능출력곡선(D-Curve) 위에 점으로 표시됩니다. 여름철 최대부하 때는 지상(과여자) 한계인 OEL(과여자제한기) 근처를, 봄·가을 경부하 심야에는 진상(저여자) 한계인 MEL(저여자제한기) 근처를 감시하며 운전합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["발전기 가능출력곡선(Capability Curve)의 정의 및 $P\\text{-}Q$ 평면 도식 (중심 $(0, -V^2/X_s)$, 4개 경계선 + MEL/OEL 표시)", "4가지 출력한계 결정 요인별 물리적 원인 및 수식 (전기자·계자·원동기·고정자 단부 과열/안정도)", "운전 조건 변화에 따른 곡선 변화 (수소 냉각압력, 단자전압 $V$, 냉각수 온도)", "현장 계통 운용 시 보호·제어 연동 (AVR의 OEL·MEL, 40번 계자상실계전기 협조)"], "must_keywords": ["중심 (0, -V²/X_s)", "전기자·계자·터빈·단부과열", "정태안정도(δ=90°)", "OEL · MEL", "수소 냉각압력 확장"], "sh_n_notes": ["주1: 계자한계 원의 중심이 원점이 아니라 $(0, -V^2/X_s)$에 위치함을 도식과 수식으로 정확히 표기해야 고득점", "주2: 진상 영역에서 '정태안정도 한계'보다 '고정자 단부 과열 한계'가 먼저 걸리는 경우가 많으므로 둘 다 반드시 병기"]}}, {"id": "T03-C08-Q2", "core_id": "c-cap", "linked_boxes": ["qx-136-2-3", "qx-136-3-1"], "question": "대용량 발전기의 진상운전(저여자 운전) 시 발생하는 4가지 문제점과 대책, 그리고 발전기 비정상 운전 4종(계자상실·역전력·주파수·불평형)의 현상과 보호계전기는?", "exam_intent": "136회 2-3, 136회 3-1 연속 출제된 핵심 실무 문항입니다. 심야 경부하 페란티 현상(전압 상승)을 잡기 위해 발전기를 진상운전할 때 왜 '고정자 단부 과열·정태안정도 저하·소내전압 저하'가 생기는지, 그리고 계자상실(40번)·역전력(32번)·역상전류(46번) 보호로 연결할 수 있는지 평가합니다.", "stage1_understanding": {"intuition": "심야에 전기가 남아돌아 송전선로 전압이 뜰 때, 발전기 계자전류를 줄여(저여자) 계통의 남는 무효전력을 빨아들이는 것이 **진상운전**입니다. 그런데 계자를 너무 줄이면 ① 회전자를 잡는 자석 끈이 약해져 **정태안정도 저하(탈조 위험)**, ② 철심 끝단(단부)이 포화 풀리며 **축방향 누설자속 증가 → 와전류 과열**, ③ 발전기 단자전압이 떨어져 **소내 보조기기(480V/6.9kV) 전압 저하**가 동시에 찾아옵니다.", "derivation_steps": ["진상운전 시 정태안정도 저하: $P = \\frac{EV}{X_s}\\sin\\delta$에서 일정 출력 $P$ 유지 중 계자 감소($E\\downarrow$) → $\\sin\\delta = \\frac{PX_s}{EV}$ 증가 → 부하각 $\\delta$가 $90^\\circ$에 근접해 작은 외란에도 탈조 위험.", "고정자 철심 단부 과열 메커니즘: 진상전류(증자작용)는 계자 자속을 돕지만 회전자 리테이닝 링(Retaining Ring) 포화가 풀리며 누설자속이 고정자 적층 철심 단면에 수직(축방향)으로 침투 → 단부 와전류손($P_e \\propto f^2 B^2$) 급증 → 국부 과열.", "비정상 운전 4종 핵심 정리:", "① 계자상실(Loss of Field, 40번): 계자 개방/단락 → 발전기가 유도발전기화(슬립 발생) → 계통에서 대량 무효전력 흡수 → 계통 전압 붕괴·회전자 표면 과열 → 40번(오프셋 Mho 임피던스 계전기) 동작.", "② 역전력(Motoring, 32번): 터빈 증기 차단 시 발전기가 동기전동기로 운전 → 증기터빈 저압단 블레이드 풍손(Windage Loss) 과열 → 32번(역전력계전기)으로 지연 트립.", "③ 불평형 부하(46번): 역상전류 $I_2$ 발생 → 회전자와 반대 방향 회전 자계 → 회전자 표면에 $2f$($120\\,\\text{Hz}$) 와전류 유도 → 회전자 쐐기(Wedge) 과열 ($I_2^2 t \\le K$) → 46번(역상과전류계전기) 동작.", "④ 과/저주파수(81O/81U): 터빈 최종단 장익(Long Blade) 공진 피로 파손 및 변압기 과여자($V/f$ 비 상승, 24번) 유발."], "worked_example": "대용량 터빈발전기($I_2^2 t$ 한계정수 $K = 10$)에서 1선 지락·불평형 사고로 역상전류 $I_2 = 0.5\\,\\text{pu}$가 지속된다면, 회전자 소손 전 허용시간은 $t = \\frac{K}{I_2^2} = \\frac{10}{0.25} = 40\\,\\text{초}$이다. 만약 $I_2 = 1.0\\,\\text{pu}$라면 불과 $10\\,\\text{초}$ 만에 회전자 슬롯 쐐기가 용손되므로 46번 계전기가 한시 곡선($I_2^2 t$)에 맞춰 즉시 차단해야 한다.", "plant_matching": "발전소 $345\\,\\text{kV}$ 연계 대형 화력기에서 심야 진상운전 시 중앙제어실은 고정자 단부 온도센서(RTD)와 $6.9\\,\\text{kV}/480\\,\\text{V}$ 소내 모선전압(최소 $95\\%$ 유지)을 동시에 감시하며, AVR의 MEL(저여자제한기)이 40번 계자상실계전기보다 먼저 동작하도록 보호협조를 맞춥니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["진상운전 필요성 (심야 경부하 페란티 현상·전압 상승 억제)", "진상운전 시 4대 문제점 (고정자 단부 과열·정태안정도 저하·소내전압 저하·계자상실계전기 오동작) 및 대책 (MEL·비자성 리테이닝 링·분로리액터 병용)", "발전기 비정상 운전 4종 비교표 (계자상실 40 · 역전력 32 · 불평형 46 · 주파수 81/24 — 원인·물리현상·보호대책)", "현장 보호협조 포인트 (MEL vs 40번 계전기 동작 순서 및 $I_2^2 t$ 열적 한계)"], "must_keywords": ["고정자 단부 과열(축방향 누설자속)", "MEL(저여자제한기)", "40번 계자상실(오프셋 Mho)", "32번 역전력(터빈 풍손)", "46번 역상(2f·I₂²t)"], "sh_n_notes": ["주1: 46번 불평형 보호에서 회전자 유도 주파수가 $2f$($120\\,\\text{Hz}$)인 이유: 회전자($+\\omega$)와 역상자계($-\\omega$)의 상대속도가 $2\\omega$", "주2: 역전력(32번)은 발전기 자체가 아니라 '증기터빈 저압단 블레이드 과열 보호'가 진짜 목적임을 쓰면 실무 가점"]}}]}</script>
+<script>
+const CORE_LABELS = JSON.parse(document.getElementById('core-labels').textContent);
+const DATA = JSON.parse(document.getElementById('pack-data').textContent);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function fmt(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+const root = document.getElementById('app');
+root.innerHTML = DATA.items.map((it, idx) => {
+  const core = CORE_LABELS[it.core_id] || it.core_id;
+  const boxes = it.linked_boxes.map(b => b.replace(/^(bk|qx)-/, '')).join(' · ');
+  const s1 = it.stage1_understanding;
+  const s2 = it.stage2_answer_blueprint;
+  const steps = s1.derivation_steps.map(s => `<li>${fmt(s)}</li>`).join('');
+  const skel = s2.hrdk_skeleton.map(s => `<li>${fmt(s)}</li>`).join('');
+  const kws = s2.must_keywords.map(k => `<span class="kw">${esc(k)}</span>`).join('');
+  const notes = s2.sh_n_notes.map(n => `<div class="shn">${fmt(n)}</div>`).join('');
+  return `
+    <article class="card">
+      <div class="meta">
+        <span class="badge core">${esc(core)}</span>
+        <span class="badge box">기출 ${esc(boxes)}</span>
+      </div>
+      <h2>Q${idx+1}. ${fmt(it.question)}</h2>
+      <div class="intent">
+        <div class="lbl">출제 의도 (왜 물어보는가?)</div>
+        <p>${fmt(it.exam_intent)}</p>
+      </div>
+      <details class="sec" open>
+        <summary>1단계 · 원리 이해 및 생략 없는 유도</summary>
+        <div class="body">
+          <div class="subttl">핵심 물리 직관</div>
+          <p>${fmt(s1.intuition)}</p>
+          <div class="subttl">단계별 수식 유도</div>
+          <ol class="steps">${steps}</ol>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>실전 수치 계산 &amp; 발전소 현장 매칭</summary>
+        <div class="body">
+          <div class="subttl">실제 숫자 시뮬레이션</div>
+          <p class="calc">${fmt(s1.worked_example)}</p>
+          <div class="subttl">발전소 현장 설비 매칭 (345kV / 11kV / 480V)</div>
+          <p class="plant">${fmt(s1.plant_matching)}</p>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>2단계 · 22줄 답안 서술 뼈대 (69~73점 핵심)</summary>
+        <div class="body">
+          <ol class="skel">${skel}</ol>
+          <div class="kws">${kws}</div>
+          <div class="notes">${notes}</div>
+        </div>
+      </details>
+    </article>`;
+}).join('');
+const tryMath = () => {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  } else {
+    setTimeout(tryMath, 80);
+  }
+};
+tryMath();
+</script>
+</body>
+</html>

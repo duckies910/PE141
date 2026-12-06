@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>테마 12 · 발전공학 (Gemini ver.)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  --bg:#f6f1e8; --card:#fffdf9; --ink:#2e241b; --sub:#6b5a48;
+  --line:#e2d7c5; --g:#2f6f4e; --r:#b54a2a; --b:#275d8a;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.72;
+  -webkit-text-size-adjust:100%;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+main { max-width:740px; margin:0 auto; padding:18px 16px 80px; }
+header { margin-bottom:16px; }
+header .tag { display:inline-block; font-size:12px; font-weight:800; color:#fff; background:var(--b); padding:2px 8px; border-radius:6px; margin-bottom:6px; }
+header h1 { font-size:22px; margin:0 0 4px; line-height:1.3; }
+header p { margin:0; font-size:13.5px; color:var(--sub); }
+.card {
+  background:var(--card); border:1px solid var(--line);
+  border-radius:14px; padding:18px 16px; margin:16px 0;
+  box-shadow:0 1px 3px rgba(58,46,34,.05);
+}
+.meta { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; align-items:center; }
+.badge { font-size:12px; font-weight:700; padding:3px 8px; border-radius:6px; }
+.badge.core { background:#eaf3ee; color:var(--g); }
+.badge.box { background:#f3ece1; color:var(--sub); }
+.card h2 { font-size:18px; margin:4px 0 12px; line-height:1.45; }
+.intent {
+  background:#fff6ef; border-left:4px solid var(--r);
+  border-radius:0 10px 10px 0; padding:10px 13px; margin-bottom:12px;
+}
+.intent .lbl { font-size:12.5px; font-weight:800; color:var(--r); margin-bottom:3px; }
+.intent p { margin:0; font-size:14.5px; }
+details.sec {
+  border:1px solid var(--line); border-radius:10px;
+  margin:10px 0; background:#fff; overflow:hidden;
+}
+details.sec summary {
+  padding:11px 14px; font-weight:700; font-size:15px;
+  cursor:pointer; list-style:none; background:#faf6ef;
+  display:flex; justify-content:space-between; align-items:center;
+}
+details.sec summary::-webkit-details-marker { display:none; }
+details.sec summary::after { content:"＋"; color:var(--sub); font-weight:700; }
+details.sec[open] summary::after { content:"－"; }
+.body { padding:13px 15px; font-size:15px; }
+.body p { margin:0 0 10px; }
+.subttl { font-size:13px; font-weight:800; color:var(--g); margin:12px 0 6px; }
+.subttl:first-child { margin-top:0; }
+ol.steps, ol.skel { margin:0 0 8px; padding-left:22px; }
+ol.steps li, ol.skel li { margin:8px 0; }
+.katex-display { overflow-x:auto; overflow-y:hidden; padding:6px 0; margin:6px 0 !important; }
+.calc {
+  background:#f4f8fb; border-left:3px solid var(--b);
+  padding:10px 12px; border-radius:0 8px 8px 0; font-size:14.5px;
+}
+.plant {
+  background:#f2f8f4; border-left:3px solid var(--g);
+  padding:10px 12px; border-radius:0 8px 8px 0; font-size:14.5px;
+}
+.kws { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+.kw {
+  background:#3a2e22; color:#fffdf9; font-size:12.5px;
+  font-weight:600; padding:3px 9px; border-radius:999px;
+}
+.shn {
+  font-size:13.5px; color:#5a3a1b; background:#fdf5e6;
+  border:1px dashed #d8b98a; border-radius:8px;
+  padding:7px 10px; margin-top:6px;
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="tag">Gemini ver.</span>
+    <h1>테마 12 · 발전공학</h1>
+    <p>69~73점 안정 합격용 세로 스크롤 서술 훈련판 (KaTeX 수식 무손실 적용)</p>
+  </header>
+  <div id="app"></div>
+</main>
+<script type="application/json" id="core-labels">{"c-trf": "CORE 01 · 변압기 등가회로·%Z·전압변동률·단권", "c-tloss": "CORE 02 · 변압기 손실·최고효율·전일효율", "c-para": "CORE 03 · 변압기 병렬운전", "c-diff": "CORE 04 · 여자돌입전류·비율차동보호(87T)", "c-fault": "CORE 05 · 고장계산·대칭좌표법·%Z", "c-ground": "CORE 06 · 중성점 접지방식·유효접지", "c-syngen": "CORE 07 · 동기발전기·단락비·병렬운전", "c-cap": "CORE 08 · 가능출력곡선·진상운전 / 송전용량·전력원선도", "c-dg": "CORE 09 · 분산전원 계통연계·FRT", "c-prot": "CORE 10/A · 보호계전·배전 보호협조·거리계전기", "c-breaker": "CORE 11 · 차단기·TRV·가혹차단·제어회로", "c-freq": "CORE A · 주파수·유효전력 제어·관성", "c-flow": "CORE B · 조류계산·최적조류(OPF)", "c-hvdc": "CORE A · HVDC 변환 원리(LCC·VSC·SCR)", "c-acdc": "CORE B · HVAC vs HVDC·충전장해·해상풍력", "c-wind": "CORE A · 풍력발전·출력제어·Type 1~4", "c-recon": "CORE B · 신재생 송전연계·FRT·GFM·STATCOM", "c-gdesign": "CORE A · 접지설계(Mesh·61.8% 법칙)", "c-gsys": "CORE B · 계통접지·케이블 시스·GTR·변압기 절연", "c-stab": "CORE A · 계통안정도·동요방정식·등면적법·PSS·SSR", "c-vq": "CORE B · 전압·무효전력·P-V/Q-V·FACTS", "c-ops": "CORE C · 안전도제어·SPS·SAIFI/SAIDI·경제운용", "c-line": "CORE A · 선로정수·진행파·SIL", "c-env": "CORE C · 유도장해·전선진동·이도·코로나", "c-dcfg": "CORE A · 배전계통 구성·3분할3연계·ADMS", "c-dload": "CORE B · 부하계수·손실계수·LDC·중성선 단선", "c-pq": "CORE C · 전력품질(플리커·고조파·불평형)", "c-steam": "CORE A · 기력발전(랭킨·재열·재생·환경설비)", "c-gt": "CORE B · 가스터빈·복합발전(CCPP)·HRSG", "c-nuc": "CORE C · 원자력(PWR/BWR·SMR·고속증식로·해체)", "c-hydro": "CORE D · 수력·비속도·캐비테이션·가변속 양수", "c-ess": "CORE A · 에너지저장(ESS)·열폭주·발전제약완화", "c-res": "CORE B · 태양광 직병렬·연료전지·초전도", "c-grid": "CORE C · VPP·NWA·재생입찰·AI 데이터센터", "c-sub": "CORE B · 변전설비(1.5CB·GIS·DGA·피뢰기·철공진)", "c-cable": "CORE C · 지중케이블(열화진단·전식·잼레이쇼·손실)"}</script>
+<script type="application/json" id="pack-data">{"schema_version": "1.2", "math_format": "latex", "version_tag": "Gemini ver.", "theme_id": "12", "theme_file": "12_테마12_발전공학.html", "theme_name": "테마 12 · 발전공학", "target_score": "69~73점 안정 합격용 서술 훈련팩", "updated_at": "2026-12-06", "items": [{"id": "T12-CA-Q1", "core_id": "c-steam", "linked_boxes": ["qx-137-1-5", "qx-135-1-11", "qx-139-2-5", "qx-139-1-1"], "question": "기력발전 랭킨(Rankine) 사이클의 $T\\text{-}s$ 선도와 열효율 향상 3대 사이클(과열·재열·재생), 증기터빈 분류(충동 vs 반동), 그리고 석탄화력 환경설비(탈질·집진·탈황) 구성은?", "exam_intent": "137회 1-5(랭킨), 135회 1-11(증기터빈), 139회 2-5(환경설비), 139회 1-1(정지방식) 기출입니다. 발전소 실무 영역이라 $T\\text{-}s$ 선도 4과정(단열압축→정압가열→단열팽창→정압방열)과 열효율 공식, 그리고 재열(습분 감소·블레이드 침식 방지) vs 재생(복수기 방열손실 감소·급수예열)의 차이를 명확히 써야 70점대가 나옵니다.", "stage1_understanding": {"intuition": "랭킨 사이클은 물을 끓여 고압 증기로 터빈을 돌리고 식혀서 다시 돌리는 순환입니다. 효율을 올리려면 **평균 흡열온도($T_H$)는 높이고, 복수기로 버리는 열(방열손실)은 줄여야** 합니다. ① **과열**은 증기를 더 뜨겁게 달궈 효율↑·습분↓, ② **재열**은 고압터빈을 나온 식은 증기를 보일러로 돌려보내 다시 데워 저압터빈 블레이드 물방울 침식 방지, ③ **재생**은 터빈 중간에서 증기를 조금 빼내(추기) 차가운 급수를 미리 데워 복수기로 버려지는 잠열 손실을 근본적으로 줄입니다.", "derivation_steps": ["랭킨 사이클 열효율 ($h_1$: 터빈 입구, $h_2$: 터빈 출구, $h_3$: 복수기 출구, $h_4$: 급수펌프 출구): $$\\eta_R = \\frac{(h_1 - h_2) - (h_4 - h_3)}{h_1 - h_4} \\approx \\frac{h_1 - h_2}{h_1 - h_3}$$", "열효율 향상 3대 사이클: ① **과열(Superheat)**(초초임계압 USC: $600^\\circ\\text{C}$, $250\\,\\text{bar}$ 이상), ② **재열(Reheat)**(고압→재열기→중·저압터빈, 건도 향상으로 저압단 침식 방지), ③ **재생(Regenerative)**(터빈 추기 → 저압/고압 급수가열기 → 복수기 응축잠열 손실 대폭 저감).", "충동터빈 vs 반동터빈: ① **충동(Impulse)**: 노즐에서만 압력 강하(속도 에너지 변환), 동익에서는 압력 일정(방향 전환 충격력). ② **반동(Reaction)**: 고정익과 동익 모두에서 압력 강하(반동력), 고효율·대용량 저압단 적용.", "석탄화력 환경설비 계통 순서(보일러 출구→연돌): **SCR(선택적 촉매환원 탈질, $\\text{NO}_x$ 제거, $350^\\circ\\text{C}$)** → 공기예열기(APH) → **EP(전기집진기, 미세먼지 제거)** → **FGD(배연탈황설비, 석회석 슬러리로 $\\text{SO}_x$ 제거)** → 연돌.", "화력발전기 정지방식 4종: 정상정지(Normal), 긴급정지(Emergency, MFT/터빈트립), 일일기동정지(DSS), 주말정지(WSS)."], "worked_example": "$1{,}000\\,\\text{MW}$ 초초임계압(USC) 석탄화력 발전소에서 아임계압($538^\\circ\\text{C}$, $169\\,\\text{bar}$, 효율 $\\approx 39\\%$) 대비 증기조건을 $600^\\circ\\text{C}$, $250\\,\\text{bar}$ + 1단 재열 + 8단 재생(급수가열기)으로 올리면 송전단 열효율이 약 $43\\sim 45\\%$로 향상되어, 동일 발전량당 석탄 소비량과 $\\text{CO}_2$ 배출량을 약 $10\\%$ 이상 절감한다.", "plant_matching": "국내 표준 화력($500\\,\\text{MW}$·$1{,}000\\,\\text{MW}$급)은 **재열+재생 사이클**이 기본이며, 환경설비 중 SCR은 촉매 활성 온도($320\\sim 400^\\circ\\text{C}$) 때문에 반드시 절탄기(Economizer) 직후·공기예열기 전단에 배치하고, FGD는 저온 습식이라 맨 끝 연돌 직전에 배치합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["랭킨 사이클 $T\\text{-}s$ 선도 및 열효율 공식($\\eta_R = \\frac{h_1-h_2}{h_1-h_3}$)", "효율 향상 3대 사이클(과열·재열·재생) 계통도 및 효과 비교표", "증기터빈 분류(충동 vs 반동 압력·속도 분포도) 및 화력발전기 정지방식(정상·비상·DSS·WSS)", "석탄화력 환경설비 계통도 (SCR 탈질 → EP 집진 → FGD 탈황 배치 순서 및 원리)"], "must_keywords": ["랭킨 사이클 T-s 선도", "과열 · 재열(습분방지) · 재생(복수기 손실감소)", "충동 vs 반동 터빈", "SCR → EP → FGD 배치 순서", "DSS · WSS"], "sh_n_notes": ["주1: 석탄화력 환경설비(139회 2-5)는 **SCR(고온 탈질) → APH → EP(집진) → FGD(저온 탈황)**의 온도 순서도를 그리면 채점관 즉각 가점", "주2: 기력발전 최대 열손실은 보일러 배기가스가 아니라 **복수기 냉각수 방열손실(약 $45\\sim 50\\%$)**임을 명시"]}}, {"id": "T12-CB-Q1", "core_id": "c-gt", "linked_boxes": ["qx-137-3-1", "qx-138-3-1", "qx-133-2-2"], "question": "복합발전(CCPP: 브레이턴+랭킨 사이클)의 열효율이 $60\\%$를 넘는 열역학적 이유, HRSG(배열회수보일러) 다압식 구성, 그리고 LNG 복합발전의 계통 운용상 장단점은?", "exam_intent": "137회 3-1(복합발전), 138회 3-1(가스터빈), 133회 2-2(LNG 특징) 연속 기출입니다. 가스터빈 단독(브레이턴, $35\\sim 40\\%$, 고온 배기가스 $600^\\circ\\text{C}$ 방출)의 버려지는 폐열을 HRSG로 회수해 증기터빈(랭킨)을 돌려 **합성효율 $\\eta_c = \\eta_g + (1-\\eta_g)\\eta_s$**로 $60\\%$ 이상을 달성하는 수식과, 재생에너지 변동성 대응(빠른 기동·증감발률)의 핵심 역할을 서술해야 합니다.", "stage1_understanding": {"intuition": "가스터빈(GT)은 $1{,}500\\sim 1{,}600^\\circ\\text{C}$의 초고온 불꽃으로 터빈을 돌리지만, 빠져나오는 배기가스도 아직 $600^\\circ\\text{C}$나 되어 열을 엄청나게 버립니다. 이 뜨거운 배기가스로 물을 끓이는 보일러(**HRSG**)를 붙여서 증기터빈(ST)을 한 번 더 돌리는 것이 **복합발전**입니다. 고온 영역은 브레이턴 사이클, 저온 영역은 랭킨 사이클이 나눠 먹어 카르노 효율 한계에 바짝 다가갑니다.", "derivation_steps": ["브레이턴(Brayton) 사이클 이론 열효율 (압력비 $r_p = P_2/P_1$, 비열비 $\\kappa = 1.4$): $$\\eta_B = 1 - \\frac{1}{r_p^{(\\kappa-1)/\\kappa}}$$ (압력비 및 터빈입구온도 TIT 상승 시 효율 급증, 최신 H/J-Class GT는 $\\text{TIT} \\approx 1{,}600^\\circ\\text{C}$).", "복합발전(CCPP) 합성 열효율 공식 (GT 효율 $\\eta_g$, ST 효율 $\\eta_s$, HRSG 회수효율 $\\eta_h$): $$\\eta_{\\text{CC}} = \\eta_g + (1 - \\eta_g)\\cdot \\eta_h \\cdot \\eta_s$$", "HRSG 다압식(3압 재열식: 고압 HP·중압 IP·저압 LP) 채택 이유: 배기가스 온도와 물/증기 비등 온도 사이의 온도차(Pinch Point)를 최소화해 엑서지 손실을 줄이고 열회수율을 극대화.", "LNG 복합발전 계통 운용 장점: ① 기동시간 짧음(GT 15~30분, 전체 1~2시간) 및 높은 증감발률(재생에너지 간헐성 백업 최적), ② 고효율($60\\sim 64\\%$)·저탄소(석탄 대비 $\\text{CO}_2$ 약 절반, $\\text{SO}_x$/미세먼지 거의 없음), ③ 도심 인근 건설 가능(송전손실 저감) + 열병합(CHP) 겸용."], "worked_example": "최신 H-Class 가스터빈($\\eta_g = 42\\%$), HRSG 회수효율 $\\eta_h = 85\\%$, 증기터빈 효율 $\\eta_s = 38\\%$인 LNG 복합발전소의 합성 열효율은: $$\\eta_{\\text{CC}} = 0.42 + (1 - 0.42)\\times 0.85\\times 0.38 = 0.42 + 0.187 = 0.607\\;(60.7\\%)$$ 기력 단독($43\\%$)이나 가스터빈 단독($42\\%$)을 압도하는 효율이다!", "plant_matching": "국내 복합화력(예: 일산·분당·인천·김포 등 수도권 LNG 복합)은 $1:1$ 일축형 또는 $2:1$ 다축형(GT 2대 + HRSG 2대 + ST 1대)으로 구성되며, 향후 무탄소 전환을 위해 **수소 혼소($30\\sim 50\\%$)·전소 가스터빈**으로 개조하는 것이 핵심 실무 트렌드입니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["복합발전(CCPP) 계통도 (공기압축기–연소기–GT–HRSG–ST–복수기) 및 $T\\text{-}s$ 선도", "브레이턴 효율식 및 복합발전 합성효율식($\\eta_{\\text{CC}} = \\eta_g + (1-\\eta_g)\\eta_h\\eta_s$) 증명", "가스터빈 효율 향상 기술(고TIT·냉각익·압력비) 및 HRSG 3압식(Pinch Point 저감) 원리", "LNG 복합발전의 계통 역할 (첨두·중간부하, 재생에너지 유연성 전원, 수소혼소 발전 전망)"], "must_keywords": ["브레이턴 + 랭킨", "합성효율 η_g + (1-η_g)η_h η_s", "HRSG 3압식 · Pinch Point", "TIT 1,600℃ (H/J-Class)", "유연성 전원 · 수소혼소"], "sh_n_notes": ["주1: 복합발전 효율식에서 $(1-\\eta_g)$가 GT에서 버려진 폐열 비율임을 정확히 짚어주면 수식이 절대 안 잊힘", "주2: 가스터빈은 여름철 외기온도가 높으면 공기 밀도가 낮아져 출력이 떨어지므로 입구공기냉각(Fogging/Chiller)을 적용함을 1줄 추가"]}}, {"id": "T12-CC-Q1", "core_id": "c-nuc", "linked_boxes": ["qx-135-1-12", "qx-131-1-5", "qx-137-3-3", "qx-136-2-5", "qx-139-1-4"], "question": "원자력 발전의 PWR vs BWR 비교, 냉각재·감속재 구비조건, 차세대 SMR(소형모듈원전)의 피동안전성 특징, 그리고 고속증식로(FBR·전환비) 및 원전 해체 단계는?", "exam_intent": "135회 1-12(PWR vs BWR), 137회 3-3(SMR), 136회 2-5(고속증식로), 139회 1-4(원전 해체)까지 최근 매 회차 출제되는 원자력 핵심 묶음입니다. 특히 SMR의 '일체형 원자로(증기발생기·가압기 내장 → 대형 냉각재상실사고 LOCA 원천 배제) + 피동안전계통(전원 없이 자연대류·중력 냉각)'이 70점대 필수 키워드입니다.", "stage1_understanding": {"intuition": "① **PWR(가압경수로)**은 1차 냉각수가 고압($155\\,\\text{bar}$)이라 끓지 않고 증기발생기(SG)에서 2차 물을 끓여 터빈을 돌리므로 터빈에 방사능이 안 묻습니다(국내 표준). **BWR(비등경수로)**은 원자로 안에서 직접 물을 끓여 터빈을 돌려 구조는 간단하지만 터빈실 방사선 차폐가 필요합니다. ② **SMR**은 전기출력 $300\\,\\text{MW}_e$ 이하로 작게 만들어 원자로 용기 하나에 증기발생기·가압기를 통째로 집어넣어(**일체형**) 대형 배관 파단(LOCA) 가능성 자체를 없애고, 정전이 나도 중력과 자연대류만으로 노심을 식히는(**피동안전**) 차세대 원전입니다.", "derivation_steps": ["PWR vs BWR 핵심 차이: PWR(2루프·가압기/SG 있음·$155\\,\\text{bar}$·터빈 비방사성·제어봉 상부삽입) vs BWR(1루프·SG 없음·$70\\,\\text{bar}$·터빈 방사성·제어봉 하부삽입).", "감속재·냉각재 구비조건: ① **감속재**(고속중성자→열중성자 감속): 원자량 작을 것, 중성자 흡수단면적 작을 것, 산란단면적 클 것(경수·중수·흑연). ② **냉각재**: 열전달·비열 클 것, 중성자 흡수 작을 것, 부식성 없을 것(경수·중수·액체나트륨·헬륨).", "SMR(소형모듈원전, $\\le 300\\,\\text{MW}_e$) 4대 특징: ① 일체형 설계(대형 LOCA 원천 차단), ② 피동안전계통(Passive Safety, 무전원 자연대류 냉각), ③ 공장 제작·모듈화(공기 단축·초기투자비 절감), ④ 유연성(부하추종 운전·노후 석탄화력 부지 대체·수소생산/데이터센터 전용 전원).", "고속증식로(FBR) & 전환비($\\text{CR}$): 감속재 없이 고속중성자를 이용해 비핵분열성 $^{238}\\text{U}$을 핵분열성 $^{239}\\text{Pu}$으로 변환, **전환비(증식비) $\\text{CR} = \\frac{\\text{생성 핵분열물질}}{\\text{소비 핵분열물질}} > 1$** (냉각재: 액체나트륨 Na). 반감기 식: $N(t) = N_0 e^{-\\lambda t}$, $T_{1/2} = \\frac{\\ln 2}{\\lambda}$.", "원전 해체 4단계(즉시해체 vs 지연해체): 영구정지 → 사용후핵연료 반출·안전관리 → 제염(오염제거) 및 해체·철거 → 방사성폐기물 처리 및 부지 복원."], "worked_example": "국내 차세대 **i-SMR(혁신형 SMR)**은 1모듈당 $170\\,\\text{MW}_e$(4모듈 구성 시 $680\\,\\text{MW}_e$)로 설계되며, 대형 원전(APR1400, $1{,}400\\,\\text{MW}_e$)과 달리 1차 계통 대형 외부 배관이 없어 대형 LOCA 사고 확률을 극소화하고, 비상시 운전원 개입이나 외부 전원 없이 **72시간 이상 피동 냉각**을 유지한다.", "plant_matching": "한국은 대형 원전 **APR1400**(PWR, $345/765\\,\\text{kV}$ 연계)을 주력 기저전원으로 운용하면서, 고리 1호기 영구정지 이후 원전 해체 실증과 **i-SMR** 개발(노후 석탄화력 송전망 재활용 및 AI 데이터센터 무탄소 전원 공급)을 추진 중입니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["PWR vs BWR 계통도 및 6항목 비교표 (루프·압력·SG·터빈방사능·제어봉·국내현황)", "감속재·냉각재 구비조건 및 노형별 매칭", "SMR(소형모듈원전)의 일체형 구조·피동안전성·계통 활용(재생에너지 보완·데이터센터)", "고속증식로(전환비 $\\text{CR} > 1$, 액체 Na 냉각재) 및 원전 해체 4단계(즉시 vs 지연해체)"], "must_keywords": ["PWR(2루프·SG) vs BWR(1루프)", "SMR 일체형(LOCA 배제) · 피동안전", "감속재(저원자량·저흡수)", "고속증식로 CR > 1 (Na 냉각)", "원전 해체(제염·철거·부지복원)"], "sh_n_notes": ["주1: SMR 문제(137회 3-3)는 '일체형 → 대형배관 제거 → LOCA 원천배제'와 '무전원 피동안전(자연대류)' 2개 키워드가 채점 핵심", "주2: 원전 해체 방식 중 즉시해체(DECON, 한국 고리 1호기 채택) vs 지연해체(SAFSTOR, 방사능 감쇠 대기) 비교표 필수"]}}, {"id": "T12-CD-Q1", "core_id": "c-hydro", "linked_boxes": ["qx-131-4-1", "qx-131-1-4", "qx-135-1-9", "qx-134-3-1", "qx-140-2-6"], "question": "수차 비속도($N_s = N\\frac{\\sqrt{P}}{H^{5/4}}$)의 물리적 유도, 캐비테이션과 토마 계수($\\sigma$), 수차 무구속속도, 그리고 최신 '가변속 양수발전'이 기존 정속 양수보다 우수한 이유는?", "exam_intent": "131회 4-1(비속도 유도), 131회 1-4(토리첼리), 135회 1-9(캐비테이션), 134회 3-1(무구속속도), 140회 2-6(가변속 양수)까지 수력·양수 핵심 5종 세트입니다. 특히 비속도 공식의 $H^{5/4}$ 지수 유도 과정과, **가변속 양수(권선형 유도기 DFIM + 2차 컨버터)**가 양수(펌프) 운전 중에도 주파수 조정(AGC)이 가능해 재생에너지 잉여전력 흡수에 최강임을 서술해야 70점대가 나옵니다.", "stage1_understanding": {"intuition": "① **비속도($N_s$)**는 서로 다른 크기의 수차를 '낙차 $1\\,\\text{m}$에서 출력 $1\\,\\text{kW}$를 내는 모형'으로 축소했을 때의 회전속도로, 낙차가 높고 물이 적으면 $N_s$가 작은 **펠톤**, 중낙차는 **프란시스**, 저낙차·대유량은 $N_s$가 큰 **카플란**을 고릅니다. ② **가변속 양수**는 기존 정속 양수가 펌프(양수) 모드일 때 모터 속도가 고정되어 소비전력을 조절 못 하던 한계를 깨고, 회전자에 전력변환기(컨버터)를 붙여 **양수 중에도 회전속도를 바꿔 $P$를 자유롭게 조절**하므로 낮에 태양광이 넘칠 때 정밀하게 잉여전력을 흡수하고 주파수 조정까지 수행합니다.", "derivation_steps": ["토리첼리 유속식 및 수차 출력식: $v = \\sqrt{2gH} \\propto H^{1/2}$, 유량 $Q = A v \\propto D^2 H^{1/2}$, 출력 $P = 9.8 Q H \\eta \\propto D^2 H^{3/2}$.", "수차 비속도($N_s$) 유도: 원주속도 $u = \\frac{\\pi D N}{60} \\propto H^{1/2} \\implies D \\propto \\frac{H^{1/2}}{N}$. 이를 출력식 $P \\propto D^2 H^{3/2}$에 대입: $$P \\propto \\left(\\frac{H^{1/2}}{N}\\right)^2 H^{3/2} = \\frac{H^{5/2}}{N^2} \\implies N_s = N\\frac{\\sqrt{P}}{H^{5/4}}$$", "캐비테이션(공동현상) & 토마(Thoma) 계수($\\sigma$): 수차 출구 국부 압력이 물의 포화증기압($H_v$) 이하로 떨어져 기포 생성·붕괴 → 러너 침식·진동·효율 저하. $$\\sigma = \\frac{H_a - H_v - H_s}{H} > \\sigma_c\\;(\\text{임계 토마계수})$$ 대책: 흡출고($H_s$) 낮추기, 비속도 과대 선정 금지, 스테인리스 내식성 러너.", "무구속속도(Runaway Speed): 수차 부하가 $100\\%$ 급차단되고 조속기까지 고장 났을 때 수차가 도달하는 최고 회전속도 (펠톤 $1.8$배, 프란시스 $1.8\\sim 2.2$배, 카플란 $2.5\\sim 3.0$배) → 회전자 원심력 강도 설계 기준.", "가변속 양수발전(DFIM 기반): 동기발전기 대신 **이중여자유도기(DFIM, 권선형 회전자 + 2차 사이클로/VSC 컨버터)** 채택 → 양수 모드에서도 회전속도 $\\pm 5\\sim 10\\%$ 가변 → ① 양수 중 입력전력 조절(AGC/주파수조정 가능), ② 부분부하·저낙차 효율 향상 및 캐비테이션 감소, ③ 회전관성+초고속 플라이휠 효과로 계통 안정도 기여."], "worked_example": "유효낙차 $H = 100\\,\\text{m}$, 회전수 $N = 300\\,\\text{rpm}$, 출력 $P = 10{,}000\\,\\text{kW}$인 수차의 비속도는 $N_s = 300\\times\\frac{\\sqrt{10{,}000}}{100^{5/4}} = 300\\times\\frac{100}{316.23} = 94.9\\,[\\text{m-kW}]$이다. 비속도 $50\\sim 350$ 범위이므로 **프란시스 수차**가 최적 선정된다.", "plant_matching": "국내 신규 건설 추진 중인 양수발전소(홍천·영동·포천 등)는 태양광·풍력 출력제약 완화 및 실시간 주파수 조정을 위해 기존 정속 양수 대신 **가변속 양수발전기(DFIM)** 도입을 확대하고 있습니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["수차 비속도($N_s = N\\frac{\\sqrt{P}}{H^{5/4}}$) 수식 유도 및 수차별(펠톤·프란시스·카플란) 적용 범위 표", "캐비테이션 발생 메커니즘, 토마 계수($\\sigma = \\frac{H_a - H_v - H_s}{H}$) 및 방지 대책", "무구속속도·최대속도·무부하속도 정의 및 수차별 무구속속도 배수 비교", "가변속 양수발전(DFIM) 구성도, 정속 vs 가변속 비교표 및 재생에너지 계통 유연성 기여"], "must_keywords": ["N_s = N√P / H^(5/4)", "토마계수 σ = (H_a-H_v-H_s)/H", "무구속속도(카플란 최대)", "가변속 양수(DFIM · 양수 중 AGC)", "수차(돌극·저속) vs 터빈발전기(원통·고속)"], "sh_n_notes": ["주1: 비속도 유도에서 $D \\propto H^{1/2}/N$을 $P \\propto D^2 H^{3/2}$에 넣으면 2줄 만에 $H^{5/4}$가 깔끔하게 유도됨", "주2: 140회 2-6(가변속 양수)의 핵심 득점 문장은 '기존 정속 양수는 양수 시 전력 조절 불가 → 가변속은 양수 중에도 주파수 조정(AGC) 가능'"]}}]}</script>
+<script>
+const CORE_LABELS = JSON.parse(document.getElementById('core-labels').textContent);
+const DATA = JSON.parse(document.getElementById('pack-data').textContent);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function fmt(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+const root = document.getElementById('app');
+root.innerHTML = DATA.items.map((it, idx) => {
+  const core = CORE_LABELS[it.core_id] || it.core_id;
+  const boxes = it.linked_boxes.map(b => b.replace(/^(bk|qx)-/, '')).join(' · ');
+  const s1 = it.stage1_understanding;
+  const s2 = it.stage2_answer_blueprint;
+  const steps = s1.derivation_steps.map(s => `<li>${fmt(s)}</li>`).join('');
+  const skel = s2.hrdk_skeleton.map(s => `<li>${fmt(s)}</li>`).join('');
+  const kws = s2.must_keywords.map(k => `<span class="kw">${esc(k)}</span>`).join('');
+  const notes = s2.sh_n_notes.map(n => `<div class="shn">${fmt(n)}</div>`).join('');
+  return `
+    <article class="card">
+      <div class="meta">
+        <span class="badge core">${esc(core)}</span>
+        <span class="badge box">기출 ${esc(boxes)}</span>
+      </div>
+      <h2>Q${idx+1}. ${fmt(it.question)}</h2>
+      <div class="intent">
+        <div class="lbl">출제 의도 (왜 물어보는가?)</div>
+        <p>${fmt(it.exam_intent)}</p>
+      </div>
+      <details class="sec" open>
+        <summary>1단계 · 원리 이해 및 생략 없는 유도</summary>
+        <div class="body">
+          <div class="subttl">핵심 물리 직관</div>
+          <p>${fmt(s1.intuition)}</p>
+          <div class="subttl">단계별 수식 유도</div>
+          <ol class="steps">${steps}</ol>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>실전 수치 계산 &amp; 발전소 현장 매칭</summary>
+        <div class="body">
+          <div class="subttl">실제 숫자 시뮬레이션</div>
+          <p class="calc">${fmt(s1.worked_example)}</p>
+          <div class="subttl">발전소 현장 설비 매칭 (345kV / 11kV / 480V)</div>
+          <p class="plant">${fmt(s1.plant_matching)}</p>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>2단계 · 22줄 답안 서술 뼈대 (69~73점 핵심)</summary>
+        <div class="body">
+          <ol class="skel">${skel}</ol>
+          <div class="kws">${kws}</div>
+          <div class="notes">${notes}</div>
+        </div>
+      </details>
+    </article>`;
+}).join('');
+const tryMath = () => {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  } else {
+    setTimeout(tryMath, 80);
+  }
+};
+tryMath();
+</script>
+</body>
+</html>

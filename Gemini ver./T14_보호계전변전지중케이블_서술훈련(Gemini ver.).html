@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>테마 14 · 보호계전·변전설비·지중케이블 (Gemini ver.)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  --bg:#f6f1e8; --card:#fffdf9; --ink:#2e241b; --sub:#6b5a48;
+  --line:#e2d7c5; --g:#2f6f4e; --r:#b54a2a; --b:#275d8a;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.72;
+  -webkit-text-size-adjust:100%;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+main { max-width:740px; margin:0 auto; padding:18px 16px 80px; }
+header { margin-bottom:16px; }
+header .tag { display:inline-block; font-size:12px; font-weight:800; color:#fff; background:var(--b); padding:2px 8px; border-radius:6px; margin-bottom:6px; }
+header h1 { font-size:22px; margin:0 0 4px; line-height:1.3; }
+header p { margin:0; font-size:13.5px; color:var(--sub); }
+.card {
+  background:var(--card); border:1px solid var(--line);
+  border-radius:14px; padding:18px 16px; margin:16px 0;
+  box-shadow:0 1px 3px rgba(58,46,34,.05);
+}
+.meta { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; align-items:center; }
+.badge { font-size:12px; font-weight:700; padding:3px 8px; border-radius:6px; }
+.badge.core { background:#eaf3ee; color:var(--g); }
+.badge.box { background:#f3ece1; color:var(--sub); }
+.card h2 { font-size:18px; margin:4px 0 12px; line-height:1.45; }
+.intent {
+  background:#fff6ef; border-left:4px solid var(--r);
+  border-radius:0 10px 10px 0; padding:10px 13px; margin-bottom:12px;
+}
+.intent .lbl { font-size:12.5px; font-weight:800; color:var(--r); margin-bottom:3px; }
+.intent p { margin:0; font-size:14.5px; }
+details.sec {
+  border:1px solid var(--line); border-radius:10px;
+  margin:10px 0; background:#fff; overflow:hidden;
+}
+details.sec summary {
+  padding:11px 14px; font-weight:700; font-size:15px;
+  cursor:pointer; list-style:none; background:#faf6ef;
+  display:flex; justify-content:space-between; align-items:center;
+}
+details.sec summary::-webkit-details-marker { display:none; }
+details.sec summary::after { content:"＋"; color:var(--sub); font-weight:700; }
+details.sec[open] summary::after { content:"－"; }
+.body { padding:13px 15px; font-size:15px; }
+.body p { margin:0 0 10px; }
+.subttl { font-size:13px; font-weight:800; color:var(--g); margin:12px 0 6px; }
+.subttl:first-child { margin-top:0; }
+ol.steps, ol.skel { margin:0 0 8px; padding-left:22px; }
+ol.steps li, ol.skel li { margin:8px 0; }
+.katex-display { overflow-x:auto; overflow-y:hidden; padding:6px 0; margin:6px 0 !important; }
+.calc {
+  background:#f4f8fb; border-left:3px solid var(--b);
+  padding:10px 12px; border-radius:0 8px 8px 0; font-size:14.5px;
+}
+.plant {
+  background:#f2f8f4; border-left:3px solid var(--g);
+  padding:10px 12px; border-radius:0 8px 8px 0; font-size:14.5px;
+}
+.kws { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+.kw {
+  background:#3a2e22; color:#fffdf9; font-size:12.5px;
+  font-weight:600; padding:3px 9px; border-radius:999px;
+}
+.shn {
+  font-size:13.5px; color:#5a3a1b; background:#fdf5e6;
+  border:1px dashed #d8b98a; border-radius:8px;
+  padding:7px 10px; margin-top:6px;
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="tag">Gemini ver.</span>
+    <h1>테마 14 · 보호계전·변전설비·지중케이블</h1>
+    <p>69~73점 안정 합격용 세로 스크롤 서술 훈련판 (KaTeX 수식 무손실 적용)</p>
+  </header>
+  <div id="app"></div>
+</main>
+<script type="application/json" id="core-labels">{"c-trf": "CORE 01 · 변압기 등가회로·%Z·전압변동률·단권", "c-tloss": "CORE 02 · 변압기 손실·최고효율·전일효율", "c-para": "CORE 03 · 변압기 병렬운전", "c-diff": "CORE 04 · 여자돌입전류·비율차동보호(87T)", "c-fault": "CORE 05 · 고장계산·대칭좌표법·%Z", "c-ground": "CORE 06 · 중성점 접지방식·유효접지", "c-syngen": "CORE 07 · 동기발전기·단락비·병렬운전", "c-cap": "CORE 08 · 가능출력곡선·진상운전 / 송전용량·전력원선도", "c-dg": "CORE 09 · 분산전원 계통연계·FRT", "c-prot": "CORE 10/A · 보호계전·배전 보호협조·거리계전기", "c-breaker": "CORE 11 · 차단기·TRV·가혹차단·제어회로", "c-freq": "CORE A · 주파수·유효전력 제어·관성", "c-flow": "CORE B · 조류계산·최적조류(OPF)", "c-hvdc": "CORE A · HVDC 변환 원리(LCC·VSC·SCR)", "c-acdc": "CORE B · HVAC vs HVDC·충전장해·해상풍력", "c-wind": "CORE A · 풍력발전·출력제어·Type 1~4", "c-recon": "CORE B · 신재생 송전연계·FRT·GFM·STATCOM", "c-gdesign": "CORE A · 접지설계(Mesh·61.8% 법칙)", "c-gsys": "CORE B · 계통접지·케이블 시스·GTR·변압기 절연", "c-stab": "CORE A · 계통안정도·동요방정식·등면적법·PSS·SSR", "c-vq": "CORE B · 전압·무효전력·P-V/Q-V·FACTS", "c-ops": "CORE C · 안전도제어·SPS·SAIFI/SAIDI·경제운용", "c-line": "CORE A · 선로정수·진행파·SIL", "c-env": "CORE C · 유도장해·전선진동·이도·코로나", "c-dcfg": "CORE A · 배전계통 구성·3분할3연계·ADMS", "c-dload": "CORE B · 부하계수·손실계수·LDC·중성선 단선", "c-pq": "CORE C · 전력품질(플리커·고조파·불평형)", "c-steam": "CORE A · 기력발전(랭킨·재열·재생·환경설비)", "c-gt": "CORE B · 가스터빈·복합발전(CCPP)·HRSG", "c-nuc": "CORE C · 원자력(PWR/BWR·SMR·고속증식로·해체)", "c-hydro": "CORE D · 수력·비속도·캐비테이션·가변속 양수", "c-ess": "CORE A · 에너지저장(ESS)·열폭주·발전제약완화", "c-res": "CORE B · 태양광 직병렬·연료전지·초전도", "c-grid": "CORE C · VPP·NWA·재생입찰·AI 데이터센터", "c-sub": "CORE B · 변전설비(1.5CB·GIS·DGA·피뢰기·철공진)", "c-cable": "CORE C · 지중케이블(열화진단·전식·잼레이쇼·손실)"}</script>
+<script type="application/json" id="pack-data">{"schema_version": "1.2", "math_format": "latex", "version_tag": "Gemini ver.", "theme_id": "14", "theme_file": "14_테마14_보호계전·변전·지중케이블.html", "theme_name": "테마 14 · 보호계전·변전설비·지중케이블", "target_score": "69~73점 안정 합격용 서술 훈련팩", "updated_at": "2026-12-06", "items": [{"id": "T14-CA-Q1", "core_id": "c-prot", "linked_boxes": ["qx-135-4-2", "qx-140-1-13", "qx-139-3-6"], "question": "거리계전기(21번)의 3단 보호협조(Zone 1·2·3) 정정 원리와 계전기 2차 환산 임피던스($Z_r$) 계산, $345\\,\\text{kV}$ 송전선로 주·후비보호, 그리고 CT 부담·과전류정수($n$)·CT 포화 대책은?", "exam_intent": "135회 4-2(거리계전기 계산), 140회 1-13(345kV 보호), 139회 3-6(CT 부담·과전류정수) 핵심 기출입니다. 거리계전기에서 1차 선로임피던스 $Z_L$을 계전기 2차측으로 환산하는 식($Z_r = Z_L \\cdot \\frac{\\text{CTR}}{\\text{PTR}}$)과 Zone 1을 왜 $80\\sim 85\\%$로 묶는지(CT·PT 오차에 의한 오버리치 방지)를 계산과 함께 정확히 서술해야 합니다.", "stage1_understanding": {"intuition": "① **거리계전기(21번)**는 고장점까지의 전압을 전류로 나눠($Z = V/I$) 고장이 자기 구간($80\\sim 85\\%$, Zone 1) 안에서 났으면 즉시($0\\,\\text{s}$) 끊고, 애매한 끝부분($120\\%$, Zone 2)은 옆 선로가 먼저 끊을 시간($0.3\\sim 0.4\\,\\text{s}$)을 기다린 뒤 끊습니다. ② **CT(변류기)**는 큰 고장전류가 흐를 때 2차측 부담(전선 저항 + 계전기 임피던스)이 너무 크면 철심이 포화되어 전류를 제대로 못 내보내므로, **과전류정수($n$)**가 클수록 포화에 강하고 부담($Z_b$)을 줄여야 정확도가 유지됩니다.", "derivation_steps": ["거리계전기 2차 환산 임피던스($Z_r$) 유도 ($V_2 = V_1 / \\text{PTR}$, $I_2 = I_1 / \\text{CTR}$): $$Z_r = \\frac{V_2}{I_2} = \\frac{V_1 / \\text{PTR}}{I_1 / \\text{CTR}} = Z_L \\cdot \\frac{\\text{CTR}}{\\text{PTR}}$$", "거리계전기 3단 정정 원칙: ① **Zone 1**($80\\sim 85\\%\\,Z_L$, 순시 $0\\,\\text{s}$ — CT·PT 오차에 의한 인접구간 오동작/오버리치 방지), ② **Zone 2**($120\\%\\,Z_L$ 또는 $Z_L + 50\\%$ 인접 최소선로, $0.3\\sim 0.4\\,\\text{s}$ — 선로 말단 $15\\sim 20\\%$ 보호 + 인접 모선 후비), ③ **Zone 3**($Z_L + 120\\%$ 인접 최장선로, $0.8\\sim 1.2\\,\\text{s}$ — 원격 후비보호).", "$345\\,\\text{kV}$ 초고압 송전선로 보호 방식: **주보호 이중화** — ① 주보호 1: **전류차동계전기(87L, 광통신 OPGW 이용, 전 구간 $100\\%$ 순시 차단)**, ② 주보호 2: **거리계전기(21) + 파일럿(POTT/DCB) 반송보호**, ③ 후비보호: 3단 거리계전기 + 방향성 지락과전류(67N) + 차단기 실패보호(50BF).", "CT 과전류정수($n$) 및 부담($\\text{VA}$): 정격부담에서 비오차가 $-10\\%$ 이내인 최대 1차 전류 배수($n = I_{1,\\max}/I_{1n}$, 보호용 보통 $n \\ge 20$). 실부담이 정격부담보다 작아지면 실효 과전류정수는 증가($n' \\approx n \\cdot \\frac{Z_{\\text{정격}} + Z_{ct}}{Z_{\\text{실}} + Z_{ct}}$). CT 포화 대책: $n$ 큰 CT 선정, 2차 케이블 굵게·짧게(부담 저감), 2차 정격 $1\\,\\text{A}$ 채택($I^2 R$ 부담 $1/25$ 감소!), 광CT 도입."], "worked_example": "$154\\,\\text{kV}$ 선로($Z_L = 20\\angle 75^\\circ\\,[\\Omega]$), $\\text{PTR} = \\frac{154{,}000/\\sqrt{3}}{110/\\sqrt{3}} = 1{,}400$, $\\text{CTR} = \\frac{1{,}200}{5} = 240$일 때: ① 선로 전체의 2차 환산 임피던스 $Z_{L2} = 20\\times\\frac{240}{1{,}400} = 3.43\\angle 75^\\circ\\,[\\Omega]$. ② **Zone 1 정정치($80\\%$)** $= 3.43\\times 0.8 = 2.74\\angle 75^\\circ\\,[\\Omega]$ ($0\\,\\text{s}$). ③ **Zone 2 정정치($120\\%$)** $= 3.43\\times 1.2 = 4.12\\angle 75^\\circ\\,[\\Omega]$ ($0.3\\,\\text{s}$).", "plant_matching": "국내 $345\\,\\text{kV}$ 초고압 변전소 선로 보호반은 **광전류차동(87L) + 거리계전(21) 이중화**로 $100\\%$ 구간을 $1\\sim 2$사이클 내 초고속 차단하며, 차단기 고장 시 인접 모선 전체를 분리하는 **50BF(차단기 실패보호)**를 필수 연동합니다. 또 장거리 CT 배선 구간은 $5\\,\\text{A}$ 대신 **$1\\,\\text{A}$ 정격 CT**를 써서 케이블 부담 손실을 $1/25$로 줄입니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["거리계전기(21) $R\\text{-}X$ 평면 동작 특성(Mho·사각형) 및 Zone 1·2·3 보호협조 시간-거리 도식", "2차 환산 임피던스 공식($Z_r = Z_L\\frac{\\text{CTR}}{\\text{PTR}}$) 및 Zone 1($80\\%$)·Zone 2($120\\%$) 정정 계산", "$345\\,\\text{kV}$ 송전선로 주보호 이중화(87L 광전류차동 + 21 파일럿) 및 후비보호(50BF) 구성", "CT 부담·과전류정수($n$)·과전류강도 정의 및 CT 포화 방지 대책 ($1\\,\\text{A}$ CT, 고$n$ 선정, 부담 저감)"], "must_keywords": ["Z_r = Z_L · (CTR/PTR)", "Zone 1(80~85%·순시) · Zone 2(120%)", "345kV 이중화(87L + 21)", "50BF(차단기 실패보호)", "CT 과전류정수 n · 1A CT 부담 1/25"], "sh_n_notes": ["주1: 135회 4-2 계산에서 $\\text{CTR}/\\text{PTR}$ 분자·분모가 뒤집히지 않게 '2차 저항 = $V_2/I_2 = (V_1/\\text{PTR})/(I_1/\\text{CTR})$'로 매번 1초 검증", "주2: CT 2차 정격을 $5\\,\\text{A} \\to 1\\,\\text{A}$로 바꾸면 케이블 손실($I^2 R$)이 $1/25$로 줄어 포화 방지에 결정적"]}}, {"id": "T14-CB-Q1", "core_id": "c-sub", "linked_boxes": ["qx-140-1-7", "qx-132-2-1", "qx-135-4-3", "qx-138-3-4", "qx-140-3-6"], "question": "초고압 변전소 $1.5\\,\\text{CB}$ 모선방식과 친환경 $\\text{GIS}$($\\text{SF}_6$ 대체가스), 변압기 냉각방식($\\text{IEC}$ 4문자)·기계적 보호(부흐홀츠·방압)·절연진단($\\text{DGA}$ 유중가스분석)은?", "exam_intent": "140회 1-7(1.5CB), 132회 2-1(GIS·SF6), 135회 4-3(냉각), 138회 3-4(기계적 보호), 140회 3-6(변압기 절연진단) 등 변전설비 핵심 5종입니다. 특히 $1.5\\,\\text{CB}$ 단선결선도, $\\text{SF}_6$ 온난화지수($\\text{GWP} = 23{,}500$) 대체 친환경 가스($\\text{g}^3$·Dry Air), 그리고 **DGA 유중가스분석(아세틸렌 $\\text{C}_2\\text{H}_2$ = 아크방전!)**을 정확히 짝지어 서술해야 70점대가 나옵니다.", "stage1_understanding": {"intuition": "① **$1.5\\,\\text{CB}$ 방식**은 2개 모선 사이에 2개 회선을 3개의 차단기(회선당 $1.5$대)로 묶어, 어떤 모선이나 차단기 1대가 고장 나도 정전 없이 운전할 수 있어 국내 $345/765\\,\\text{kV}$ 초고압 변전소 표준입니다. ② **유입변압기 절연진단**은 변압기 내부가 밀폐되어 뜯어볼 수 없으므로, 절연유를 주사기로 뽑아 녹아있는 가스(**DGA**)를 분석하는 '변압기 혈액검사'가 가장 강력합니다(아세틸렌 $\\text{C}_2\\text{H}_2$ 검출 = 내부 아크방전 즉각 정밀점검!).", "derivation_steps": ["$1.5\\,\\text{CB}$ 차단방식: 2중 모선 사이에 3개 CB로 2회선 인출(1회선당 1.5개 CB) → 모선 고장·CB 점검 시 무정전 운전 가능(초고신뢰도), 단 보호계전 회로 복잡·건설비 높음($345/765\\,\\text{kV}$ 표준).", "GIS 및 친환경 $\\text{SF}_6$ 대체: $\\text{SF}_6$는 절연내력(공기 $2.5\\sim 3$배)·소호능력($100$배) 최강이나 지구온난화지수($\\text{GWP} \\approx 23{,}500$) 극심 → 대체가스: **불소계 혼합가스($\\text{C}_4\\text{F}_7\\text{N} + \\text{CO}_2$, $\\text{g}^3$)**, **건조공기(Dry Air / Clean Air + VCB)** 도입 확대.", "변압기 냉각방식 IEC 4문자 규칙: 1문자(내부 냉매: O 광유 / K 합성유 / L 불연성 / A 공기), 2문자(내부 순환: N 자연 / F 강제 / D 강제지향), 3문자(외부 냉매: A 공기 / W 물), 4문자(외부 순환: N 자연 / F 강제) → 예: **ONAN / ONAF / OFAF / ODAF**.", "변압기 기계적 보호 4종: ① **부흐홀츠 계전기(96B)**(본체–콘서베이터 배관 설치, 경사고 가스축적=경보 / 중사고 유류급속이동=트립), ② **충격유압계전기(96P)**(내부 아크 급격한 압력상승 시 즉시 트립), ③ **방압장치(PRD)**(탱크 파열 방지), ④ 유온계(26O)·권선온도계(49W).", "변압기 절연진단(DGA 유중가스분석 핵심 3가스): ① **$\\text{H}_2$**(부분방전·코로나), ② **$\\text{C}_2\\text{H}_4$**(에틸렌, 고온 열화 $300\\sim 700^\\circ\\text{C}$), ③ **$\\text{C}_2\\text{H}_2$**(아세틸렌, $700^\\circ\\text{C}$ 이상 **내부 아크방전** — 가장 위험!), ④ $\\text{CO}/\\text{CO}_2$(절연지 셀룰로오스 열화). 진단기법: 듀발 삼각형(Duval Triangle), 로저스 비법 + **FRA(주파수응답분석, 권선 변형 진단)**, $\\tan\\delta$, 부분방전(PD)."], "worked_example": "$345\\,\\text{kV}$ 주변압기 정기 DGA(유중가스분석) 결과, 평상시 $0\\,\\text{ppm}$이던 **아세틸렌($\\text{C}_2\\text{H}_2$)이 $15\\,\\text{ppm}$** 검출되고 수소($\\text{H}_2$)가 급증했다면, 이는 변압기 내부에서 $700^\\circ\\text{C}$ 이상의 고에너지 **아크방전**이 진행 중이라는 뜻이므로 즉각 부하 감발·단주기 추적검사 및 정밀진단(PD·FRA)에 돌입해야 한다.", "plant_matching": "국내 $345/765\\,\\text{kV}$ 변전소는 **$1.5\\,\\text{CB}$ + GIS**가 표준이며, 한전은 탄소중립 로드맵에 따라 $170\\,\\text{kV}$급 친환경 GIS($\\text{SF}_6$-Free)를 현장 실증·확대 도입하고 있고, 주요 주변압기에는 **온라인 실시간 DGA·PD 감시센서**를 상시 부착해 예방보전(CBM)을 수행합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["$1.5\\,\\text{CB}$ 모선 단선결선도 및 특징 (장점·단점·$345/765\\,\\text{kV}$ 적용)", "GIS 장점 및 $\\text{SF}_6$ 대체 친환경 가스($\\text{g}^3$, Dry Air+VCB) 동향", "변압기 IEC 4문자 냉각방식(ONAN/ONAF/OFAF/ODAF) 및 기계적 보호 4종(부흐홀츠·충격유압·방압·온도)", "변압기 절연진단 (DGA 핵심 가스별 이상원인표: $\\text{H}_2 / \\text{C}_2\\text{H}_4 / \\text{C}_2\\text{H}_2 / \\text{CO}$, 듀발 삼각형, FRA·PD)"], "must_keywords": ["1.5CB (무정전·345kV 표준)", "SF₆ (GWP 23,500) → g³·Dry Air", "IEC 4문자(ONAN/OFAF/ODAF)", "부흐홀츠(96B) · 충격유압(96P)", "DGA (C₂H₂ 아크방전 · 듀발 삼각형) · FRA"], "sh_n_notes": ["주1: 140회 3-6(변압기 절연진단)에서는 DGA 핵심 가스 4종($\\text{H}_2$=부분방전, $\\text{C}_2\\text{H}_4$=고온과열, $\\text{C}_2\\text{H}_2$=아크, $\\text{CO/CO}_2$=절연지 열화) 표가 절대 필수", "주2: 부흐홀츠 계전기는 콘서베이터가 있는 유입변압기에만 설치 가능하며(밀폐형은 충격유압계전기 96P 사용), 배관 경사 $2\\sim 5^\\circ$ 상향 설치"]}}, {"id": "T14-CB-Q2", "core_id": "c-sub", "linked_boxes": ["qx-140-4-3", "qx-134-1-7", "qx-132-1-2"], "question": "용도별 피뢰기(송전용·변전소용·배전용·GIS용·선로용)의 선정 기준과 서지흡수기(SA)의 차이, 그리고 비접지 계통의 '철공진(Ferroresonance)' 발생 원인과 억제 대책은?", "exam_intent": "140회 4-3(용도별 피뢰기), 134회 1-7(철공진), 132회 1-2(서지흡수기) 기출입니다. 피뢰기 정격전압(1선 지락 시 건전상 최대전압 이상)과 제한전압($< \\text{BIL}$), 피뢰기(뇌서지) vs 서지흡수기(VCB 개폐서지·몰드변압기 보호)의 차이, 그리고 철공진($\\omega L_{\\text{철심}} = 1/\\omega C$, GPT 3차 CLR 삽입으로 제동)을 정확히 써야 합니다.", "stage1_understanding": {"intuition": "① **피뢰기(LA)**는 낙뢰라는 거대한 파도를 막는 방파제(ZnO 갭리스 소자)이고, **서지흡수기(SA)**는 진공차단기(VCB)가 전류를 뚝 끊을 때 생기는 날카로운 **개폐서지**로부터 절연내력(BIL)이 약한 **몰드변압기·전동기**를 지키는 전용 보호기입니다. ② **철공진**은 변압기·PT 철심의 비선형 인덕턴스($L$)가 포화되면서 선로 대지정전용량($C$)과 공진($\\omega L = 1/\\omega C$)을 일으켜 이상고전압과 엄청난 소음·PT 소손을 부르는 현상입니다.", "derivation_steps": ["피뢰기(ZnO 갭리스) 핵심 정격: ① **정격전압**($\\ge$ 1선 지락 시 건전상 최대 상용주파전압 → 유효접지 $80\\%$, 비접지 $100\\%$ 이상), ② **제한전압**(방전전류 통과 시 단자전압, 반드시 피보호기기 BIL 이하로 절연협조), ③ 공칭방전전류(배전 $5\\,\\text{kA}$, 변전 $10\\,\\text{kA}$, 초고압 $20\\,\\text{kA}$).", "용도별 피뢰기 5종: 변전소용(옥외 폴리머/애자형, $10\\sim 20\\,\\text{kA}$), GIS용($\\text{SF}_6$ 가스밀폐 탱크형, 이격거리 최소화), 배전용($22.9\\,\\text{kV-y}$ 정격 $18\\,\\text{kV}$, $5\\,\\text{kA}$), 선로용(TLA, 다뢰지역 철탑 애자련 병렬 설치 → 역섬락 방지), 지중케이블용(C/H 접속점).", "피뢰기(LA) vs 서지흡수기(SA): LA는 외부 **뇌서지**(고에너지, 대전류 $5\\sim 20\\,\\text{kA}$) 보호, SA는 VCB 개폐 시 발생하는 **내부 개폐서지**(고주파·급준파, 저에너지)로부터 **몰드변압기·고압전동기** 보호(VCB 2차 부하측 직근 설치).", "철공진(Ferroresonance) 발생 조건 및 대책: 비접지 계통에서 1상 개방(퓨즈 단선)·지락 시 비선형 포화 인덕턴스($L$)와 대지정전용량($C$)이 직·병렬 공진 → 기본파·고조파·분수조파 이상전압 발생 → 대책: ① **GPT 3차 오픈델타에 CLR(한류저항기) 삽입**(가장 확실한 에너지 감쇠), ② 3상 일괄 개폐기 사용(1상 결상 방지), ③ PT 대신 광PT/CVT 적용."], "worked_example": "$22.9\\,\\text{kV-y}$(유효접지) 계통에서 몰드변압기(BIL $= 95\\sim 125\\,\\text{kV}$, 유입변압기 $150\\,\\text{kV}$보다 취약)를 VCB로 개폐할 때, VCB 전류재단으로 급준 개폐서지가 발생하므로 VCB 직후에 정격 $18\\,\\text{kV}$급 **서지흡수기(SA)**를 설치해 제한전압을 몰드변압기 BIL 이하로 확실히 묶어둔다.", "plant_matching": "발전소 $6.9\\,\\text{kV}$ 소내 VCB–몰드변압기·대형 전동기 피더에는 **서지흡수기(SA)**가 필수 설치되며, $6.9\\,\\text{kV}$ 비접지 모선 GPT 3차 단자에는 철공진 방지용 **CLR(보통 $25\\sim 50\\,\\Omega$)**이 표준 설치됩니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["용도별 피뢰기 5종(변전·GIS·배전·선로용 TLA·지중접속) 정격·특성 비교표", "피뢰기(LA) vs 서지흡수기(SA) 비교 (대상 서지·방전전류·설치위치·보호대상)", "철공진(Ferroresonance) 발생 메커니즘 ($V\\text{-}I$ 비선형 교점 도식) 및 3가지 유형(기본파·고조파·분수조파)", "철공진 억제 대책 (GPT 3차 CLR 삽입, 3상 일괄개폐, 접지방식 변경)"], "must_keywords": ["ZnO 갭리스 피뢰기", "정격전압(유효80%) · 제한전압 < BIL", "선로용 피뢰기(TLA)", "서지흡수기(SA · VCB · 몰드변압기)", "철공진 · GPT 3차 CLR"], "sh_n_notes": ["주1: 140회 4-3(용도별 피뢰기)에서 최근 비중이 커진 **선로용 피뢰기(TLA, 뇌격 시 철탑 역섬락 방지)**와 **GIS용 밀폐형 피뢰기**를 꼭 포함", "주2: 철공진 $V\\text{-}I$ 곡선에서 유도성 포화곡선($V_L$)과 용량성 직선($V_C$)이 교차하는 불안정 도약점을 그리면 10점형 만점"]}}, {"id": "T14-CC-Q1", "core_id": "c-cable", "linked_boxes": ["qx-132-3-6", "qx-133-2-5", "qx-134-1-11", "qx-136-1-9"], "question": "지중케이블 열화(수트리·전기트리)와 활선/정전 진단법(VLF·PD·tanδ·TDR), 직류 전식·전기방식 3종, 그리고 스네이크 포설·잼 레이쇼(Jam Ratio)·케이블 3대 손실은?", "exam_intent": "132회 3-6(케이블 열화·활선진단), 133회 2-5(전식·전기방식), 134회 1-11(스네이크·잼 레이쇼), 136회 1-9(케이블 손실) 등 지중케이블 4대 단골 세트입니다. 특히 XLPE 수트리 열화와 활선 부분방전(HFCT/UHF)·VLF($0.1\\,\\text{Hz}$) 진단, 잼 레이쇼 금지구간($2.8 \\le D/d \\le 3.2$), 그리고 케이블 3대 손실(도체손·유전체손·시스손) 수식을 정확히 써야 합니다.", "stage1_understanding": {"intuition": "① **수트리(Water Tree)**는 XLPE 케이블 절연체 속 미세 공극에 수분과 전계가 만나 나뭇가지처럼 자라나는 열화로, 결국 **전기트리**로 번져 절연파괴를 일으킵니다. ② **스네이크 포설**은 케이블이 전류 열로 늘어났을 때 뱀처럼 구불구불 깔아두어 열신축을 흡수하는 공법이고, **잼 레이쇼($D/d$)**는 관로($D$) 안에 케이블($d$) 3가닥을 끌고 갈 때 딱 $2.8\\sim 3.2$ 배율이면 삼각형으로 끼어 꼼짝 못 하게 걸리는(Jamming) 마의 구간을 피하는 설계 규칙입니다.", "derivation_steps": ["지중케이블 열화 진단법: ① **활선 진단**(무정전): 부분방전(PD — HFCT·UHF 센서), 직류성분법, 접지선 전류법. ② **정전 진단**: **VLF($0.1\\,\\text{Hz}$ 초저주파 내전압 + $\\tan\\delta$)**(시험설비 용량을 $60\\,\\text{Hz}$ 대비 $1/600$로 축소!), TDR(펄스 레이더, 고장점 거리 $x = \\frac{v t}{2}$ 탐지).", "전식(Electrolytic Corrosion) & 전기방식 3종: 직류전철 귀선 누설전류가 매설 케이블 시스·배관으로 유입됐다가 빠져나가는 **양극(유출부)**에서 금속이 부식. 방지(전기방식): ① **희생양극법**(Zn·Mg·Al 부착), ② **외부전원법**(직류전원 음극을 피방식체 연결), ③ **배류법**(직접·선택·강제 배류기로 누설전류를 레일로 안전 귀환).", "스네이크 포설 & 잼 레이쇼: ① 스네이크 포설: 열신축($\\Delta L = \\alpha L \\Delta T$) 흡수 및 접속부 축력 경감. ② 잼 레이쇼($J = D/d$, $D$: 관로 내경, $d$: 케이블 외경): **$2.8 \\le D/d \\le 3.2$** 구간은 3가닥 케이블이 일렬로 끼어 포설 불가(Jamming) → 반드시 $J < 2.5$ 또는 $J > 3.2$로 설계.", "케이블 3대 손실 수식: ① 도체손 $W_c = 3 I^2 R_{\\text{ac}}$(표피·근접효과 반영), ② **유전체손** $W_d = 3\\omega C V_{\\text{ph}}^2 \\tan\\delta$ (전압 제곱·주파수 비례, 초고압에서 중요), ③ 시스손 $W_s = 3 I_s^2 R_s$ (크로스본딩으로 억제)."], "worked_example": "관로 내경 $D = 150\\,\\text{mm}$에 외경 $d = 50\\,\\text{mm}$ 단심 케이블 3가닥을 입선하려 하면 잼 레이쇼 $J = 150/50 = 3.0$으로 정확히 위험 구간($2.8\\sim 3.2$)에 걸린다! 곡선부에서 케이블이 꽉 끼어 방식층이 찢어지므로, 관로 내경을 $175\\,\\text{mm}$($J = 3.5 > 3.2$)로 키우거나 트라이포일(3심 일괄) 포설로 변경해야 한다.", "plant_matching": "국내 $154/345\\,\\text{kV}$ 지중송전선로 전력구에는 **스네이크 포설(옵셋 설치)**과 **크로스본딩**이 표준이며, 예방진단으로 접속함(IJ/NJ)에 **활선 PD(부분방전) 온라인 모니터링**과 **분포형 온도센서(DTS, 광섬유)**를 설치해 열점(Hot Spot)과 절연열화를 실시간 감시합니다."}, "stage2_answer_blueprint": {"hrdk_skeleton": ["XLPE 케이블 열화(수트리→전기트리) 및 활선(PD·HFCT/UHF)·정전(VLF $0.1\\,\\text{Hz}$·$\\tan\\delta$·TDR) 진단법 비교표", "직류 전식 메커니즘(유입부 음극 vs 유출부 양극 부식) 및 전기방식 3종(희생양극·외부전원·배류법) 도식", "스네이크 포설 목적 및 잼 레이쇼($2.8 \\le D/d \\le 3.2$ 금지구간) 도식", "지중케이블 3대 손실(도체손·유전체손 $\\omega C V^2 \\tan\\delta$·시스손) 수식 및 저감 대책"], "must_keywords": ["수트리 → 전기트리", "VLF (0.1Hz · 용량 1/600) · 활선 PD", "전식(양극 유출부) · 희생양극·외부전원·배류법", "잼 레이쇼 (2.8~3.2 금지)", "3대 손실 (도체·유전체·시스손)"], "sh_n_notes": ["주1: VLF($0.1\\,\\text{Hz}$) 시험을 쓰는 결정적 이유: 케이블 충전용량 $Q = 2\\pi f C V^2$가 주파수에 비례하므로 $60\\,\\text{Hz} \\to 0.1\\,\\text{Hz}$로 낮추면 시험전원 용량이 **$1/600$**로 줄어 현장 이동식 시험 가능!", "주2: 유전체손($W_d = \\omega C V^2 \\tan\\delta$)은 부하전류와 무관하게 전압만 걸리면 상시 발생하므로 $154/345\\,\\text{kV}$ 초고압 케이블에서는 $\\tan\\delta$가 극소인 XLPE가 필수"]}}]}</script>
+<script>
+const CORE_LABELS = JSON.parse(document.getElementById('core-labels').textContent);
+const DATA = JSON.parse(document.getElementById('pack-data').textContent);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function fmt(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+const root = document.getElementById('app');
+root.innerHTML = DATA.items.map((it, idx) => {
+  const core = CORE_LABELS[it.core_id] || it.core_id;
+  const boxes = it.linked_boxes.map(b => b.replace(/^(bk|qx)-/, '')).join(' · ');
+  const s1 = it.stage1_understanding;
+  const s2 = it.stage2_answer_blueprint;
+  const steps = s1.derivation_steps.map(s => `<li>${fmt(s)}</li>`).join('');
+  const skel = s2.hrdk_skeleton.map(s => `<li>${fmt(s)}</li>`).join('');
+  const kws = s2.must_keywords.map(k => `<span class="kw">${esc(k)}</span>`).join('');
+  const notes = s2.sh_n_notes.map(n => `<div class="shn">${fmt(n)}</div>`).join('');
+  return `
+    <article class="card">
+      <div class="meta">
+        <span class="badge core">${esc(core)}</span>
+        <span class="badge box">기출 ${esc(boxes)}</span>
+      </div>
+      <h2>Q${idx+1}. ${fmt(it.question)}</h2>
+      <div class="intent">
+        <div class="lbl">출제 의도 (왜 물어보는가?)</div>
+        <p>${fmt(it.exam_intent)}</p>
+      </div>
+      <details class="sec" open>
+        <summary>1단계 · 원리 이해 및 생략 없는 유도</summary>
+        <div class="body">
+          <div class="subttl">핵심 물리 직관</div>
+          <p>${fmt(s1.intuition)}</p>
+          <div class="subttl">단계별 수식 유도</div>
+          <ol class="steps">${steps}</ol>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>실전 수치 계산 &amp; 발전소 현장 매칭</summary>
+        <div class="body">
+          <div class="subttl">실제 숫자 시뮬레이션</div>
+          <p class="calc">${fmt(s1.worked_example)}</p>
+          <div class="subttl">발전소 현장 설비 매칭 (345kV / 11kV / 480V)</div>
+          <p class="plant">${fmt(s1.plant_matching)}</p>
+        </div>
+      </details>
+      <details class="sec">
+        <summary>2단계 · 22줄 답안 서술 뼈대 (69~73점 핵심)</summary>
+        <div class="body">
+          <ol class="skel">${skel}</ol>
+          <div class="kws">${kws}</div>
+          <div class="notes">${notes}</div>
+        </div>
+      </details>
+    </article>`;
+}).join('');
+const tryMath = () => {
+  if (window.renderMathInElement) {
+    renderMathInElement(root, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+  } else {
+    setTimeout(tryMath, 80);
+  }
+};
+tryMath();
+</script>
+</body>
+</html>

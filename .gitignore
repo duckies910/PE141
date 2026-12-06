@@ -1,0 +1,13 @@
+# 백업 및 아카이브 폴더 (용량 절감 및 구버전 보호)
+_backup_*
+_archive/
+Claude outputs/
+data/
+
+# OS / 저작권 파일 차단
+.DS_Store
+*.pdf
+*.zip
+*.docx
+*.tmp
+__pycache__/
