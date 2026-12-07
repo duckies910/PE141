@@ -816,6 +816,15 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
 .gem-train-wrap .gt-kws{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .gem-train-wrap .gt-kw{background:#3a2e22;color:#fffdf9;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
 .gem-train-wrap .gt-shn{font-size:13.2px;color:#5a3a1b;background:#fdf5e6;border:1px dashed #d8b98a;border-radius:7px;padding:7px 10px;margin-top:6px;line-height:1.65}
+.gem-train-wrap .gt-guide{background:#eef5fc;border-left:4px solid #275d8a;border-radius:0 8px 8px 0;padding:10px 12px;margin:0 0 12px;font-size:13.8px;line-height:1.7;color:#1e354a}
+.gem-train-wrap .gt-guide-lbl{font-size:12px;font-weight:800;color:#275d8a;margin-bottom:4px}
+.gem-train-wrap .gt-exam-paper{background:#fffefb;border:1.5px solid #cbbda6;border-radius:10px;padding:13px 14px;margin:0 0 10px;box-shadow:inset 0 0 0 1px #f3ece0}
+.gem-train-wrap .gt-exam-hd{font-size:12px;font-weight:800;color:#7a4e1d;letter-spacing:.03em;border-bottom:2px solid #cbbda6;padding-bottom:5px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.gem-train-wrap .gt-exam-sec{font-size:14.2px;font-weight:800;color:#1b1815;margin:10px 0 4px;padding-left:6px;border-left:3px solid #8a4b08}
+.gem-train-wrap .gt-exam-sec:first-of-type{margin-top:2px}
+.gem-train-wrap .gt-exam-p{margin:0 0 7px;font-size:14px;line-height:1.75;color:#2c241b;padding-left:9px}
+.gem-train-wrap ul.gt-exam-ul{margin:0 0 8px;padding-left:24px}
+.gem-train-wrap ul.gt-exam-ul li{margin:5px 0;font-size:13.9px;line-height:1.72;color:#2c241b}
 .gem-train-wrap .katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:5px 0;margin:6px 0!important;-webkit-overflow-scrolling:touch}
 .gem-train-wrap .katex{font-size:1.03em}
 @media (max-width:640px){
@@ -834,7 +843,7 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
 <div class="gem-train-wrap" data-core="c-prot">
   <div class="gt-head">
     <span class="gt-badge">Gemini ver. 서술훈련</span>
-    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (1문항 · 2026-12-06)</span>
+    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (1문항 · 2026-12-08)</span>
   </div>
   <article class="gt-card" id="gt-T14-CA-Q1">
   <div class="gt-meta">
@@ -865,9 +874,27 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
     </div>
   </details>
   <details class="gt-sec">
-    <summary>2단계 · 22줄 답안 서술 뼈대</summary>
+    <summary>2단계 · 실제 기술사 답안지 형식 모범답안 &amp; 작성법</summary>
     <div class="gt-body">
-      <ol class="gt-skel"><li>거리계전기(21) $R\text{-}X$ 평면 동작 특성(Mho·사각형) 및 Zone 1·2·3 보호협조 시간-거리 도식</li><li>2차 환산 임피던스 공식($Z_r = Z_L\frac{\text{CTR}}{\text{PTR}}$) 및 Zone 1($80\%$)·Zone 2($120\%$) 정정 계산</li><li>$345\,\text{kV}$ 송전선로 주보호 이중화(87L 광전류차동 + 21 파일럿) 및 후비보호(50BF) 구성</li><li>CT 부담·과전류정수($n$)·과전류강도 정의 및 CT 포화 방지 대책 ($1\,\text{A}$ CT, 고$n$ 선정, 부담 저감)</li></ol>
+      <div class="gt-guide">
+        <div class="gt-guide-lbl">✍️ 답안 작성법 (채점관 공략 포인트)</div>
+        <div>① 문제 핵심 요구사항을 대제목(2·3번)에 그대로 배치하고, ② 필수 키워드(<b>Z_r = Z_L · (CTR/PTR), Zone 1(80~85%·순시) · Zone 2(120%), 345kV 이중화(87L + 21), 50BF(차단기 실패보호)</b>)를 괄호·밑줄로 강조하며, ③ 본론에는 반드시 <b>도식/비교표 + 수식 + 정량 수치</b> 3종 세트를 넣고, ④ 결론(4번)에는 현장 적용 및 차별화 포인트(주1·주2)를 2줄로 압축해 마무리함.</div>
+      </div>
+      <div class="gt-exam-paper">
+        <div class="gt-exam-hd"><span>실제 시험답안지 형식 모범답안 (개조식)</span><span>1.개요 → 2.이론 → 3.수치 → 4.결론</span></div>
+        <div class="gt-exam-sec">1. 개요</div>
+        <p class="gt-exam-p">① <b>거리계전기(21번)</b>는 고장점까지의 전압을 전류로 나눠($Z = V/I$) 고장이 자기 구간($80\sim 85\%$, Zone 1) 안에서 났으면 즉시($0\,\text{s}$) 끊고, 애매한 끝부분($120\%$, Zone 2)은 옆 선로가 먼저 끊을 시간($0.3\sim 0.4\,\text{s}$)을 기다린 뒤 끊음. ② <b>CT(변류기)</b>는 큰 고장전류가 흐를 때 2차측 부담(전선 저항 + 계전기 임피던스)이 너무 크면 철심이 포화되어 전류를 제대로 못 내보내므로, <b>과전류정수($n$)</b>가 클수록 포화에 강하고 부담($Z_b$)을 줄여야 정확도가 유지됨.</p>
+        <div class="gt-exam-sec">2. 거리계전기(21) $R\text{-}X$ 평면 동작 특성(Mho·사각형) 및 Zone 1·2·3 보호협조 시간-거리 도식</div>
+        <ul class="gt-exam-ul"><li>거리계전기 2차 환산 임피던스($Z_r$) 유도 ($V_2 = V_1 / \text{PTR}$,$I_2 = I_1 / \text{CTR}$):$$Z_r = \frac{V_2}{I_2} = \frac{V_1 / \text{PTR}}{I_1 / \text{CTR}} = Z_L \cdot \frac{\text{CTR}}{\text{PTR}}$$</li><li>거리계전기 3단 정정 원칙: ① <b>Zone 1</b>($80\sim 85\%\,Z_L$, 순시$0\,\text{s}$— CT·PT 오차에 의한 인접구간 오동작/오버리치 방지), ② <b>Zone 2</b>($120\%\,Z_L$또는$Z_L + 50\%$인접 최소선로,$0.3\sim 0.4\,\text{s}$— 선로 말단$15\sim 20\%$보호 + 인접 모선 후비), ③ <b>Zone 3</b>($Z_L + 120\%$인접 최장선로,$0.8\sim 1.2\,\text{s}$— 원격 후비보호).</li><li>$345\,\text{kV}$초고압 송전선로 보호 방식: <b>주보호 이중화</b> — ① 주보호 1: <b>전류차동계전기(87L, 광통신 OPGW 이용, 전 구간$100\%$순시 차단)</b>, ② 주보호 2: <b>거리계전기(21) + 파일럿(POTT/DCB) 반송보호</b>, ③ 후비보호: 3단 거리계전기 + 방향성 지락과전류(67N) + 차단기 실패보호(50BF).</li><li>CT 과전류정수($n$) 및 부담($\text{VA}$): 정격부담에서 비오차가$-10\%$이내인 최대 1차 전류 배수($n = I_{1,\max}/I_{1n}$, 보호용 보통$n \ge 20$). 실부담이 정격부담보다 작아지면 실효 과전류정수는 증가($n&#x27; \approx n \cdot \frac{Z_{\text{정격}} + Z_{ct}}{Z_{\text{실}} + Z_{ct}}$). CT 포화 대책:$n$큰 CT 선정, 2차 케이블 굵게·짧게(부담 저감), 2차 정격$1\,\text{A}$채택($I^2 R$부담$1/25$감소!), 광CT 도입.</li></ul>
+        <div class="gt-exam-sec">3. 정량 수치 검증 및 현장 설비 적용 (2차 환산 임피던스 공식($Z_r = Z_L\frac{\text{CTR}}{\text{PTR}}$) 및 Zone 1($80\%$)·Zone 2($120\%$) 정정 계산)</div>
+        <ul class="gt-exam-ul">
+          <li><b>정량 수치 검증</b>: $154\,\text{kV}$선로($Z_L = 20\angle 75^\circ\,[\Omega]$),$\text{PTR} = \frac{154{,}000/\sqrt{3}}{110/\sqrt{3}} = 1{,}400$,$\text{CTR} = \frac{1{,}200}{5} = 240$일 때: ① 선로 전체의 2차 환산 임피던스$Z_{L2} = 20\times\frac{240}{1{,}400} = 3.43\angle 75^\circ\,[\Omega]$. ② <b>Zone 1 정정치($80\%$)</b>$= 3.43\times 0.8 = 2.74\angle 75^\circ\,[\Omega]$($0\,\text{s}$). ③ <b>Zone 2 정정치($120\%$)</b>$= 3.43\times 1.2 = 4.12\angle 75^\circ\,[\Omega]$($0.3\,\text{s}$).</li>
+          <li><b>현장 설비 적용</b>: 국내$345\,\text{kV}$초고압 변전소 선로 보호반은 <b>광전류차동(87L) + 거리계전(21) 이중화</b>로$100\%$구간을$1\sim 2$사이클 내 초고속 차단하며, 차단기 고장 시 인접 모선 전체를 분리하는 <b>50BF(차단기 실패보호)</b>를 필수 연동함. 또 장거리 CT 배선 구간은$5\,\text{A}$대신 <b>$1\,\text{A}$정격 CT</b>를 써서 케이블 부담 손실을$1/25$로 줄임.</li>
+        </ul>
+        <div class="gt-exam-sec">4. 결론 및 현장 적용 제언</div>
+        <ul class="gt-exam-ul"><li><b>실무·계통 적용 핵심</b>: CT 부담·과전류정수($n$)·과전류강도 정의 및 CT 포화 방지 대책 ($1\,\text{A}$CT, 고$n$선정, 부담 저감)</li><li>135회 4-2 계산에서$\text{CTR}/\text{PTR}$분자·분모가 뒤집히지 않게 &#x27;2차 저항 =$V_2/I_2 = (V_1/\text{PTR})/(I_1/\text{CTR})$&#x27;로 매번 1초 검증</li><li>CT 2차 정격을$5\,\text{A} \to 1\,\text{A}$로 바꾸면 케이블 손실($I^2 R$)이$1/25$로 줄어 포화 방지에 결정적</li></ul>
+      </div>
+      <div class="gt-subttl">필수 채점 키워드 체크</div>
       <div class="gt-kws"><span class="gt-kw">Z_r = Z_L · (CTR/PTR)</span><span class="gt-kw">Zone 1(80~85%·순시) · Zone 2(120%)</span><span class="gt-kw">345kV 이중화(87L + 21)</span><span class="gt-kw">50BF(차단기 실패보호)</span><span class="gt-kw">CT 과전류정수 n · 1A CT 부담 1/25</span></div>
       <div class="gt-shn">주1: 135회 4-2 계산에서 $\text{CTR}/\text{PTR}$ 분자·분모가 뒤집히지 않게 &#x27;2차 저항 = $V_2/I_2 = (V_1/\text{PTR})/(I_1/\text{CTR})$&#x27;로 매번 1초 검증</div><div class="gt-shn">주2: CT 2차 정격을 $5\,\text{A} \to 1\,\text{A}$로 바꾸면 케이블 손실($I^2 R$)이 $1/25$로 줄어 포화 방지에 결정적</div>
     </div>
@@ -880,7 +907,7 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
 <div class="gem-train-wrap" data-core="c-sub">
   <div class="gt-head">
     <span class="gt-badge">Gemini ver. 서술훈련</span>
-    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (2문항 · 2026-12-06)</span>
+    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (2문항 · 2026-12-08)</span>
   </div>
   <article class="gt-card" id="gt-T14-CB-Q1">
   <div class="gt-meta">
@@ -911,9 +938,27 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
     </div>
   </details>
   <details class="gt-sec">
-    <summary>2단계 · 22줄 답안 서술 뼈대</summary>
+    <summary>2단계 · 실제 기술사 답안지 형식 모범답안 &amp; 작성법</summary>
     <div class="gt-body">
-      <ol class="gt-skel"><li>$1.5\,\text{CB}$ 모선 단선결선도 및 특징 (장점·단점·$345/765\,\text{kV}$ 적용)</li><li>GIS 장점 및 $\text{SF}_6$ 대체 친환경 가스($\text{g}^3$, Dry Air+VCB) 동향</li><li>변압기 IEC 4문자 냉각방식(ONAN/ONAF/OFAF/ODAF) 및 기계적 보호 4종(부흐홀츠·충격유압·방압·온도)</li><li>변압기 절연진단 (DGA 핵심 가스별 이상원인표: $\text{H}_2 / \text{C}_2\text{H}_4 / \text{C}_2\text{H}_2 / \text{CO}$, 듀발 삼각형, FRA·PD)</li></ol>
+      <div class="gt-guide">
+        <div class="gt-guide-lbl">✍️ 답안 작성법 (채점관 공략 포인트)</div>
+        <div>① 문제 핵심 요구사항을 대제목(2·3번)에 그대로 배치하고, ② 필수 키워드(<b>1.5CB (무정전·345kV 표준), SF₆ (GWP 23,500) → g³·Dry Air, IEC 4문자(ONAN/OFAF/ODAF), 부흐홀츠(96B) · 충격유압(96P)</b>)를 괄호·밑줄로 강조하며, ③ 본론에는 반드시 <b>도식/비교표 + 수식 + 정량 수치</b> 3종 세트를 넣고, ④ 결론(4번)에는 현장 적용 및 차별화 포인트(주1·주2)를 2줄로 압축해 마무리함.</div>
+      </div>
+      <div class="gt-exam-paper">
+        <div class="gt-exam-hd"><span>실제 시험답안지 형식 모범답안 (개조식)</span><span>1.개요 → 2.이론 → 3.수치 → 4.결론</span></div>
+        <div class="gt-exam-sec">1. 개요</div>
+        <p class="gt-exam-p">① <b>$1.5\,\text{CB}$방식</b>은 2개 모선 사이에 2개 회선을 3개의 차단기(회선당$1.5$대)로 묶어, 어떤 모선이나 차단기 1대가 고장 나도 정전 없이 운전할 수 있어 국내$345/765\,\text{kV}$초고압 변전소 표준임. ② <b>유입변압기 절연진단</b>은 변압기 내부가 밀폐되어 뜯어볼 수 없으므로, 절연유를 주사기로 뽑아 녹아있는 가스(<b>DGA</b>)를 분석하는 &#x27;변압기 혈액검사&#x27;가 가장 강력합니다(아세틸렌$\text{C}_2\text{H}_2$검출 = 내부 아크방전 즉각 정밀점검!).</p>
+        <div class="gt-exam-sec">2. $1.5\,\text{CB}$ 모선 단선결선도 및 특징 (장점·단점·$345/765\,\text{kV}$ 적용)</div>
+        <ul class="gt-exam-ul"><li>$1.5\,\text{CB}$차단방식: 2중 모선 사이에 3개 CB로 2회선 인출(1회선당 1.5개 CB) → 모선 고장·CB 점검 시 무정전 운전 가능(초고신뢰도), 단 보호계전 회로 복잡·건설비 높음($345/765\,\text{kV}$표준).</li><li>GIS 및 친환경$\text{SF}_6$대체:$\text{SF}_6$는 절연내력(공기$2.5\sim 3$배)·소호능력($100$배) 최강이나 지구온난화지수($\text{GWP} \approx 23{,}500$) 극심 → 대체가스: <b>불소계 혼합가스($\text{C}_4\text{F}_7\text{N} + \text{CO}_2$,$\text{g}^3$)</b>, <b>건조공기(Dry Air / Clean Air + VCB)</b> 도입 확대.</li><li>변압기 냉각방식 IEC 4문자 규칙: 1문자(내부 냉매: O 광유 / K 합성유 / L 불연성 / A 공기), 2문자(내부 순환: N 자연 / F 강제 / D 강제지향), 3문자(외부 냉매: A 공기 / W 물), 4문자(외부 순환: N 자연 / F 강제) → 예: <b>ONAN / ONAF / OFAF / ODAF</b>.</li><li>변압기 기계적 보호 4종: ① <b>부흐홀츠 계전기(96B)</b>(본체–콘서베이터 배관 설치, 경사고 가스축적=경보 / 중사고 유류급속이동=트립), ② <b>충격유압계전기(96P)</b>(내부 아크 급격한 압력상승 시 즉시 트립), ③ <b>방압장치(PRD)</b>(탱크 파열 방지), ④ 유온계(26O)·권선온도계(49W).</li><li>변압기 절연진단(DGA 유중가스분석 핵심 3가스): ① <b>$\text{H}_2$</b>(부분방전·코로나), ② <b>$\text{C}_2\text{H}_4$</b>(에틸렌, 고온 열화$300\sim 700^\circ\text{C}$), ③ <b>$\text{C}_2\text{H}_2$</b>(아세틸렌,$700^\circ\text{C}$이상 <b>내부 아크방전</b> — 가장 위험!), ④$\text{CO}/\text{CO}_2$(절연지 셀룰로오스 열화). 진단기법: 듀발 삼각형(Duval Triangle), 로저스 비법 + <b>FRA(주파수응답분석, 권선 변형 진단)</b>,$\tan\delta$, 부분방전(PD).</li></ul>
+        <div class="gt-exam-sec">3. 정량 수치 검증 및 현장 설비 적용 (GIS 장점 및 $\text{SF}_6$ 대체 친환경 가스($\text{g}^3$, Dry Air+VCB) 동향)</div>
+        <ul class="gt-exam-ul">
+          <li><b>정량 수치 검증</b>: $345\,\text{kV}$주변압기 정기 DGA(유중가스분석) 결과, 평상시$0\,\text{ppm}$이던 <b>아세틸렌($\text{C}_2\text{H}_2$)이$15\,\text{ppm}$</b> 검출되고 수소($\text{H}_2$)가 급증했다면, 이는 변압기 내부에서$700^\circ\text{C}$이상의 고에너지 <b>아크방전</b>이 진행 중이라는 뜻이므로 즉각 부하 감발·단주기 추적검사 및 정밀진단(PD·FRA)에 돌입해야 함.</li>
+          <li><b>현장 설비 적용</b>: 국내$345/765\,\text{kV}$변전소는 <b>$1.5\,\text{CB}$+ GIS</b>가 표준이며, 한전은 탄소중립 로드맵에 따라$170\,\text{kV}$급 친환경 GIS($\text{SF}_6$-Free)를 현장 실증·확대 도입하고 있고, 주요 주변압기에는 <b>온라인 실시간 DGA·PD 감시센서</b>를 상시 부착해 예방보전(CBM)을 수행함.</li>
+        </ul>
+        <div class="gt-exam-sec">4. 결론 및 현장 적용 제언</div>
+        <ul class="gt-exam-ul"><li><b>실무·계통 적용 핵심</b>: 변압기 절연진단 (DGA 핵심 가스별 이상원인표:$\text{H}_2 / \text{C}_2\text{H}_4 / \text{C}_2\text{H}_2 / \text{CO}$, 듀발 삼각형, FRA·PD)</li><li>140회 3-6(변압기 절연진단)에서는 DGA 핵심 가스 4종($\text{H}_2$=부분방전,$\text{C}_2\text{H}_4$=고온과열,$\text{C}_2\text{H}_2$=아크,$\text{CO/CO}_2$=절연지 열화) 표가 절대 필수</li><li>부흐홀츠 계전기는 콘서베이터가 있는 유입변압기에만 설치 가능하며(밀폐형은 충격유압계전기 96P 사용), 배관 경사$2\sim 5^\circ$상향 설치</li></ul>
+      </div>
+      <div class="gt-subttl">필수 채점 키워드 체크</div>
       <div class="gt-kws"><span class="gt-kw">1.5CB (무정전·345kV 표준)</span><span class="gt-kw">SF₆ (GWP 23,500) → g³·Dry Air</span><span class="gt-kw">IEC 4문자(ONAN/OFAF/ODAF)</span><span class="gt-kw">부흐홀츠(96B) · 충격유압(96P)</span><span class="gt-kw">DGA (C₂H₂ 아크방전 · 듀발 삼각형) · FRA</span></div>
       <div class="gt-shn">주1: 140회 3-6(변압기 절연진단)에서는 DGA 핵심 가스 4종($\text{H}_2$=부분방전, $\text{C}_2\text{H}_4$=고온과열, $\text{C}_2\text{H}_2$=아크, $\text{CO/CO}_2$=절연지 열화) 표가 절대 필수</div><div class="gt-shn">주2: 부흐홀츠 계전기는 콘서베이터가 있는 유입변압기에만 설치 가능하며(밀폐형은 충격유압계전기 96P 사용), 배관 경사 $2\sim 5^\circ$ 상향 설치</div>
     </div>
@@ -947,9 +992,27 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
     </div>
   </details>
   <details class="gt-sec">
-    <summary>2단계 · 22줄 답안 서술 뼈대</summary>
+    <summary>2단계 · 실제 기술사 답안지 형식 모범답안 &amp; 작성법</summary>
     <div class="gt-body">
-      <ol class="gt-skel"><li>용도별 피뢰기 5종(변전·GIS·배전·선로용 TLA·지중접속) 정격·특성 비교표</li><li>피뢰기(LA) vs 서지흡수기(SA) 비교 (대상 서지·방전전류·설치위치·보호대상)</li><li>철공진(Ferroresonance) 발생 메커니즘 ($V\text{-}I$ 비선형 교점 도식) 및 3가지 유형(기본파·고조파·분수조파)</li><li>철공진 억제 대책 (GPT 3차 CLR 삽입, 3상 일괄개폐, 접지방식 변경)</li></ol>
+      <div class="gt-guide">
+        <div class="gt-guide-lbl">✍️ 답안 작성법 (채점관 공략 포인트)</div>
+        <div>① 문제 핵심 요구사항을 대제목(2·3번)에 그대로 배치하고, ② 필수 키워드(<b>ZnO 갭리스 피뢰기, 정격전압(유효80%) · 제한전압 &lt; BIL, 선로용 피뢰기(TLA), 서지흡수기(SA · VCB · 몰드변압기)</b>)를 괄호·밑줄로 강조하며, ③ 본론에는 반드시 <b>도식/비교표 + 수식 + 정량 수치</b> 3종 세트를 넣고, ④ 결론(4번)에는 현장 적용 및 차별화 포인트(주1·주2)를 2줄로 압축해 마무리함.</div>
+      </div>
+      <div class="gt-exam-paper">
+        <div class="gt-exam-hd"><span>실제 시험답안지 형식 모범답안 (개조식)</span><span>1.개요 → 2.이론 → 3.수치 → 4.결론</span></div>
+        <div class="gt-exam-sec">1. 개요</div>
+        <p class="gt-exam-p">① <b>피뢰기(LA)</b>는 낙뢰라는 거대한 파도를 막는 방파제(ZnO 갭리스 소자)이고, <b>서지흡수기(SA)</b>는 진공차단기(VCB)가 전류를 뚝 끊을 때 생기는 날카로운 <b>개폐서지</b>로부터 절연내력(BIL)이 약한 <b>몰드변압기·전동기</b>를 지키는 전용 보호기임. ② <b>철공진</b>은 변압기·PT 철심의 비선형 인덕턴스($L$)가 포화되면서 선로 대지정전용량($C$)과 공진($\omega L = 1/\omega C$)을 일으켜 이상고전압과 엄청난 소음·PT 소손을 부르는 현상임.</p>
+        <div class="gt-exam-sec">2. 용도별 피뢰기 5종(변전·GIS·배전·선로용 TLA·지중접속) 정격·특성 비교표</div>
+        <ul class="gt-exam-ul"><li>피뢰기(ZnO 갭리스) 핵심 정격: ① <b>정격전압</b>($\ge$1선 지락 시 건전상 최대 상용주파전압 → 유효접지$80\%$, 비접지$100\%$이상), ② <b>제한전압</b>(방전전류 통과 시 단자전압, 반드시 피보호기기 BIL 이하로 절연협조), ③ 공칭방전전류(배전$5\,\text{kA}$, 변전$10\,\text{kA}$, 초고압$20\,\text{kA}$).</li><li>용도별 피뢰기 5종: 변전소용(옥외 폴리머/애자형,$10\sim 20\,\text{kA}$), GIS용($\text{SF}_6$가스밀폐 탱크형, 이격거리 최소화), 배전용($22.9\,\text{kV-y}$정격$18\,\text{kV}$,$5\,\text{kA}$), 선로용(TLA, 다뢰지역 철탑 애자련 병렬 설치 → 역섬락 방지), 지중케이블용(C/H 접속점).</li><li>피뢰기(LA) vs 서지흡수기(SA): LA는 외부 <b>뇌서지</b>(고에너지, 대전류$5\sim 20\,\text{kA}$) 보호, SA는 VCB 개폐 시 발생하는 <b>내부 개폐서지</b>(고주파·급준파, 저에너지)로부터 <b>몰드변압기·고압전동기</b> 보호(VCB 2차 부하측 직근 설치).</li><li>철공진(Ferroresonance) 발생 조건 및 대책: 비접지 계통에서 1상 개방(퓨즈 단선)·지락 시 비선형 포화 인덕턴스($L$)와 대지정전용량($C$)이 직·병렬 공진 → 기본파·고조파·분수조파 이상전압 발생 → 대책: ① <b>GPT 3차 오픈델타에 CLR(한류저항기) 삽입</b>(가장 확실한 에너지 감쇠), ② 3상 일괄 개폐기 사용(1상 결상 방지), ③ PT 대신 광PT/CVT 적용.</li></ul>
+        <div class="gt-exam-sec">3. 정량 수치 검증 및 현장 설비 적용 (피뢰기(LA) vs 서지흡수기(SA) 비교 (대상 서지·방전전류·설치위치·보호대상))</div>
+        <ul class="gt-exam-ul">
+          <li><b>정량 수치 검증</b>: $22.9\,\text{kV-y}$(유효접지) 계통에서 몰드변압기(BIL$= 95\sim 125\,\text{kV}$, 유입변압기$150\,\text{kV}$보다 취약)를 VCB로 개폐할 때, VCB 전류재단으로 급준 개폐서지가 발생하므로 VCB 직후에 정격$18\,\text{kV}$급 <b>서지흡수기(SA)</b>를 설치해 제한전압을 몰드변압기 BIL 이하로 확실히 묶어둔다.</li>
+          <li><b>현장 설비 적용</b>: 발전소$6.9\,\text{kV}$소내 VCB–몰드변압기·대형 전동기 피더에는 <b>서지흡수기(SA)</b>가 필수 설치되며,$6.9\,\text{kV}$비접지 모선 GPT 3차 단자에는 철공진 방지용 <b>CLR(보통$25\sim 50\,\Omega$)</b>이 표준 설치됨.</li>
+        </ul>
+        <div class="gt-exam-sec">4. 결론 및 현장 적용 제언</div>
+        <ul class="gt-exam-ul"><li><b>실무·계통 적용 핵심</b>: 철공진 억제 대책 (GPT 3차 CLR 삽입, 3상 일괄개폐, 접지방식 변경)</li><li>140회 4-3(용도별 피뢰기)에서 최근 비중이 커진 <b>선로용 피뢰기(TLA, 뇌격 시 철탑 역섬락 방지)</b>와 <b>GIS용 밀폐형 피뢰기</b>를 꼭 포함</li><li>철공진$V\text{-}I$곡선에서 유도성 포화곡선($V_L$)과 용량성 직선($V_C$)이 교차하는 불안정 도약점을 그리면 10점형 만점</li></ul>
+      </div>
+      <div class="gt-subttl">필수 채점 키워드 체크</div>
       <div class="gt-kws"><span class="gt-kw">ZnO 갭리스 피뢰기</span><span class="gt-kw">정격전압(유효80%) · 제한전압 &lt; BIL</span><span class="gt-kw">선로용 피뢰기(TLA)</span><span class="gt-kw">서지흡수기(SA · VCB · 몰드변압기)</span><span class="gt-kw">철공진 · GPT 3차 CLR</span></div>
       <div class="gt-shn">주1: 140회 4-3(용도별 피뢰기)에서 최근 비중이 커진 <b>선로용 피뢰기(TLA, 뇌격 시 철탑 역섬락 방지)</b>와 <b>GIS용 밀폐형 피뢰기</b>를 꼭 포함</div><div class="gt-shn">주2: 철공진 $V\text{-}I$ 곡선에서 유도성 포화곡선($V_L$)과 용량성 직선($V_C$)이 교차하는 불안정 도약점을 그리면 10점형 만점</div>
     </div>
@@ -962,7 +1025,7 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
 <div class="gem-train-wrap" data-core="c-cable">
   <div class="gt-head">
     <span class="gt-badge">Gemini ver. 서술훈련</span>
-    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (1문항 · 2026-12-06)</span>
+    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (1문항 · 2026-12-08)</span>
   </div>
   <article class="gt-card" id="gt-T14-CC-Q1">
   <div class="gt-meta">
@@ -993,9 +1056,27 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
     </div>
   </details>
   <details class="gt-sec">
-    <summary>2단계 · 22줄 답안 서술 뼈대</summary>
+    <summary>2단계 · 실제 기술사 답안지 형식 모범답안 &amp; 작성법</summary>
     <div class="gt-body">
-      <ol class="gt-skel"><li>XLPE 케이블 열화(수트리→전기트리) 및 활선(PD·HFCT/UHF)·정전(VLF $0.1\,\text{Hz}$·$\tan\delta$·TDR) 진단법 비교표</li><li>직류 전식 메커니즘(유입부 음극 vs 유출부 양극 부식) 및 전기방식 3종(희생양극·외부전원·배류법) 도식</li><li>스네이크 포설 목적 및 잼 레이쇼($2.8 \le D/d \le 3.2$ 금지구간) 도식</li><li>지중케이블 3대 손실(도체손·유전체손 $\omega C V^2 \tan\delta$·시스손) 수식 및 저감 대책</li></ol>
+      <div class="gt-guide">
+        <div class="gt-guide-lbl">✍️ 답안 작성법 (채점관 공략 포인트)</div>
+        <div>① 문제 핵심 요구사항을 대제목(2·3번)에 그대로 배치하고, ② 필수 키워드(<b>수트리 → 전기트리, VLF (0.1Hz · 용량 1/600) · 활선 PD, 전식(양극 유출부) · 희생양극·외부전원·배류법, 잼 레이쇼 (2.8~3.2 금지)</b>)를 괄호·밑줄로 강조하며, ③ 본론에는 반드시 <b>도식/비교표 + 수식 + 정량 수치</b> 3종 세트를 넣고, ④ 결론(4번)에는 현장 적용 및 차별화 포인트(주1·주2)를 2줄로 압축해 마무리함.</div>
+      </div>
+      <div class="gt-exam-paper">
+        <div class="gt-exam-hd"><span>실제 시험답안지 형식 모범답안 (개조식)</span><span>1.개요 → 2.이론 → 3.수치 → 4.결론</span></div>
+        <div class="gt-exam-sec">1. 개요</div>
+        <p class="gt-exam-p">① <b>수트리(Water Tree)</b>는 XLPE 케이블 절연체 속 미세 공극에 수분과 전계가 만나 나뭇가지처럼 자라나는 열화로, 결국 <b>전기트리</b>로 번져 절연파괴를 일으킴. ② <b>스네이크 포설</b>은 케이블이 전류 열로 늘어났을 때 뱀처럼 구불구불 깔아두어 열신축을 흡수하는 공법이고, <b>잼 레이쇼($D/d$)</b>는 관로($D$) 안에 케이블($d$) 3가닥을 끌고 갈 때 딱$2.8\sim 3.2$배율이면 삼각형으로 끼어 꼼짝 못 하게 걸리는(Jamming) 마의 구간을 피하는 설계 규칙임.</p>
+        <div class="gt-exam-sec">2. XLPE 케이블 열화(수트리→전기트리) 및 활선(PD·HFCT/UHF)·정전(VLF $0.1\,\text{Hz}$·$\tan\delta$·TDR) 진단법 비교표</div>
+        <ul class="gt-exam-ul"><li>지중케이블 열화 진단법: ① <b>활선 진단</b>(무정전): 부분방전(PD — HFCT·UHF 센서), 직류성분법, 접지선 전류법. ② <b>정전 진단</b>: <b>VLF($0.1\,\text{Hz}$초저주파 내전압 +$\tan\delta$)</b>(시험설비 용량을$60\,\text{Hz}$대비$1/600$로 축소!), TDR(펄스 레이더, 고장점 거리$x = \frac{v t}{2}$탐지).</li><li>전식(Electrolytic Corrosion) &amp; 전기방식 3종: 직류전철 귀선 누설전류가 매설 케이블 시스·배관으로 유입됐다가 빠져나가는 <b>양극(유출부)</b>에서 금속이 부식. 방지(전기방식): ① <b>희생양극법</b>(Zn·Mg·Al 부착), ② <b>외부전원법</b>(직류전원 음극을 피방식체 연결), ③ <b>배류법</b>(직접·선택·강제 배류기로 누설전류를 레일로 안전 귀환).</li><li>스네이크 포설 &amp; 잼 레이쇼: ① 스네이크 포설: 열신축($\Delta L = \alpha L \Delta T$) 흡수 및 접속부 축력 경감. ② 잼 레이쇼($J = D/d$,$D$: 관로 내경,$d$: 케이블 외경): <b>$2.8 \le D/d \le 3.2$</b> 구간은 3가닥 케이블이 일렬로 끼어 포설 불가(Jamming) → 반드시$J &lt; 2.5$또는$J &gt; 3.2$로 설계.</li><li>케이블 3대 손실 수식: ① 도체손$W_c = 3 I^2 R_{\text{ac}}$(표피·근접효과 반영), ② <b>유전체손</b>$W_d = 3\omega C V_{\text{ph}}^2 \tan\delta$(전압 제곱·주파수 비례, 초고압에서 중요), ③ 시스손$W_s = 3 I_s^2 R_s$(크로스본딩으로 억제).</li></ul>
+        <div class="gt-exam-sec">3. 정량 수치 검증 및 현장 설비 적용 (직류 전식 메커니즘(유입부 음극 vs 유출부 양극 부식) 및 전기방식 3종(희생양극·외부전원·배류법) 도식)</div>
+        <ul class="gt-exam-ul">
+          <li><b>정량 수치 검증</b>: 관로 내경$D = 150\,\text{mm}$에 외경$d = 50\,\text{mm}$단심 케이블 3가닥을 입선하려 하면 잼 레이쇼$J = 150/50 = 3.0$으로 정확히 위험 구간($2.8\sim 3.2$)에 걸린다! 곡선부에서 케이블이 꽉 끼어 방식층이 찢어지므로, 관로 내경을$175\,\text{mm}$($J = 3.5 &gt; 3.2$)로 키우거나 트라이포일(3심 일괄) 포설로 변경해야 함.</li>
+          <li><b>현장 설비 적용</b>: 국내$154/345\,\text{kV}$지중송전선로 전력구에는 <b>스네이크 포설(옵셋 설치)</b>과 <b>크로스본딩</b>이 표준이며, 예방진단으로 접속함(IJ/NJ)에 <b>활선 PD(부분방전) 온라인 모니터링</b>과 <b>분포형 온도센서(DTS, 광섬유)</b>를 설치해 열점(Hot Spot)과 절연열화를 실시간 감시함.</li>
+        </ul>
+        <div class="gt-exam-sec">4. 결론 및 현장 적용 제언</div>
+        <ul class="gt-exam-ul"><li><b>실무·계통 적용 핵심</b>: 지중케이블 3대 손실(도체손·유전체손$\omega C V^2 \tan\delta$·시스손) 수식 및 저감 대책</li><li>VLF($0.1\,\text{Hz}$) 시험을 쓰는 결정적 이유: 케이블 충전용량$Q = 2\pi f C V^2$가 주파수에 비례하므로$60\,\text{Hz} \to 0.1\,\text{Hz}$로 낮추면 시험전원 용량이 <b>$1/600$</b>로 줄어 현장 이동식 시험 가능!</li><li>유전체손($W_d = \omega C V^2 \tan\delta$)은 부하전류와 무관하게 전압만 걸리면 상시 발생하므로$154/345\,\text{kV}$초고압 케이블에서는$\tan\delta$가 극소인 XLPE가 필수</li></ul>
+      </div>
+      <div class="gt-subttl">필수 채점 키워드 체크</div>
       <div class="gt-kws"><span class="gt-kw">수트리 → 전기트리</span><span class="gt-kw">VLF (0.1Hz · 용량 1/600) · 활선 PD</span><span class="gt-kw">전식(양극 유출부) · 희생양극·외부전원·배류법</span><span class="gt-kw">잼 레이쇼 (2.8~3.2 금지)</span><span class="gt-kw">3대 손실 (도체·유전체·시스손)</span></div>
       <div class="gt-shn">주1: VLF($0.1\,\text{Hz}$) 시험을 쓰는 결정적 이유: 케이블 충전용량 $Q = 2\pi f C V^2$가 주파수에 비례하므로 $60\,\text{Hz} \to 0.1\,\text{Hz}$로 낮추면 시험전원 용량이 <b>$1/600$</b>로 줄어 현장 이동식 시험 가능!</div><div class="gt-shn">주2: 유전체손($W_d = \omega C V^2 \tan\delta$)은 부하전류와 무관하게 전압만 걸리면 상시 발생하므로 $154/345\,\text{kV}$ 초고압 케이블에서는 $\tan\delta$가 극소인 XLPE가 필수</div>
     </div>

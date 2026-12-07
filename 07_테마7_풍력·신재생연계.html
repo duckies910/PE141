@@ -826,6 +826,15 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
 .gem-train-wrap .gt-kws{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .gem-train-wrap .gt-kw{background:#3a2e22;color:#fffdf9;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
 .gem-train-wrap .gt-shn{font-size:13.2px;color:#5a3a1b;background:#fdf5e6;border:1px dashed #d8b98a;border-radius:7px;padding:7px 10px;margin-top:6px;line-height:1.65}
+.gem-train-wrap .gt-guide{background:#eef5fc;border-left:4px solid #275d8a;border-radius:0 8px 8px 0;padding:10px 12px;margin:0 0 12px;font-size:13.8px;line-height:1.7;color:#1e354a}
+.gem-train-wrap .gt-guide-lbl{font-size:12px;font-weight:800;color:#275d8a;margin-bottom:4px}
+.gem-train-wrap .gt-exam-paper{background:#fffefb;border:1.5px solid #cbbda6;border-radius:10px;padding:13px 14px;margin:0 0 10px;box-shadow:inset 0 0 0 1px #f3ece0}
+.gem-train-wrap .gt-exam-hd{font-size:12px;font-weight:800;color:#7a4e1d;letter-spacing:.03em;border-bottom:2px solid #cbbda6;padding-bottom:5px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.gem-train-wrap .gt-exam-sec{font-size:14.2px;font-weight:800;color:#1b1815;margin:10px 0 4px;padding-left:6px;border-left:3px solid #8a4b08}
+.gem-train-wrap .gt-exam-sec:first-of-type{margin-top:2px}
+.gem-train-wrap .gt-exam-p{margin:0 0 7px;font-size:14px;line-height:1.75;color:#2c241b;padding-left:9px}
+.gem-train-wrap ul.gt-exam-ul{margin:0 0 8px;padding-left:24px}
+.gem-train-wrap ul.gt-exam-ul li{margin:5px 0;font-size:13.9px;line-height:1.72;color:#2c241b}
 .gem-train-wrap .katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:5px 0;margin:6px 0!important;-webkit-overflow-scrolling:touch}
 .gem-train-wrap .katex{font-size:1.03em}
 @media (max-width:640px){
@@ -844,7 +853,7 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
 <div class="gem-train-wrap" data-core="c-wind">
   <div class="gt-head">
     <span class="gt-badge">Gemini ver. 서술훈련</span>
-    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (1문항 · 2026-12-06)</span>
+    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (2문항 · 2026-12-08)</span>
   </div>
   <article class="gt-card" id="gt-T07-CA-Q1">
   <div class="gt-meta">
@@ -875,11 +884,83 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
     </div>
   </details>
   <details class="gt-sec">
-    <summary>2단계 · 22줄 답안 서술 뼈대</summary>
+    <summary>2단계 · 실제 기술사 답안지 형식 모범답안 &amp; 작성법</summary>
     <div class="gt-body">
-      <ol class="gt-skel"><li>풍력 이론 출력식($\frac{1}{2}\rho A v^3 C_p$) 유도 및 베츠 한계($59.3\%$)</li><li>풍속 4영역 출력제어 곡선 도식 (Cut-in · MPPT · Pitch 정격유지 · Cut-out)</li><li>풍력발전기 Type 1~4 구성도 및 Type 3(DFIG) vs Type 4(PMSG) 핵심 비교표</li><li>해상풍력 특성 (부유식/고정식, $66\,\text{kV}$ 내부망, HVAC/HVDC 연계, 염해·유지보수 대책)</li></ol>
+      <div class="gt-guide">
+        <div class="gt-guide-lbl">✍️ 답안 작성법 (채점관 공략 포인트)</div>
+        <div>① 문제 핵심 요구사항을 대제목(2·3번)에 그대로 배치하고, ② 필수 키워드(<b>1/2 ρ A v³ C_p, 베츠 한계(59.3%), MPPT · 피치제어, Type 3 DFIG(30% 컨버터·Crowbar)</b>)를 괄호·밑줄로 강조하며, ③ 본론에는 반드시 <b>도식/비교표 + 수식 + 정량 수치</b> 3종 세트를 넣고, ④ 결론(4번)에는 현장 적용 및 차별화 포인트(주1·주2)를 2줄로 압축해 마무리함.</div>
+      </div>
+      <div class="gt-exam-paper">
+        <div class="gt-exam-hd"><span>실제 시험답안지 형식 모범답안 (개조식)</span><span>1.개요 → 2.이론 → 3.수치 → 4.결론</span></div>
+        <div class="gt-exam-sec">1. 개요</div>
+        <p class="gt-exam-p">풍력 출력은 바람의 운동에너지($\frac{1}{2}mv^2$)에 단위시간당 지나가는 공기 질량($\dot{m} = \rho A v$)을 곱해 나오므로 <b>풍속의 세제곱($v^3$)</b>에 비례합니다(풍속이 2배면 출력은 8배!). 바람을 완전히 멈춰$100\%$에너지를 뺏으면 공기가 막혀 뒤바람이 못 오므로 이론 최대 효율은 <b>베츠 한계$16/27 \approx 59.3\%$</b>임.</p>
+        <div class="gt-exam-sec">2. 풍력 이론 출력식($\frac{1}{2}\rho A v^3 C_p$) 유도 및 베츠 한계($59.3\%$)</div>
+        <ul class="gt-exam-ul"><li>풍력 이론 출력식 유도 (공기밀도$\rho \approx 1.225\,\text{kg/m}^3$, 블레이드 회전면적$A = \pi R^2$, 풍속$v$):$$P_{\text{wind}} = \frac{1}{2}\dot{m}v^2 = \frac{1}{2}(\rho A v)v^2 = \frac{1}{2}\rho A v^3,\qquad P_{\text{out}} = \frac{1}{2}\rho A v^3 C_p(\lambda, \beta)$$(출력계수$C_p \le C_{p,\max} = \frac{16}{27} \approx 0.593$, 주속비$\lambda = \frac{\omega R}{v}$, 피치각$\beta$).</li><li>풍속 4영역 출력제어 곡선: ① 영역 1($v &lt; v_{\text{in}}$): 정지, ② 영역 2($v_{\text{in}} \le v &lt; v_r$): <b>MPPT(최대출력점 추종, 최적$\lambda$유지)</b>, ③ 영역 3($v_r \le v &lt; v_{\text{out}}$): <b>피치(Pitch) 제어</b>로 블레이드 각도를 돌려 정격출력 일정 유지, ④ 영역 4($v \ge v_{\text{out}}$): 강풍 보호 정지(Cut-out, 보통$25\,\text{m/s}$).</li><li>Type 1~4 진화 비교: ① Type 1(농형 유도기, 고정속, 무효전력 소비·연계 충격), ② Type 2(권선형+외부저항, 슬립$10\%$가변), ③ <b>Type 3(DFIG, 이중여자유도발전기)</b>: 회전자 측에 정격의 약$30\%$부분용량 컨버터 연결 → 비용 저렴·효율 우수, 단 기어박스·슬립링 유지보수 및 계통 고장 시 Crowbar 회로 필요. ④ <b>Type 4(PMSG, 영구자석동기발전기)</b>: 고정자 출력$100\%$를 전용량(Full-Scale) 컨버터로 변환 → 계통과 완전 전기적 분리, FRT(LVRT)·무효전력 제어 압도적 우수, 기어리스(직접구동)로 해상풍력 최적.</li></ul>
+        <div class="gt-exam-sec">3. 정량 수치 검증 및 현장 설비 적용 (풍속 4영역 출력제어 곡선 도식 (Cut-in · MPPT · Pitch 정격유지 · Cut-out))</div>
+        <ul class="gt-exam-ul">
+          <li><b>정량 수치 검증</b>: 블레이드 반경$R = 50\,\text{m}$($A = \pi\times 50^2 = 7{,}854\,\text{m}^2$),$\rho = 1.225\,\text{kg/m}^3$,$C_p = 0.45$인 풍력터빈에서: ① 풍속$v = 6\,\text{m/s}$일 때$P = 0.5\times 1.225\times 7{,}854\times 6^3\times 0.45 = 467\,\text{kW}$. ② 풍속이 2배($12\,\text{m/s}$)가 되면$v^3$이 8배가 되어$P = 3{,}738\,\text{kW}$($3.74\,\text{MW}$)로 폭증함. 따라서 정격풍속($12\,\text{m/s}$) 이상에서는 피치제어로$C_p$를 강제로 낮춰 발전기·컨버터 소손을 막는다.</li>
+          <li><b>현장 설비 적용</b>: 국내 신안·서남해$8\sim 15\,\text{MW}$급 대형 해상풍력 단지는 해상 유지보수 접근성 때문에 기어박스와 브러시가 없는 <b>Type 4(Direct-Drive PMSG + Full-Scale VSC)</b>를 표준으로 채택하며,$66\,\text{kV}$내부망으로 집전 후 해상변전소에서$154/345\,\text{kV}$로 승압해 육지 계통에 연계함.</li>
+        </ul>
+        <div class="gt-exam-sec">4. 결론 및 현장 적용 제언</div>
+        <ul class="gt-exam-ul"><li><b>실무·계통 적용 핵심</b>: 해상풍력 특성 (부유식/고정식,$66\,\text{kV}$내부망, HVAC/HVDC 연계, 염해·유지보수 대책)</li><li>Type 3(DFIG)는 회전자에 슬립전력($sP$)만 흐르므로 컨버터 용량이 정격의 약$25\sim 30\%$로 경제적이지만, 고정자가 계통에 직결되어 LVRT 대응 시 회전자 과전류 보호용 Crowbar 회로 필수</li><li>Type 4(PMSG)는$100\%$컨버터 비용·손실이 단점이지만, 계통 외란 격리·GFM(그리드포밍) 구현에 가장 유리</li></ul>
+      </div>
+      <div class="gt-subttl">필수 채점 키워드 체크</div>
       <div class="gt-kws"><span class="gt-kw">1/2 ρ A v³ C_p</span><span class="gt-kw">베츠 한계(59.3%)</span><span class="gt-kw">MPPT · 피치제어</span><span class="gt-kw">Type 3 DFIG(30% 컨버터·Crowbar)</span><span class="gt-kw">Type 4 PMSG(100% 컨버터·FRT 우수)</span></div>
       <div class="gt-shn">주1: Type 3(DFIG)는 회전자에 슬립전력($sP$)만 흐르므로 컨버터 용량이 정격의 약 $25\sim 30\%$로 경제적이지만, 고정자가 계통에 직결되어 LVRT 대응 시 회전자 과전류 보호용 Crowbar 회로 필수</div><div class="gt-shn">주2: Type 4(PMSG)는 $100\%$ 컨버터 비용·손실이 단점이지만, 계통 외란 격리·GFM(그리드포밍) 구현에 가장 유리</div>
+    </div>
+  </details>
+</article><article class="gt-card" id="gt-T07-CA-Q2">
+  <div class="gt-meta">
+    <span class="gt-id">T07-CA-Q2</span>
+    <a class="gt-box-link" href="#qx-134-1-10">기출 134-1-10 ↓</a><a class="gt-box-link" href="#qx-132-4-2">기출 132-4-2 ↓</a>
+  </div>
+  <h4 class="gt-q">Q2. 전기설비기술기준(KEC)상 풍력터빈 시설 조건 10가지 핵심 요약과, 해상풍력발전의 기초구조물(고정식 vs 부유식)·내부망($66\,\text{kV}$)·유지보수 대책은?</h4>
+  <div class="gt-intent">
+    <div class="gt-intent-lbl">출제 의도 (왜 물어보는가?)</div>
+    <p>134회 1-10(풍력터빈 시설 조건 10가지), 132회 4-2(해상풍력) 기출입니다. 법규 10가지를 무작정 외우면 3일 만에 잊어버리므로 <b>&#x27;기계·보호(5개) + 전기·운전(5개)&#x27;</b> 두 그룹으로 쪼개서 암기하고, 해상풍력은 수심별 구조물($&lt;50\,\text{m}$ 고정식 vs $&gt;60\,\text{m}$ 부유식)과 염해·낙뢰 대책을 정리하면 70점대가 나옵니다.</p>
+  </div>
+  <details class="gt-sec" open>
+    <summary>1단계 · 원리 이해 및 생략 없는 유도</summary>
+    <div class="gt-body">
+      <div class="gt-subttl">핵심 물리 직관</div>
+      <p>풍력터빈은 허공 $100\,\text{m}$ 위에 떠 있는 거대한 발전소라, 강풍에 날개가 폭주하거나 낙뢰를 맞으면 대형 사고로 이어집니다. 그래서 KEC 법규는 <b>&#x27;과속 방지 · 진동 감지 · 브레이크 · 비상정지 · 피뢰&#x27;</b> 같은 안전장치와 <b>&#x27;고장 시 자동 계통분리&#x27;</b>를 의무화합니다.</p>
+      <div class="gt-subttl">단계별 수식 유도</div>
+      <ol class="gt-steps"><li>풍력터빈 시설 조건 핵심 정리 (KEC 기준 — 기계·안전 5 + 전기·보호 5):</li><li>① <b>과속 방지 장치</b>(정격 초과 시 피치·브레이크로 자동 정지), ② <b>이중 제동 장치</b>(공력 브레이크 + 기계식 디스크 브레이크), ③ <b>비상 정지 스위치</b>(나셀·타워 하부 설치), ④ <b>이상 진동·과열 보호</b>(기어박스·베어링·발전기), ⑤ <b>피뢰 및 접지 설비</b>(블레이드 리셉터 → 타워 → 접지극).</li><li>⑥ <b>계통 이상 시 자동 분리</b>(단독운전·지락·단락 보호), ⑦ <b>전압·주파수 변동 보호</b>, ⑧ <b>풍압·지진 구조적 안전성</b>, ⑨ <b>항공장애표시등 및 접근방지 울타리</b>, ⑩ <b>원격 감시·제어(SCADA) 및 운전기록 보존</b>.</li><li>해상풍력 기초구조물 선정 (수심 기준): ① 천수심($&lt;30\,\text{m}$): <b>모노파일(Monopile)</b>(가장 경제적), ② 중수심($30\sim 60\,\text{m}$): <b>자켓(Jacket)·트라이포드</b>, ③ 심수심($&gt;60\,\text{m}$, 울산 동해 등): <b>부유식(Floating — 반잠수식·스파·TLP)</b> + 동적 해저케이블(Dynamic Cable).</li><li>해상풍력 전기설계 핵심: 내부 집전망을 기존 $33\,\text{kV}$에서 <b>$66\,\text{kV}$</b>로 승압(터빈 대형화 $10\sim 15\,\text{MW}$ 대응, 케이블 가닥수·손실 절감) + 밀폐형 제습·양압 나셀(염해 부식 방지).</li></ol>
+    </div>
+  </details>
+  <details class="gt-sec">
+    <summary>실전 수치 계산 &amp; 현장 설비 매칭</summary>
+    <div class="gt-body">
+      <div class="gt-subttl">실전 수치 시뮬레이션</div>
+      <p class="gt-calc">$15\,\text{MW}$ 해상풍력 터빈 40대($600\,\text{MW}$ 단지)를 $33\,\text{kV}$ 내부망으로 묶으면 스트링당 2대($30\,\text{MW}$)밖에 못 묶어 해저케이블이 20가닥이나 필요하지만, <b>$66\,\text{kV}$ 내부망</b>으로 승압하면 스트링당 4~5대($60\sim 75\,\text{MW}$)를 묶어 해저케이블 가닥수와 포설 비용을 절반 이하로 줄인다.</p>
+      <div class="gt-subttl">현장 설비 매칭</div>
+      <p class="gt-plant">국내 서남해·신안(수심 $20\sim 40\,\text{m}$)은 모노파일·자켓 고정식, 울산 앞바다(수심 $100\sim 200\,\text{m}$)는 부유식 해상풍력으로 추진되며, 모든 해상변전소에는 GIS + 밀폐형 공조(염해 차단) + 원격 SCADA 무인운전 설비를 적용합니다.</p>
+    </div>
+  </details>
+  <details class="gt-sec">
+    <summary>2단계 · 실제 기술사 답안지 형식 모범답안 &amp; 작성법</summary>
+    <div class="gt-body">
+      <div class="gt-guide">
+        <div class="gt-guide-lbl">✍️ 답안 작성법 (채점관 공략 포인트)</div>
+        <div>① 문제 핵심 요구사항을 대제목(2·3번)에 그대로 배치하고, ② 필수 키워드(<b>과속방지 · 이중제동 · 피뢰, 자동계통분리 · SCADA, 모노파일 · 자켓 · 부유식, 66kV 내부망</b>)를 괄호·밑줄로 강조하며, ③ 본론에는 반드시 <b>도식/비교표 + 수식 + 정량 수치</b> 3종 세트를 넣고, ④ 결론(4번)에는 현장 적용 및 차별화 포인트(주1·주2)를 2줄로 압축해 마무리함.</div>
+      </div>
+      <div class="gt-exam-paper">
+        <div class="gt-exam-hd"><span>실제 시험답안지 형식 모범답안 (개조식)</span><span>1.개요 → 2.이론 → 3.수치 → 4.결론</span></div>
+        <div class="gt-exam-sec">1. 개요</div>
+        <p class="gt-exam-p">풍력터빈은 허공$100\,\text{m}$위에 떠 있는 거대한 발전소라, 강풍에 날개가 폭주하거나 낙뢰를 맞으면 대형 사고로 이어짐. 그래서 KEC 법규는 <b>&#x27;과속 방지 · 진동 감지 · 브레이크 · 비상정지 · 피뢰&#x27;</b> 같은 안전장치와 <b>&#x27;고장 시 자동 계통분리&#x27;</b>를 의무화함.</p>
+        <div class="gt-exam-sec">2. KEC 풍력터빈 시설 조건 10가지 체계화 (기계·안전 5항목 + 전기·보호 5항목)</div>
+        <ul class="gt-exam-ul"><li>풍력터빈 시설 조건 핵심 정리 (KEC 기준 — 기계·안전 5 + 전기·보호 5):</li><li>① <b>과속 방지 장치</b>(정격 초과 시 피치·브레이크로 자동 정지), ② <b>이중 제동 장치</b>(공력 브레이크 + 기계식 디스크 브레이크), ③ <b>비상 정지 스위치</b>(나셀·타워 하부 설치), ④ <b>이상 진동·과열 보호</b>(기어박스·베어링·발전기), ⑤ <b>피뢰 및 접지 설비</b>(블레이드 리셉터 → 타워 → 접지극).</li><li>⑥ <b>계통 이상 시 자동 분리</b>(단독운전·지락·단락 보호), ⑦ <b>전압·주파수 변동 보호</b>, ⑧ <b>풍압·지진 구조적 안전성</b>, ⑨ <b>항공장애표시등 및 접근방지 울타리</b>, ⑩ <b>원격 감시·제어(SCADA) 및 운전기록 보존</b>.</li><li>해상풍력 기초구조물 선정 (수심 기준): ① 천수심($&lt;30\,\text{m}$): <b>모노파일(Monopile)</b>(가장 경제적), ② 중수심($30\sim 60\,\text{m}$): <b>자켓(Jacket)·트라이포드</b>, ③ 심수심($&gt;60\,\text{m}$, 울산 동해 등): <b>부유식(Floating — 반잠수식·스파·TLP)</b> + 동적 해저케이블(Dynamic Cable).</li><li>해상풍력 전기설계 핵심: 내부 집전망을 기존$33\,\text{kV}$에서 <b>$66\,\text{kV}$</b>로 승압(터빈 대형화$10\sim 15\,\text{MW}$대응, 케이블 가닥수·손실 절감) + 밀폐형 제습·양압 나셀(염해 부식 방지).</li></ul>
+        <div class="gt-exam-sec">3. 정량 수치 검증 및 현장 설비 적용 (해상풍력 수심별 기초구조물 도식 (모노파일 · 자켓 · 부유식) 및 장단점)</div>
+        <ul class="gt-exam-ul">
+          <li><b>정량 수치 검증</b>: $15\,\text{MW}$해상풍력 터빈 40대($600\,\text{MW}$단지)를$33\,\text{kV}$내부망으로 묶으면 스트링당 2대($30\,\text{MW}$)밖에 못 묶어 해저케이블이 20가닥이나 필요하지만, <b>$66\,\text{kV}$내부망</b>으로 승압하면 스트링당 4~5대($60\sim 75\,\text{MW}$)를 묶어 해저케이블 가닥수와 포설 비용을 절반 이하로 줄인다.</li>
+          <li><b>현장 설비 적용</b>: 국내 서남해·신안(수심$20\sim 40\,\text{m}$)은 모노파일·자켓 고정식, 울산 앞바다(수심$100\sim 200\,\text{m}$)는 부유식 해상풍력으로 추진되며, 모든 해상변전소에는 GIS + 밀폐형 공조(염해 차단) + 원격 SCADA 무인운전 설비를 적용함.</li>
+        </ul>
+        <div class="gt-exam-sec">4. 결론 및 현장 적용 제언</div>
+        <ul class="gt-exam-ul"><li><b>실무·계통 적용 핵심</b>: 해상 환경 특수 대책 (염해·부식, 낙뢰 피뢰설비, 드론·CBM 원격 유지보수)</li><li>134회 1-10(10가지 조건)은 기계 5 + 전기 5로 짝지어 번호를 매기면 빠뜨리지 않고 10개 전부 채울 수 있음</li><li>부유식 해상풍력은 터빈이 파도에 흔들리므로 일반 해저케이블 대신 굴곡 피로에 견디는 <b>동적 케이블(Dynamic Cable)</b>이 필수</li></ul>
+      </div>
+      <div class="gt-subttl">필수 채점 키워드 체크</div>
+      <div class="gt-kws"><span class="gt-kw">과속방지 · 이중제동 · 피뢰</span><span class="gt-kw">자동계통분리 · SCADA</span><span class="gt-kw">모노파일 · 자켓 · 부유식</span><span class="gt-kw">66kV 내부망</span><span class="gt-kw">염해·동적 해저케이블</span></div>
+      <div class="gt-shn">주1: 134회 1-10(10가지 조건)은 기계 5 + 전기 5로 짝지어 번호를 매기면 빠뜨리지 않고 10개 전부 채울 수 있음</div><div class="gt-shn">주2: 부유식 해상풍력은 터빈이 파도에 흔들리므로 일반 해저케이블 대신 굴곡 피로에 견디는 <b>동적 케이블(Dynamic Cable)</b>이 필수</div>
     </div>
   </details>
 </article>
@@ -890,7 +971,7 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
 <div class="gem-train-wrap" data-core="c-recon">
   <div class="gt-head">
     <span class="gt-badge">Gemini ver. 서술훈련</span>
-    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (1문항 · 2026-12-06)</span>
+    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (3문항 · 2026-12-08)</span>
   </div>
   <article class="gt-card" id="gt-T07-CB-Q1">
   <div class="gt-meta">
@@ -921,11 +1002,137 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
     </div>
   </details>
   <details class="gt-sec">
-    <summary>2단계 · 22줄 답안 서술 뼈대</summary>
+    <summary>2단계 · 실제 기술사 답안지 형식 모범답안 &amp; 작성법</summary>
     <div class="gt-body">
-      <ol class="gt-skel"><li>송전계통 신재생 연계기준(이용규정) 배경 및 LVRT/HVRT 곡선 도식 ($0\%$, $150\,\text{ms}$ 명시)</li><li>고장 중 무효전류 주입($\Delta I_q = K\Delta V$, $K \ge 2$) · 유효전력 회복($1\,\text{초}$ 내 $90\%$) · 무효전력 성능(역률 $0.95$)</li><li>그리드팔로잉(GFL) vs 그리드포밍(GFM) 등가회로 도식 및 핵심 비교표</li><li>STATCOM 병용 및 약계통($\text{SCR}$ 저하) 안정화 실무 대책</li></ol>
+      <div class="gt-guide">
+        <div class="gt-guide-lbl">✍️ 답안 작성법 (채점관 공략 포인트)</div>
+        <div>① 문제 핵심 요구사항을 대제목(2·3번)에 그대로 배치하고, ② 필수 키워드(<b>LVRT(0%, 150ms), ΔI_q = K·ΔV (K≥2), 유효전력 회복(1초 내 90%), 역률 0.95 진·지상</b>)를 괄호·밑줄로 강조하며, ③ 본론에는 반드시 <b>도식/비교표 + 수식 + 정량 수치</b> 3종 세트를 넣고, ④ 결론(4번)에는 현장 적용 및 차별화 포인트(주1·주2)를 2줄로 압축해 마무리함.</div>
+      </div>
+      <div class="gt-exam-paper">
+        <div class="gt-exam-hd"><span>실제 시험답안지 형식 모범답안 (개조식)</span><span>1.개요 → 2.이론 → 3.수치 → 4.결론</span></div>
+        <div class="gt-exam-sec">1. 개요</div>
+        <p class="gt-exam-p">기존 인버터(<b>GFL, Grid-Following</b>)는 계통 전압의 박자(위상)를 <b>PLL(위상동기루프)</b>로 훔쳐보며 전류만 밀어 넣는 &#x27;따라쟁이(전류원)&#x27;임. 계통이 튼튼할 때는 잘 따라가지만, 재생에너지가 많아져 계통이 약해지면($\text{SCR} &lt; 2$) 박자를 놓치고 떨어져 나감.</p>
+        <div class="gt-exam-sec">2. 송전계통 신재생 연계기준(이용규정) 배경 및 LVRT/HVRT 곡선 도식 ($0\%$, $150\,\text{ms}$ 명시)</div>
+        <ul class="gt-exam-ul"><li>송전계통 연계유지(LVRT/HVRT) 기준 (한전 송·배전용 전기설비 이용규정): 연계점 전압이$0\%$($0.0\,\text{pu}$)까지 급락해도 최소$150\,\text{ms}$($0.15\,\text{s}$) 동안 계통 분리 금지, 이후$1.5\sim 3.0\,\text{s}$내$80\sim 90\%$회복 곡선 상부에서 운전 유지.</li><li>고장 중 무효전류 주입(Fast Fault Current Injection): 불감대($\pm 10\%$) 초과 전압강하($\Delta V$) 발생 시 비례계수$K$($2 \le K \le 10$, 통상$K=2$)에 비례해 지상 무효전류 즉시 주입(응답시간$30\sim 60\,\text{ms}$이내):$$\Delta I_q = K \cdot \Delta V\;[\text{pu}]$$(예: 전압$50\%$강하 시$K=2 \implies$정격의$100\%$무효전류 주입으로 계통 전압 지지).</li><li>유효전력 회복 및 무효전력 성능: 고장 제거 후 전압 정상 복귀 시 <b>$1\,\text{초}$이내에 고장 전 유효전력의$90\%$이상</b> 회복; 정상 운전 시 연계점 역률 지상$0.95 \sim$진상$0.95$범위 연속 제어(부족 시 STATCOM 병설).</li><li>GFL vs GFM 핵심 차이: ① GFL = 전류원 모델 + PLL 위상추종 + 약계통($\text{SCR}&lt;2$) 불안정 + 블랙스타트 불가. ② GFM = 전압원 모델 + VSG(가상동기기)/Droop 내부 위상생성 + 극약계통($\text{SCR} \approx 1$) 안정 + 순간 관성응답·블랙스타트 가능.</li></ul>
+        <div class="gt-exam-sec">3. 정량 수치 검증 및 현장 설비 적용 (고장 중 무효전류 주입($\Delta I_q = K\Delta V$, $K \ge 2$) · 유효전력 회복($1\,\text{초}$ 내 $90\%$) · 무효전력 성능(역률 $0.95$))</div>
+        <ul class="gt-exam-ul">
+          <li><b>정량 수치 검증</b>: 송전계통 연계$100\,\text{MW}$풍력단지에서 인근$154\,\text{kV}$선로 고장으로 연계점 전압이$0.4\,\text{pu}$($\Delta V = 0.5\,\text{pu}$, 불감대$0.1\,\text{pu}$제외 시$0.5\,\text{pu}$)로 떨어졌다.$K = 2$적용 시 인버터는$50\,\text{ms}$이내에$\Delta I_q = 2\times 0.5 = 1.0\,\text{pu}$의 지상 무효전류를 쏟아 넣어 전압 붕괴를 방어하고,$150\,\text{ms}$뒤 차단기가 고장을 제거하면$1\,\text{초}$안에$90\,\text{MW}$이상으로 유효전력을 신속 복구함.</li>
+          <li><b>현장 설비 적용</b>: 전남·제주 등 신재생 밀집$154/345\,\text{kV}$변전소는 SCR 저하로 기존 GFL 인버터의 진동·연쇄탈락 위험이 커져, 한전은 변전소에 <b>STATCOM(전압원형 무효전력보상기)</b> 및 <b>동기조상기</b>를 설치하고 신규 ESS·풍력에 <b>GFM(그리드포밍)</b> 성능을 단계적 의무화하고 있음.</li>
+        </ul>
+        <div class="gt-exam-sec">4. 결론 및 현장 적용 제언</div>
+        <ul class="gt-exam-ul"><li><b>실무·계통 적용 핵심</b>: STATCOM 병용 및 약계통($\text{SCR}$저하) 안정화 실무 대책</li><li>140회 3-1(이용규정 연계기준)은 3개 소문항(무효전류·유효전력 회복·무효전력 성능)의 정량 수치($K\ge 2$,$1\,\text{초}/90\%$, 역률$0.95$)가 채점 핵심</li><li>STATCOM은 SVC 대비 저전압 시에도 정격전류($I$일정,$Q \propto V$)를 유지해 SVC($Q \propto V^2$)보다 고장 시 전압 지지력이 압도적</li></ul>
+      </div>
+      <div class="gt-subttl">필수 채점 키워드 체크</div>
       <div class="gt-kws"><span class="gt-kw">LVRT(0%, 150ms)</span><span class="gt-kw">ΔI_q = K·ΔV (K≥2)</span><span class="gt-kw">유효전력 회복(1초 내 90%)</span><span class="gt-kw">역률 0.95 진·지상</span><span class="gt-kw">GFL(전류원·PLL) vs GFM(전압원·VSG)</span><span class="gt-kw">STATCOM</span></div>
       <div class="gt-shn">주1: 140회 3-1(이용규정 연계기준)은 3개 소문항(무효전류·유효전력 회복·무효전력 성능)의 정량 수치($K\ge 2$, $1\,\text{초}/90\%$, 역률 $0.95$)가 채점 핵심</div><div class="gt-shn">주2: STATCOM은 SVC 대비 저전압 시에도 정격전류($I$ 일정, $Q \propto V$)를 유지해 SVC($Q \propto V^2$)보다 고장 시 전압 지지력이 압도적</div>
+    </div>
+  </details>
+</article><article class="gt-card" id="gt-T07-CB-Q2">
+  <div class="gt-meta">
+    <span class="gt-id">T07-CB-Q2</span>
+    <a class="gt-box-link" href="#qx-136-1-2">기출 136-1-2 ↓</a><a class="gt-box-link" href="#qx-138-3-6">기출 138-3-6 ↓</a>
+  </div>
+  <h4 class="gt-q">Q2. 신재생 발전기의 송전계통 연계기준 중 &#x27;순시전압변동 유지(LVRT/HVRT)&#x27; 곡선과 &#x27;유효전력 제어(주파수 상승 시 출력감발 · 증감발률 제한)&#x27; 원리는?</h4>
+  <div class="gt-intent">
+    <div class="gt-intent-lbl">출제 의도 (왜 물어보는가?)</div>
+    <p>136회 1-2(순시전압변동 유지), 138회 3-6(연계유지·무효·유효전력 제어) 기출입니다. LVRT 곡선뿐 아니라 <b>고전압 유지(HVRT, $1.2\,\text{pu}$ 이상 일정 시간 유지)</b>와 <b>고주파수 시 유효전력 자동감발(LFSM-O, $60.2\,\text{Hz}$ 초과 시 Droop $3\sim 5\%$로 출력 축소)</b>까지 같이 써주면 70점대 완성입니다.</p>
+  </div>
+  <details class="gt-sec" open>
+    <summary>1단계 · 원리 이해 및 생략 없는 유도</summary>
+    <div class="gt-body">
+      <div class="gt-subttl">핵심 물리 직관</div>
+      <p>옛날에는 계통 전압이나 주파수가 조금만 튀어도 태양광·풍력이 자기 보호한다고 제일 먼저 꺼져버렸습니다. 그런데 비중이 $30\sim 50\%$가 된 지금은 계통이 흔들릴 때 다 같이 꺼지면 대정전이 됩니다. 그래서 <b>전압이 뚝 떨어져도(LVRT) 확 올라가도(HVRT) 버티고</b>, <b>전기가 남아돌아 주파수가 $60.2\,\text{Hz}$ 위로 올라가면 스스로 출력을 줄여주는(유효전력 Droop 제어)</b> 것이 최신 연계기준의 핵심입니다.</p>
+      <div class="gt-subttl">단계별 수식 유도</div>
+      <ol class="gt-steps"><li>LVRT(저전압 계통연계 유지) 곡선: 연계점 잔류전압 $0.0\,\text{pu}$($0\%$)에서 <b>$150\,\text{ms}$</b> 유지 → 이후 직선 회복하여 $1.5\sim 3.0\,\text{s}$ 시점 $0.8\sim 0.9\,\text{pu}$ 이상 유지 시 분리 금지.</li><li>HVRT(고전압 계통연계 유지) 곡선: 대용량 부하 탈락·페란티 등으로 전압이 $1.1\sim 1.2\,\text{pu}$로 상승해도 규정 시간(예: $1.2\,\text{pu}$에서 $1\sim 2\,\text{초}$) 동안 분리 금지 + 진상 무효전류 흡수로 전압 억제.</li><li>유효전력 제어 3대 기능: ① <b>출력제한(Curtailment) 원격 추종</b>(전력거래소 지령 수신 시 신속 감발), ② <b>증감발률 제한(Ramp Rate Limit)</b>(구름·돌풍에 의한 급격한 출력 변동 완화, 통상 정격의 $10\%/\text{분}$ 이내), ③ <b>주파수-유효전력 제어(LFSM-O)</b>: 주파수가 불감대($60.2\,\text{Hz}$)를 초과하면 속도조정률 $R = 3\sim 5\%$ 기울기로 유효전력을 자동 감발: $$\Delta P = -\frac{1}{R}\frac{f - 60.2}{60} P_{\text{ref}}$$</li></ol>
+    </div>
+  </details>
+  <details class="gt-sec">
+    <summary>실전 수치 계산 &amp; 현장 설비 매칭</summary>
+    <div class="gt-body">
+      <div class="gt-subttl">실전 수치 시뮬레이션</div>
+      <p class="gt-calc">$100\,\text{MW}$ 풍력단지가 $R = 5\%$ 주파수-유효전력 제어를 적용 중일 때, 계통 주파수가 $60.5\,\text{Hz}$($60.2\,\text{Hz}$ 대비 $+0.3\,\text{Hz}$ 초과)로 상승하면 자동 감발량은 $\Delta P = -\frac{100}{5}\times\frac{0.3}{60}\times 100 = -10\,\text{MW}$가 되어 출력을 $90\,\text{MW}$로 스스로 낮춰 과주파수 사고를 진정시킨다.</p>
+      <div class="gt-subttl">현장 설비 매칭</div>
+      <p class="gt-plant">국내 제주 및 호남권 송전계통 연계 신재생 발전기($20\,\text{MW}$ 이상)는 한전 이용규정에 따라 LVRT/HVRT·무효전력·유효전력 제어 성능을 시험성적서와 PSCAD/PSS-E 모델로 사전 검증받아야 계통 병입이 허가됩니다.</p>
+    </div>
+  </details>
+  <details class="gt-sec">
+    <summary>2단계 · 실제 기술사 답안지 형식 모범답안 &amp; 작성법</summary>
+    <div class="gt-body">
+      <div class="gt-guide">
+        <div class="gt-guide-lbl">✍️ 답안 작성법 (채점관 공략 포인트)</div>
+        <div>① 문제 핵심 요구사항을 대제목(2·3번)에 그대로 배치하고, ② 필수 키워드(<b>LVRT(0%, 150ms) · HVRT(1.2pu), 증감발률 제한(Ramp Rate), LFSM-O(60.2Hz 초과 감발), Droop 3~5%</b>)를 괄호·밑줄로 강조하며, ③ 본론에는 반드시 <b>도식/비교표 + 수식 + 정량 수치</b> 3종 세트를 넣고, ④ 결론(4번)에는 현장 적용 및 차별화 포인트(주1·주2)를 2줄로 압축해 마무리함.</div>
+      </div>
+      <div class="gt-exam-paper">
+        <div class="gt-exam-hd"><span>실제 시험답안지 형식 모범답안 (개조식)</span><span>1.개요 → 2.이론 → 3.수치 → 4.결론</span></div>
+        <div class="gt-exam-sec">1. 개요</div>
+        <p class="gt-exam-p">옛날에는 계통 전압이나 주파수가 조금만 튀어도 태양광·풍력이 자기 보호한다고 제일 먼저 꺼져버렸음. 그런데 비중이$30\sim 50\%$가 된 지금은 계통이 흔들릴 때 다 같이 꺼지면 대정전이 됨.</p>
+        <div class="gt-exam-sec">2. 순시전압변동 계통연계 유지(LVRT + HVRT) 통합 곡선 도식 (시간-전압 수치 명시)</div>
+        <ul class="gt-exam-ul"><li>LVRT(저전압 계통연계 유지) 곡선: 연계점 잔류전압$0.0\,\text{pu}$($0\%$)에서 <b>$150\,\text{ms}$</b> 유지 → 이후 직선 회복하여$1.5\sim 3.0\,\text{s}$시점$0.8\sim 0.9\,\text{pu}$이상 유지 시 분리 금지.</li><li>HVRT(고전압 계통연계 유지) 곡선: 대용량 부하 탈락·페란티 등으로 전압이$1.1\sim 1.2\,\text{pu}$로 상승해도 규정 시간(예:$1.2\,\text{pu}$에서$1\sim 2\,\text{초}$) 동안 분리 금지 + 진상 무효전류 흡수로 전압 억제.</li><li>유효전력 제어 3대 기능: ① <b>출력제한(Curtailment) 원격 추종</b>(전력거래소 지령 수신 시 신속 감발), ② <b>증감발률 제한(Ramp Rate Limit)</b>(구름·돌풍에 의한 급격한 출력 변동 완화, 통상 정격의$10\%/\text{분}$이내), ③ <b>주파수-유효전력 제어(LFSM-O)</b>: 주파수가 불감대($60.2\,\text{Hz}$)를 초과하면 속도조정률$R = 3\sim 5\%$기울기로 유효전력을 자동 감발:$$\Delta P = -\frac{1}{R}\frac{f - 60.2}{60} P_{\text{ref}}$$</li></ul>
+        <div class="gt-exam-sec">3. 정량 수치 검증 및 현장 설비 적용 (고장 중 무효전류 주입($\Delta I_q = K\Delta V$) 및 유효전력 회복($1\,\text{초}$ 내 $90\%$))</div>
+        <ul class="gt-exam-ul">
+          <li><b>정량 수치 검증</b>: $100\,\text{MW}$풍력단지가$R = 5\%$주파수-유효전력 제어를 적용 중일 때, 계통 주파수가$60.5\,\text{Hz}$($60.2\,\text{Hz}$대비$+0.3\,\text{Hz}$초과)로 상승하면 자동 감발량은$\Delta P = -\frac{100}{5}\times\frac{0.3}{60}\times 100 = -10\,\text{MW}$가 되어 출력을$90\,\text{MW}$로 스스로 낮춰 과주파수 사고를 진정시킨다.</li>
+          <li><b>현장 설비 적용</b>: 국내 제주 및 호남권 송전계통 연계 신재생 발전기($20\,\text{MW}$이상)는 한전 이용규정에 따라 LVRT/HVRT·무효전력·유효전력 제어 성능을 시험성적서와 PSCAD/PSS-E 모델로 사전 검증받아야 계통 병입이 허가됨.</li>
+        </ul>
+        <div class="gt-exam-sec">4. 결론 및 현장 적용 제언</div>
+        <ul class="gt-exam-ul"><li><b>실무·계통 적용 핵심</b>: 계통 연계 실무 검증 절차 (동적모델 제출, RTDS/현장 성능시험)</li><li>LVRT와 HVRT를 하나의 그래프(위쪽$1.2\,\text{pu}$HVRT, 아래쪽$0.0\,\text{pu}$LVRT, 가운데 연속운전$0.9\sim 1.1\,\text{pu}$)로 그리면 한눈에 70점대</li><li>유효전력 제어에서 &#x27;주파수 상승 시 감발&#x27;은 쉽지만 &#x27;주파수 하락 시 증발&#x27;은 평소 출력을 일부 비워둬야(Headroom/ESS 병용) 가능함을 1줄 추가</li></ul>
+      </div>
+      <div class="gt-subttl">필수 채점 키워드 체크</div>
+      <div class="gt-kws"><span class="gt-kw">LVRT(0%, 150ms) · HVRT(1.2pu)</span><span class="gt-kw">증감발률 제한(Ramp Rate)</span><span class="gt-kw">LFSM-O(60.2Hz 초과 감발)</span><span class="gt-kw">Droop 3~5%</span><span class="gt-kw">PSCAD · PSS-E 모델 검증</span></div>
+      <div class="gt-shn">주1: LVRT와 HVRT를 하나의 그래프(위쪽 $1.2\,\text{pu}$ HVRT, 아래쪽 $0.0\,\text{pu}$ LVRT, 가운데 연속운전 $0.9\sim 1.1\,\text{pu}$)로 그리면 한눈에 70점대</div><div class="gt-shn">주2: 유효전력 제어에서 &#x27;주파수 상승 시 감발&#x27;은 쉽지만 &#x27;주파수 하락 시 증발&#x27;은 평소 출력을 일부 비워둬야(Headroom/ESS 병용) 가능함을 1줄 추가</div>
+    </div>
+  </details>
+</article><article class="gt-card" id="gt-T07-CB-Q3">
+  <div class="gt-meta">
+    <span class="gt-id">T07-CB-Q3</span>
+    <a class="gt-box-link" href="#qx-139-3-4">기출 139-3-4 ↓</a>
+  </div>
+  <h4 class="gt-q">Q3. STATCOM(정지형 동기조상기)의 동작 원리(전압원 인버터 $V_i$ vs 계통 $V_s$), $V\text{-}I$ 특성곡선, 그리고 기존 SVC 대비 5대 기술적 우위는?</h4>
+  <div class="gt-intent">
+    <div class="gt-intent-lbl">출제 의도 (왜 물어보는가?)</div>
+    <p>139회 3-4 단독 25점형 최신 기출입니다. STATCOM을 &#x27;회전부 없는 전자식 동기조상기(VSC 인버터)&#x27;로 정의하고, 인버터 출력전압($V_i$)과 계통전압($V_s$)의 크기 차만으로 지상/진상 무효전력을 고속 제어하는 벡터도와 <b>저전압 시 SVC($Q \propto V^2$) vs STATCOM($Q \propto V$) 출력 특성 곡선</b>을 정확히 그려야 만점입니다.</p>
+  </div>
+  <details class="gt-sec" open>
+    <summary>1단계 · 원리 이해 및 생략 없는 유도</summary>
+    <div class="gt-body">
+      <div class="gt-subttl">핵심 물리 직관</div>
+      <p>STATCOM은 직류 커패시터와 IGBT 인버터로 계통과 위상이 똑같은 교류전압($V_i$)을 만들어 연계 리액터($X$) 뒤에 붙여놓은 장치입니다. ① 인버터 전압을 계통보다 살짝 높이면($V_i &gt; V_s$) <b>콘덴서처럼 무효전력을 공급(진상)</b>해 전압을 올리고, ② 살짝 낮추면($V_i &lt; V_s$) <b>리액터처럼 무효전력을 흡수(지상)</b>해 전압을 내립니다.</p>
+      <div class="gt-subttl">단계별 수식 유도</div>
+      <ol class="gt-steps"><li>STATCOM 무효전력 제어 기본식 (연계변압기 리액턴스 $X$, 계통전압 $V_s$, 인버터 출력전압 $V_i$, 위상차 $\delta \approx 0$): $$I_q = \frac{V_i - V_s}{j X},\qquad Q = \frac{V_s (V_i - V_s)}{X}$$</li><li>운전 모드 2가지: ① <b>$V_i &gt; V_s$</b>: $Q &gt; 0$ (진상전류 공급 = 콘덴서 역할 → 계통 전압 상승), ② <b>$V_i &lt; V_s$</b>: $Q &lt; 0$ (지상전류 흡수 = 분로리액터 역할 → 계통 전압 억제).</li><li>STATCOM vs SVC 핵심 비교 5가지: ① <b>저전압 무효전력 지지력</b>: STATCOM은 정격전류 유지($Q \propto V$) vs SVC는 임피던스 고정($Q \propto V^2$로 급감) → 사고 시 전압붕괴 방어 압도적 우위! ② <b>응답속도</b>: STATCOM($2\sim 5\,\text{ms}$, IGBT) vs SVC($20\sim 40\,\text{ms}$, 사이리스터). ③ <b>설치면적</b>: 대형 L·C 뱅크가 없는 STATCOM이 약 $50\%$ 축소. ④ <b>고조파</b>: MMC 다레벨 적용으로 필터 최소화. ⑤ <b>확장성</b>: DC단에 배터리(BESS)를 붙이면 E-STATCOM(유효전력+관성 동시 공급)으로 진화!</li></ol>
+    </div>
+  </details>
+  <details class="gt-sec">
+    <summary>실전 수치 계산 &amp; 현장 설비 매칭</summary>
+    <div class="gt-body">
+      <div class="gt-subttl">실전 수치 시뮬레이션</div>
+      <p class="gt-calc">사고로 변전소 전압이 $0.5\,\text{pu}$로 반 토막 났을 때, 같은 $100\,\text{Mvar}$ 정격이라도 SVC는 $100\times 0.5^2 = 25\,\text{Mvar}$밖에 못 내지만, STATCOM은 $100\times 0.5 = 50\,\text{Mvar}$로 <b>정확히 2배</b>의 무효전력을 공급해 계통 전압을 훨씬 강하게 붙잡는다.</p>
+      <div class="gt-subttl">현장 설비 매칭</div>
+      <p class="gt-plant">국내 수도권 $345\,\text{kV}$ 변전소(신영주·신충주·미금 등)와 호남 신재생 밀집 변전소에 대용량 <b>MMC-STATCOM($\pm 100\sim \pm 400\,\text{Mvar}$)</b>이 핵심 전압안정화 설비로 운용 중입니다.</p>
+    </div>
+  </details>
+  <details class="gt-sec">
+    <summary>2단계 · 실제 기술사 답안지 형식 모범답안 &amp; 작성법</summary>
+    <div class="gt-body">
+      <div class="gt-guide">
+        <div class="gt-guide-lbl">✍️ 답안 작성법 (채점관 공략 포인트)</div>
+        <div>① 문제 핵심 요구사항을 대제목(2·3번)에 그대로 배치하고, ② 필수 키워드(<b>V_i &gt; V_s (진상공급) / V_i &lt; V_s (지상흡수), Q = V_s(V_i-V_s)/X, STATCOM(Q∝V) vs SVC(Q∝V²), MMC 다레벨 · 설치면적 50%</b>)를 괄호·밑줄로 강조하며, ③ 본론에는 반드시 <b>도식/비교표 + 수식 + 정량 수치</b> 3종 세트를 넣고, ④ 결론(4번)에는 현장 적용 및 차별화 포인트(주1·주2)를 2줄로 압축해 마무리함.</div>
+      </div>
+      <div class="gt-exam-paper">
+        <div class="gt-exam-hd"><span>실제 시험답안지 형식 모범답안 (개조식)</span><span>1.개요 → 2.이론 → 3.수치 → 4.결론</span></div>
+        <div class="gt-exam-sec">1. 개요</div>
+        <p class="gt-exam-p">STATCOM은 직류 커패시터와 IGBT 인버터로 계통과 위상이 똑같은 교류전압($V_i$)을 만들어 연계 리액터($X$) 뒤에 붙여놓은 장치임. ① 인버터 전압을 계통보다 살짝 높이면($V_i &gt; V_s$) <b>콘덴서처럼 무효전력을 공급(진상)</b>해 전압을 올리고, ② 살짝 낮추면($V_i &lt; V_s$) <b>리액터처럼 무효전력을 흡수(지상)</b>해 전압을 내림.</p>
+        <div class="gt-exam-sec">2. STATCOM 구성도 (DC 커패시터 – VSC/MMC 인버터 – 연계변압기) 및 등가회로·벡터도</div>
+        <ul class="gt-exam-ul"><li>STATCOM 무효전력 제어 기본식 (연계변압기 리액턴스$X$, 계통전압$V_s$, 인버터 출력전압$V_i$, 위상차$\delta \approx 0$):$$I_q = \frac{V_i - V_s}{j X},\qquad Q = \frac{V_s (V_i - V_s)}{X}$$</li><li>운전 모드 2가지: ① <b>$V_i &gt; V_s$</b>:$Q &gt; 0$(진상전류 공급 = 콘덴서 역할 → 계통 전압 상승), ② <b>$V_i &lt; V_s$</b>:$Q &lt; 0$(지상전류 흡수 = 분로리액터 역할 → 계통 전압 억제).</li><li>STATCOM vs SVC 핵심 비교 5가지: ① <b>저전압 무효전력 지지력</b>: STATCOM은 정격전류 유지($Q \propto V$) vs SVC는 임피던스 고정($Q \propto V^2$로 급감) → 사고 시 전압붕괴 방어 압도적 우위! ② <b>응답속도</b>: STATCOM($2\sim 5\,\text{ms}$, IGBT) vs SVC($20\sim 40\,\text{ms}$, 사이리스터). ③ <b>설치면적</b>: 대형 L·C 뱅크가 없는 STATCOM이 약$50\%$축소. ④ <b>고조파</b>: MMC 다레벨 적용으로 필터 최소화. ⑤ <b>확장성</b>: DC단에 배터리(BESS)를 붙이면 E-STATCOM(유효전력+관성 동시 공급)으로 진화!</li></ul>
+        <div class="gt-exam-sec">3. 정량 수치 검증 및 현장 설비 적용 (무효전력 제어 수식($Q = \frac{V_s(V_i - V_s)}{X}$) 및 진상($V_i&gt;V_s$)/지상($V_i&lt;V_s$) 동작 원리)</div>
+        <ul class="gt-exam-ul">
+          <li><b>정량 수치 검증</b>: 사고로 변전소 전압이$0.5\,\text{pu}$로 반 토막 났을 때, 같은$100\,\text{Mvar}$정격이라도 SVC는$100\times 0.5^2 = 25\,\text{Mvar}$밖에 못 내지만, STATCOM은$100\times 0.5 = 50\,\text{Mvar}$로 <b>정확히 2배</b>의 무효전력을 공급해 계통 전압을 훨씬 강하게 붙잡는다.</li>
+          <li><b>현장 설비 적용</b>: 국내 수도권$345\,\text{kV}$변전소(신영주·신충주·미금 등)와 호남 신재생 밀집 변전소에 대용량 <b>MMC-STATCOM($\pm 100\sim \pm 400\,\text{Mvar}$)</b>이 핵심 전압안정화 설비로 운용 중임.</li>
+        </ul>
+        <div class="gt-exam-sec">4. 결론 및 현장 적용 제언</div>
+        <ul class="gt-exam-ul"><li><b>실무·계통 적용 핵심</b>: 국내 적용 현황 및 E-STATCOM(BESS 결합 관성지원) 발전 방향</li><li>139회 3-4의 킬러 그림은 <b>STATCOM(수직 직선$I$일정) vs SVC(원점 통과 기울기 직선)</b>의$V\text{-}I$특성곡선 비교 도식!</li><li>최신 트렌드로 DC 링크에 슈퍼커패시터/BESS를 붙여 유효전력·관성까지 공급하는 <b>E-STATCOM</b>을 결론에 1줄 넣으면 73점</li></ul>
+      </div>
+      <div class="gt-subttl">필수 채점 키워드 체크</div>
+      <div class="gt-kws"><span class="gt-kw">V_i &gt; V_s (진상공급) / V_i &lt; V_s (지상흡수)</span><span class="gt-kw">Q = V_s(V_i-V_s)/X</span><span class="gt-kw">STATCOM(Q∝V) vs SVC(Q∝V²)</span><span class="gt-kw">MMC 다레벨 · 설치면적 50%</span><span class="gt-kw">E-STATCOM(관성지원)</span></div>
+      <div class="gt-shn">주1: 139회 3-4의 킬러 그림은 <b>STATCOM(수직 직선 $I$ 일정) vs SVC(원점 통과 기울기 직선)</b>의 $V\text{-}I$ 특성곡선 비교 도식!</div><div class="gt-shn">주2: 최신 트렌드로 DC 링크에 슈퍼커패시터/BESS를 붙여 유효전력·관성까지 공급하는 <b>E-STATCOM</b>을 결론에 1줄 넣으면 73점</div>
     </div>
   </details>
 </article>

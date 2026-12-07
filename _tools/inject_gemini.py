@@ -62,6 +62,15 @@ KATEX_HEAD_BLOCK = f"""{HEAD_START}
 .gem-train-wrap .gt-kws{{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}}
 .gem-train-wrap .gt-kw{{background:#3a2e22;color:#fffdf9;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}}
 .gem-train-wrap .gt-shn{{font-size:13.2px;color:#5a3a1b;background:#fdf5e6;border:1px dashed #d8b98a;border-radius:7px;padding:7px 10px;margin-top:6px;line-height:1.65}}
+.gem-train-wrap .gt-guide{{background:#eef5fc;border-left:4px solid #275d8a;border-radius:0 8px 8px 0;padding:10px 12px;margin:0 0 12px;font-size:13.8px;line-height:1.7;color:#1e354a}}
+.gem-train-wrap .gt-guide-lbl{{font-size:12px;font-weight:800;color:#275d8a;margin-bottom:4px}}
+.gem-train-wrap .gt-exam-paper{{background:#fffefb;border:1.5px solid #cbbda6;border-radius:10px;padding:13px 14px;margin:0 0 10px;box-shadow:inset 0 0 0 1px #f3ece0}}
+.gem-train-wrap .gt-exam-hd{{font-size:12px;font-weight:800;color:#7a4e1d;letter-spacing:.03em;border-bottom:2px solid #cbbda6;padding-bottom:5px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}}
+.gem-train-wrap .gt-exam-sec{{font-size:14.2px;font-weight:800;color:#1b1815;margin:10px 0 4px;padding-left:6px;border-left:3px solid #8a4b08}}
+.gem-train-wrap .gt-exam-sec:first-of-type{{margin-top:2px}}
+.gem-train-wrap .gt-exam-p{{margin:0 0 7px;font-size:14px;line-height:1.75;color:#2c241b;padding-left:9px}}
+.gem-train-wrap ul.gt-exam-ul{{margin:0 0 8px;padding-left:24px}}
+.gem-train-wrap ul.gt-exam-ul li{{margin:5px 0;font-size:13.9px;line-height:1.72;color:#2c241b}}
 .gem-train-wrap .katex-display{{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:5px 0;margin:6px 0!important;-webkit-overflow-scrolling:touch}}
 .gem-train-wrap .katex{{font-size:1.03em}}
 @media (max-width:640px){{
@@ -169,6 +178,7 @@ def render_core_block(core_id, items, data):
         )
         s1 = it.get("stage1_understanding", {})
         s2 = it.get("stage2_answer_blueprint", {})
+        ex = it.get("exam_model_answer", {})
 
         steps_li = "".join(f"<li>{fmt_text(st)}</li>" for st in s1.get("derivation_steps", []))
         skel_li = "".join(f"<li>{fmt_text(sk)}</li>" for sk in s2.get("hrdk_skeleton", []))
@@ -180,6 +190,39 @@ def render_core_block(core_id, items, data):
             f'<div class="gt-shn">{fmt_text(n)}</div>'
             for n in s2.get("sh_n_notes", [])
         )
+
+        if ex:
+            ex_body_li = "".join(f"<li>{fmt_text(bp)}</li>" for bp in ex.get("body_points", []))
+            ex_concl_li = "".join(f"<li>{fmt_text(cp)}</li>" for cp in ex.get("conclusion_points", []))
+            stage2_summary = "2단계 · 실제 기술사 답안지 형식 모범답안 &amp; 작성법"
+            stage2_inner = f"""
+      <div class="gt-guide">
+        <div class="gt-guide-lbl">✍️ 답안 작성법 (채점관 공략 포인트)</div>
+        <div>{fmt_text(ex.get("writing_guide", ""))}</div>
+      </div>
+      <div class="gt-exam-paper">
+        <div class="gt-exam-hd"><span>실제 시험답안지 형식 모범답안 (개조식)</span><span>1.개요 → 2.이론 → 3.수치 → 4.결론</span></div>
+        <div class="gt-exam-sec">1. 개요</div>
+        <p class="gt-exam-p">{fmt_text(ex.get("overview", ""))}</p>
+        <div class="gt-exam-sec">{fmt_text(ex.get("sec2_title", "2. 핵심 원리 및 수식"))}</div>
+        <ul class="gt-exam-ul">{ex_body_li}</ul>
+        <div class="gt-exam-sec">{fmt_text(ex.get("sec3_title", "3. 정량 수치 검증 및 현장 설비 적용"))}</div>
+        <ul class="gt-exam-ul">
+          <li><b>정량 수치 검증</b>: {fmt_text(ex.get("calc_line", ""))}</li>
+          <li><b>현장 설비 적용</b>: {fmt_text(ex.get("plant_line", ""))}</li>
+        </ul>
+        <div class="gt-exam-sec">{fmt_text(ex.get("sec4_title", "4. 결론 및 현장 적용 제언"))}</div>
+        <ul class="gt-exam-ul">{ex_concl_li}</ul>
+      </div>
+      <div class="gt-subttl">필수 채점 키워드 체크</div>
+      <div class="gt-kws">{kws_html}</div>
+      {notes_html}"""
+        else:
+            stage2_summary = "2단계 · 답안 서술 뼈대"
+            stage2_inner = f"""
+      <ol class="gt-skel">{skel_li}</ol>
+      <div class="gt-kws">{kws_html}</div>
+      {notes_html}"""
 
         card = f"""<article class="gt-card" id="gt-{item_id}">
   <div class="gt-meta">
@@ -210,11 +253,8 @@ def render_core_block(core_id, items, data):
     </div>
   </details>
   <details class="gt-sec">
-    <summary>2단계 · 22줄 답안 서술 뼈대</summary>
-    <div class="gt-body">
-      <ol class="gt-skel">{skel_li}</ol>
-      <div class="gt-kws">{kws_html}</div>
-      {notes_html}
+    <summary>{stage2_summary}</summary>
+    <div class="gt-body">{stage2_inner}
     </div>
   </details>
 </article>"""

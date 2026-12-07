@@ -816,6 +816,15 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
 .gem-train-wrap .gt-kws{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .gem-train-wrap .gt-kw{background:#3a2e22;color:#fffdf9;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
 .gem-train-wrap .gt-shn{font-size:13.2px;color:#5a3a1b;background:#fdf5e6;border:1px dashed #d8b98a;border-radius:7px;padding:7px 10px;margin-top:6px;line-height:1.65}
+.gem-train-wrap .gt-guide{background:#eef5fc;border-left:4px solid #275d8a;border-radius:0 8px 8px 0;padding:10px 12px;margin:0 0 12px;font-size:13.8px;line-height:1.7;color:#1e354a}
+.gem-train-wrap .gt-guide-lbl{font-size:12px;font-weight:800;color:#275d8a;margin-bottom:4px}
+.gem-train-wrap .gt-exam-paper{background:#fffefb;border:1.5px solid #cbbda6;border-radius:10px;padding:13px 14px;margin:0 0 10px;box-shadow:inset 0 0 0 1px #f3ece0}
+.gem-train-wrap .gt-exam-hd{font-size:12px;font-weight:800;color:#7a4e1d;letter-spacing:.03em;border-bottom:2px solid #cbbda6;padding-bottom:5px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.gem-train-wrap .gt-exam-sec{font-size:14.2px;font-weight:800;color:#1b1815;margin:10px 0 4px;padding-left:6px;border-left:3px solid #8a4b08}
+.gem-train-wrap .gt-exam-sec:first-of-type{margin-top:2px}
+.gem-train-wrap .gt-exam-p{margin:0 0 7px;font-size:14px;line-height:1.75;color:#2c241b;padding-left:9px}
+.gem-train-wrap ul.gt-exam-ul{margin:0 0 8px;padding-left:24px}
+.gem-train-wrap ul.gt-exam-ul li{margin:5px 0;font-size:13.9px;line-height:1.72;color:#2c241b}
 .gem-train-wrap .katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:5px 0;margin:6px 0!important;-webkit-overflow-scrolling:touch}
 .gem-train-wrap .katex{font-size:1.03em}
 @media (max-width:640px){
@@ -834,7 +843,7 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
 <div class="gem-train-wrap" data-core="c-steam">
   <div class="gt-head">
     <span class="gt-badge">Gemini ver. 서술훈련</span>
-    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (1문항 · 2026-12-06)</span>
+    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (1문항 · 2026-12-08)</span>
   </div>
   <article class="gt-card" id="gt-T12-CA-Q1">
   <div class="gt-meta">
@@ -865,9 +874,27 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
     </div>
   </details>
   <details class="gt-sec">
-    <summary>2단계 · 22줄 답안 서술 뼈대</summary>
+    <summary>2단계 · 실제 기술사 답안지 형식 모범답안 &amp; 작성법</summary>
     <div class="gt-body">
-      <ol class="gt-skel"><li>랭킨 사이클 $T\text{-}s$ 선도 및 열효율 공식($\eta_R = \frac{h_1-h_2}{h_1-h_3}$)</li><li>효율 향상 3대 사이클(과열·재열·재생) 계통도 및 효과 비교표</li><li>증기터빈 분류(충동 vs 반동 압력·속도 분포도) 및 화력발전기 정지방식(정상·비상·DSS·WSS)</li><li>석탄화력 환경설비 계통도 (SCR 탈질 → EP 집진 → FGD 탈황 배치 순서 및 원리)</li></ol>
+      <div class="gt-guide">
+        <div class="gt-guide-lbl">✍️ 답안 작성법 (채점관 공략 포인트)</div>
+        <div>① 문제 핵심 요구사항을 대제목(2·3번)에 그대로 배치하고, ② 필수 키워드(<b>랭킨 사이클 T-s 선도, 과열 · 재열(습분방지) · 재생(복수기 손실감소), 충동 vs 반동 터빈, SCR → EP → FGD 배치 순서</b>)를 괄호·밑줄로 강조하며, ③ 본론에는 반드시 <b>도식/비교표 + 수식 + 정량 수치</b> 3종 세트를 넣고, ④ 결론(4번)에는 현장 적용 및 차별화 포인트(주1·주2)를 2줄로 압축해 마무리함.</div>
+      </div>
+      <div class="gt-exam-paper">
+        <div class="gt-exam-hd"><span>실제 시험답안지 형식 모범답안 (개조식)</span><span>1.개요 → 2.이론 → 3.수치 → 4.결론</span></div>
+        <div class="gt-exam-sec">1. 개요</div>
+        <p class="gt-exam-p">랭킨 사이클은 물을 끓여 고압 증기로 터빈을 돌리고 식혀서 다시 돌리는 순환임. 효율을 올리려면 <b>평균 흡열온도($T_H$)는 높이고, 복수기로 버리는 열(방열손실)은 줄여야</b> 함.</p>
+        <div class="gt-exam-sec">2. 랭킨 사이클 $T\text{-}s$ 선도 및 열효율 공식($\eta_R = \frac{h_1-h_2}{h_1-h_3}$)</div>
+        <ul class="gt-exam-ul"><li>랭킨 사이클 열효율 ($h_1$: 터빈 입구,$h_2$: 터빈 출구,$h_3$: 복수기 출구,$h_4$: 급수펌프 출구):$$\eta_R = \frac{(h_1 - h_2) - (h_4 - h_3)}{h_1 - h_4} \approx \frac{h_1 - h_2}{h_1 - h_3}$$</li><li>열효율 향상 3대 사이클: ① <b>과열(Superheat)</b>(초초임계압 USC:$600^\circ\text{C}$,$250\,\text{bar}$이상), ② <b>재열(Reheat)</b>(고압→재열기→중·저압터빈, 건도 향상으로 저압단 침식 방지), ③ <b>재생(Regenerative)</b>(터빈 추기 → 저압/고압 급수가열기 → 복수기 응축잠열 손실 대폭 저감).</li><li>충동터빈 vs 반동터빈: ① <b>충동(Impulse)</b>: 노즐에서만 압력 강하(속도 에너지 변환), 동익에서는 압력 일정(방향 전환 충격력). ② <b>반동(Reaction)</b>: 고정익과 동익 모두에서 압력 강하(반동력), 고효율·대용량 저압단 적용.</li><li>석탄화력 환경설비 계통 순서(보일러 출구→연돌): <b>SCR(선택적 촉매환원 탈질,$\text{NO}_x$제거,$350^\circ\text{C}$)</b> → 공기예열기(APH) → <b>EP(전기집진기, 미세먼지 제거)</b> → <b>FGD(배연탈황설비, 석회석 슬러리로$\text{SO}_x$제거)</b> → 연돌.</li><li>화력발전기 정지방식 4종: 정상정지(Normal), 긴급정지(Emergency, MFT/터빈트립), 일일기동정지(DSS), 주말정지(WSS).</li></ul>
+        <div class="gt-exam-sec">3. 정량 수치 검증 및 현장 설비 적용 (효율 향상 3대 사이클(과열·재열·재생) 계통도 및 효과 비교표)</div>
+        <ul class="gt-exam-ul">
+          <li><b>정량 수치 검증</b>: $1{,}000\,\text{MW}$초초임계압(USC) 석탄화력 발전소에서 아임계압($538^\circ\text{C}$,$169\,\text{bar}$, 효율$\approx 39\%$) 대비 증기조건을$600^\circ\text{C}$,$250\,\text{bar}$+ 1단 재열 + 8단 재생(급수가열기)으로 올리면 송전단 열효율이 약$43\sim 45\%$로 향상되어, 동일 발전량당 석탄 소비량과$\text{CO}_2$배출량을 약$10\%$이상 절감함.</li>
+          <li><b>현장 설비 적용</b>: 국내 표준 화력($500\,\text{MW}$·$1{,}000\,\text{MW}$급)은 <b>재열+재생 사이클</b>이 기본이며, 환경설비 중 SCR은 촉매 활성 온도($320\sim 400^\circ\text{C}$) 때문에 반드시 절탄기(Economizer) 직후·공기예열기 전단에 배치하고, FGD는 저온 습식이라 맨 끝 연돌 직전에 배치함.</li>
+        </ul>
+        <div class="gt-exam-sec">4. 결론 및 현장 적용 제언</div>
+        <ul class="gt-exam-ul"><li><b>실무·계통 적용 핵심</b>: 석탄화력 환경설비 계통도 (SCR 탈질 → EP 집진 → FGD 탈황 배치 순서 및 원리)</li><li>석탄화력 환경설비(139회 2-5)는 <b>SCR(고온 탈질) → APH → EP(집진) → FGD(저온 탈황)</b>의 온도 순서도를 그리면 채점관 즉각 가점</li><li>기력발전 최대 열손실은 보일러 배기가스가 아니라 <b>복수기 냉각수 방열손실(약$45\sim 50\%$)</b>임을 명시</li></ul>
+      </div>
+      <div class="gt-subttl">필수 채점 키워드 체크</div>
       <div class="gt-kws"><span class="gt-kw">랭킨 사이클 T-s 선도</span><span class="gt-kw">과열 · 재열(습분방지) · 재생(복수기 손실감소)</span><span class="gt-kw">충동 vs 반동 터빈</span><span class="gt-kw">SCR → EP → FGD 배치 순서</span><span class="gt-kw">DSS · WSS</span></div>
       <div class="gt-shn">주1: 석탄화력 환경설비(139회 2-5)는 <b>SCR(고온 탈질) → APH → EP(집진) → FGD(저온 탈황)</b>의 온도 순서도를 그리면 채점관 즉각 가점</div><div class="gt-shn">주2: 기력발전 최대 열손실은 보일러 배기가스가 아니라 <b>복수기 냉각수 방열손실(약 $45\sim 50\%$)</b>임을 명시</div>
     </div>
@@ -880,7 +907,7 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
 <div class="gem-train-wrap" data-core="c-gt">
   <div class="gt-head">
     <span class="gt-badge">Gemini ver. 서술훈련</span>
-    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (1문항 · 2026-12-06)</span>
+    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (1문항 · 2026-12-08)</span>
   </div>
   <article class="gt-card" id="gt-T12-CB-Q1">
   <div class="gt-meta">
@@ -911,9 +938,27 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
     </div>
   </details>
   <details class="gt-sec">
-    <summary>2단계 · 22줄 답안 서술 뼈대</summary>
+    <summary>2단계 · 실제 기술사 답안지 형식 모범답안 &amp; 작성법</summary>
     <div class="gt-body">
-      <ol class="gt-skel"><li>복합발전(CCPP) 계통도 (공기압축기–연소기–GT–HRSG–ST–복수기) 및 $T\text{-}s$ 선도</li><li>브레이턴 효율식 및 복합발전 합성효율식($\eta_{\text{CC}} = \eta_g + (1-\eta_g)\eta_h\eta_s$) 증명</li><li>가스터빈 효율 향상 기술(고TIT·냉각익·압력비) 및 HRSG 3압식(Pinch Point 저감) 원리</li><li>LNG 복합발전의 계통 역할 (첨두·중간부하, 재생에너지 유연성 전원, 수소혼소 발전 전망)</li></ol>
+      <div class="gt-guide">
+        <div class="gt-guide-lbl">✍️ 답안 작성법 (채점관 공략 포인트)</div>
+        <div>① 문제 핵심 요구사항을 대제목(2·3번)에 그대로 배치하고, ② 필수 키워드(<b>브레이턴 + 랭킨, 합성효율 η_g + (1-η_g)η_h η_s, HRSG 3압식 · Pinch Point, TIT 1,600℃ (H/J-Class)</b>)를 괄호·밑줄로 강조하며, ③ 본론에는 반드시 <b>도식/비교표 + 수식 + 정량 수치</b> 3종 세트를 넣고, ④ 결론(4번)에는 현장 적용 및 차별화 포인트(주1·주2)를 2줄로 압축해 마무리함.</div>
+      </div>
+      <div class="gt-exam-paper">
+        <div class="gt-exam-hd"><span>실제 시험답안지 형식 모범답안 (개조식)</span><span>1.개요 → 2.이론 → 3.수치 → 4.결론</span></div>
+        <div class="gt-exam-sec">1. 개요</div>
+        <p class="gt-exam-p">가스터빈(GT)은$1{,}500\sim 1{,}600^\circ\text{C}$의 초고온 불꽃으로 터빈을 돌리지만, 빠져나오는 배기가스도 아직$600^\circ\text{C}$나 되어 열을 엄청나게 버림. 이 뜨거운 배기가스로 물을 끓이는 보일러(<b>HRSG</b>)를 붙여서 증기터빈(ST)을 한 번 더 돌리는 것이 <b>복합발전</b>임.</p>
+        <div class="gt-exam-sec">2. 복합발전(CCPP) 계통도 (공기압축기–연소기–GT–HRSG–ST–복수기) 및 $T\text{-}s$ 선도</div>
+        <ul class="gt-exam-ul"><li>브레이턴(Brayton) 사이클 이론 열효율 (압력비$r_p = P_2/P_1$, 비열비$\kappa = 1.4$):$$\eta_B = 1 - \frac{1}{r_p^{(\kappa-1)/\kappa}}$$(압력비 및 터빈입구온도 TIT 상승 시 효율 급증, 최신 H/J-Class GT는$\text{TIT} \approx 1{,}600^\circ\text{C}$).</li><li>복합발전(CCPP) 합성 열효율 공식 (GT 효율$\eta_g$, ST 효율$\eta_s$, HRSG 회수효율$\eta_h$):$$\eta_{\text{CC}} = \eta_g + (1 - \eta_g)\cdot \eta_h \cdot \eta_s$$</li><li>HRSG 다압식(3압 재열식: 고압 HP·중압 IP·저압 LP) 채택 이유: 배기가스 온도와 물/증기 비등 온도 사이의 온도차(Pinch Point)를 최소화해 엑서지 손실을 줄이고 열회수율을 극대화.</li><li>LNG 복합발전 계통 운용 장점: ① 기동시간 짧음(GT 15~30분, 전체 1~2시간) 및 높은 증감발률(재생에너지 간헐성 백업 최적), ② 고효율($60\sim 64\%$)·저탄소(석탄 대비$\text{CO}_2$약 절반,$\text{SO}_x$/미세먼지 거의 없음), ③ 도심 인근 건설 가능(송전손실 저감) + 열병합(CHP) 겸용.</li></ul>
+        <div class="gt-exam-sec">3. 정량 수치 검증 및 현장 설비 적용 (브레이턴 효율식 및 복합발전 합성효율식($\eta_{\text{CC}} = \eta_g + (1-\eta_g)\eta_h\eta_s$) 증명)</div>
+        <ul class="gt-exam-ul">
+          <li><b>정량 수치 검증</b>: 최신 H-Class 가스터빈($\eta_g = 42\%$), HRSG 회수효율$\eta_h = 85\%$, 증기터빈 효율$\eta_s = 38\%$인 LNG 복합발전소의 합성 열효율은:$$\eta_{\text{CC}} = 0.42 + (1 - 0.42)\times 0.85\times 0.38 = 0.42 + 0.187 = 0.607\;(60.7\%)$$기력 단독($43\%$)이나 가스터빈 단독($42\%$)을 압도하는 효율이다!</li>
+          <li><b>현장 설비 적용</b>: 국내 복합화력(예: 일산·분당·인천·김포 등 수도권 LNG 복합)은$1:1$일축형 또는$2:1$다축형(GT 2대 + HRSG 2대 + ST 1대)으로 구성되며, 향후 무탄소 전환을 위해 <b>수소 혼소($30\sim 50\%$)·전소 가스터빈</b>으로 개조하는 것이 핵심 실무 트렌드임.</li>
+        </ul>
+        <div class="gt-exam-sec">4. 결론 및 현장 적용 제언</div>
+        <ul class="gt-exam-ul"><li><b>실무·계통 적용 핵심</b>: LNG 복합발전의 계통 역할 (첨두·중간부하, 재생에너지 유연성 전원, 수소혼소 발전 전망)</li><li>복합발전 효율식에서$(1-\eta_g)$가 GT에서 버려진 폐열 비율임을 정확히 짚어주면 수식이 절대 안 잊힘</li><li>가스터빈은 여름철 외기온도가 높으면 공기 밀도가 낮아져 출력이 떨어지므로 입구공기냉각(Fogging/Chiller)을 적용함을 1줄 추가</li></ul>
+      </div>
+      <div class="gt-subttl">필수 채점 키워드 체크</div>
       <div class="gt-kws"><span class="gt-kw">브레이턴 + 랭킨</span><span class="gt-kw">합성효율 η_g + (1-η_g)η_h η_s</span><span class="gt-kw">HRSG 3압식 · Pinch Point</span><span class="gt-kw">TIT 1,600℃ (H/J-Class)</span><span class="gt-kw">유연성 전원 · 수소혼소</span></div>
       <div class="gt-shn">주1: 복합발전 효율식에서 $(1-\eta_g)$가 GT에서 버려진 폐열 비율임을 정확히 짚어주면 수식이 절대 안 잊힘</div><div class="gt-shn">주2: 가스터빈은 여름철 외기온도가 높으면 공기 밀도가 낮아져 출력이 떨어지므로 입구공기냉각(Fogging/Chiller)을 적용함을 1줄 추가</div>
     </div>
@@ -926,7 +971,7 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
 <div class="gem-train-wrap" data-core="c-nuc">
   <div class="gt-head">
     <span class="gt-badge">Gemini ver. 서술훈련</span>
-    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (1문항 · 2026-12-06)</span>
+    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (1문항 · 2026-12-08)</span>
   </div>
   <article class="gt-card" id="gt-T12-CC-Q1">
   <div class="gt-meta">
@@ -957,9 +1002,27 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
     </div>
   </details>
   <details class="gt-sec">
-    <summary>2단계 · 22줄 답안 서술 뼈대</summary>
+    <summary>2단계 · 실제 기술사 답안지 형식 모범답안 &amp; 작성법</summary>
     <div class="gt-body">
-      <ol class="gt-skel"><li>PWR vs BWR 계통도 및 6항목 비교표 (루프·압력·SG·터빈방사능·제어봉·국내현황)</li><li>감속재·냉각재 구비조건 및 노형별 매칭</li><li>SMR(소형모듈원전)의 일체형 구조·피동안전성·계통 활용(재생에너지 보완·데이터센터)</li><li>고속증식로(전환비 $\text{CR} &gt; 1$, 액체 Na 냉각재) 및 원전 해체 4단계(즉시 vs 지연해체)</li></ol>
+      <div class="gt-guide">
+        <div class="gt-guide-lbl">✍️ 답안 작성법 (채점관 공략 포인트)</div>
+        <div>① 문제 핵심 요구사항을 대제목(2·3번)에 그대로 배치하고, ② 필수 키워드(<b>PWR(2루프·SG) vs BWR(1루프), SMR 일체형(LOCA 배제) · 피동안전, 감속재(저원자량·저흡수), 고속증식로 CR &gt; 1 (Na 냉각)</b>)를 괄호·밑줄로 강조하며, ③ 본론에는 반드시 <b>도식/비교표 + 수식 + 정량 수치</b> 3종 세트를 넣고, ④ 결론(4번)에는 현장 적용 및 차별화 포인트(주1·주2)를 2줄로 압축해 마무리함.</div>
+      </div>
+      <div class="gt-exam-paper">
+        <div class="gt-exam-hd"><span>실제 시험답안지 형식 모범답안 (개조식)</span><span>1.개요 → 2.이론 → 3.수치 → 4.결론</span></div>
+        <div class="gt-exam-sec">1. 개요</div>
+        <p class="gt-exam-p">① <b>PWR(가압경수로)</b>은 1차 냉각수가 고압($155\,\text{bar}$)이라 끓지 않고 증기발생기(SG)에서 2차 물을 끓여 터빈을 돌리므로 터빈에 방사능이 안 묻습니다(국내 표준). <b>BWR(비등경수로)</b>은 원자로 안에서 직접 물을 끓여 터빈을 돌려 구조는 간단하지만 터빈실 방사선 차폐가 필요함.</p>
+        <div class="gt-exam-sec">2. PWR vs BWR 계통도 및 6항목 비교표 (루프·압력·SG·터빈방사능·제어봉·국내현황)</div>
+        <ul class="gt-exam-ul"><li>PWR vs BWR 핵심 차이: PWR(2루프·가압기/SG 있음·$155\,\text{bar}$·터빈 비방사성·제어봉 상부삽입) vs BWR(1루프·SG 없음·$70\,\text{bar}$·터빈 방사성·제어봉 하부삽입).</li><li>감속재·냉각재 구비조건: ① <b>감속재</b>(고속중성자→열중성자 감속): 원자량 작을 것, 중성자 흡수단면적 작을 것, 산란단면적 클 것(경수·중수·흑연). ② <b>냉각재</b>: 열전달·비열 클 것, 중성자 흡수 작을 것, 부식성 없을 것(경수·중수·액체나트륨·헬륨).</li><li>SMR(소형모듈원전,$\le 300\,\text{MW}_e$) 4대 특징: ① 일체형 설계(대형 LOCA 원천 차단), ② 피동안전계통(Passive Safety, 무전원 자연대류 냉각), ③ 공장 제작·모듈화(공기 단축·초기투자비 절감), ④ 유연성(부하추종 운전·노후 석탄화력 부지 대체·수소생산/데이터센터 전용 전원).</li><li>고속증식로(FBR) &amp; 전환비($\text{CR}$): 감속재 없이 고속중성자를 이용해 비핵분열성$^{238}\text{U}$을 핵분열성$^{239}\text{Pu}$으로 변환, <b>전환비(증식비)$\text{CR} = \frac{\text{생성 핵분열물질}}{\text{소비 핵분열물질}} &gt; 1$</b> (냉각재: 액체나트륨 Na). 반감기 식:$N(t) = N_0 e^{-\lambda t}$,$T_{1/2} = \frac{\ln 2}{\lambda}$.</li><li>원전 해체 4단계(즉시해체 vs 지연해체): 영구정지 → 사용후핵연료 반출·안전관리 → 제염(오염제거) 및 해체·철거 → 방사성폐기물 처리 및 부지 복원.</li></ul>
+        <div class="gt-exam-sec">3. 정량 수치 검증 및 현장 설비 적용 (감속재·냉각재 구비조건 및 노형별 매칭)</div>
+        <ul class="gt-exam-ul">
+          <li><b>정량 수치 검증</b>: 국내 차세대 <b>i-SMR(혁신형 SMR)</b>은 1모듈당$170\,\text{MW}_e$(4모듈 구성 시$680\,\text{MW}_e$)로 설계되며, 대형 원전(APR1400,$1{,}400\,\text{MW}_e$)과 달리 1차 계통 대형 외부 배관이 없어 대형 LOCA 사고 확률을 극소화하고, 비상시 운전원 개입이나 외부 전원 없이 <b>72시간 이상 피동 냉각</b>을 유지함.</li>
+          <li><b>현장 설비 적용</b>: 한국은 대형 원전 <b>APR1400</b>(PWR,$345/765\,\text{kV}$연계)을 주력 기저전원으로 운용하면서, 고리 1호기 영구정지 이후 원전 해체 실증과 <b>i-SMR</b> 개발(노후 석탄화력 송전망 재활용 및 AI 데이터센터 무탄소 전원 공급)을 추진 중임.</li>
+        </ul>
+        <div class="gt-exam-sec">4. 결론 및 현장 적용 제언</div>
+        <ul class="gt-exam-ul"><li><b>실무·계통 적용 핵심</b>: 고속증식로(전환비$\text{CR} &gt; 1$, 액체 Na 냉각재) 및 원전 해체 4단계(즉시 vs 지연해체)</li><li>SMR 문제(137회 3-3)는 &#x27;일체형 → 대형배관 제거 → LOCA 원천배제&#x27;와 &#x27;무전원 피동안전(자연대류)&#x27; 2개 키워드가 채점 핵심</li><li>원전 해체 방식 중 즉시해체(DECON, 한국 고리 1호기 채택) vs 지연해체(SAFSTOR, 방사능 감쇠 대기) 비교표 필수</li></ul>
+      </div>
+      <div class="gt-subttl">필수 채점 키워드 체크</div>
       <div class="gt-kws"><span class="gt-kw">PWR(2루프·SG) vs BWR(1루프)</span><span class="gt-kw">SMR 일체형(LOCA 배제) · 피동안전</span><span class="gt-kw">감속재(저원자량·저흡수)</span><span class="gt-kw">고속증식로 CR &gt; 1 (Na 냉각)</span><span class="gt-kw">원전 해체(제염·철거·부지복원)</span></div>
       <div class="gt-shn">주1: SMR 문제(137회 3-3)는 &#x27;일체형 → 대형배관 제거 → LOCA 원천배제&#x27;와 &#x27;무전원 피동안전(자연대류)&#x27; 2개 키워드가 채점 핵심</div><div class="gt-shn">주2: 원전 해체 방식 중 즉시해체(DECON, 한국 고리 1호기 채택) vs 지연해체(SAFSTOR, 방사능 감쇠 대기) 비교표 필수</div>
     </div>
@@ -972,7 +1035,7 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
 <div class="gem-train-wrap" data-core="c-hydro">
   <div class="gt-head">
     <span class="gt-badge">Gemini ver. 서술훈련</span>
-    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (1문항 · 2026-12-06)</span>
+    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (1문항 · 2026-12-08)</span>
   </div>
   <article class="gt-card" id="gt-T12-CD-Q1">
   <div class="gt-meta">
@@ -1003,9 +1066,27 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
     </div>
   </details>
   <details class="gt-sec">
-    <summary>2단계 · 22줄 답안 서술 뼈대</summary>
+    <summary>2단계 · 실제 기술사 답안지 형식 모범답안 &amp; 작성법</summary>
     <div class="gt-body">
-      <ol class="gt-skel"><li>수차 비속도($N_s = N\frac{\sqrt{P}}{H^{5/4}}$) 수식 유도 및 수차별(펠톤·프란시스·카플란) 적용 범위 표</li><li>캐비테이션 발생 메커니즘, 토마 계수($\sigma = \frac{H_a - H_v - H_s}{H}$) 및 방지 대책</li><li>무구속속도·최대속도·무부하속도 정의 및 수차별 무구속속도 배수 비교</li><li>가변속 양수발전(DFIM) 구성도, 정속 vs 가변속 비교표 및 재생에너지 계통 유연성 기여</li></ol>
+      <div class="gt-guide">
+        <div class="gt-guide-lbl">✍️ 답안 작성법 (채점관 공략 포인트)</div>
+        <div>① 문제 핵심 요구사항을 대제목(2·3번)에 그대로 배치하고, ② 필수 키워드(<b>N_s = N√P / H^(5/4), 토마계수 σ = (H_a-H_v-H_s)/H, 무구속속도(카플란 최대), 가변속 양수(DFIM · 양수 중 AGC)</b>)를 괄호·밑줄로 강조하며, ③ 본론에는 반드시 <b>도식/비교표 + 수식 + 정량 수치</b> 3종 세트를 넣고, ④ 결론(4번)에는 현장 적용 및 차별화 포인트(주1·주2)를 2줄로 압축해 마무리함.</div>
+      </div>
+      <div class="gt-exam-paper">
+        <div class="gt-exam-hd"><span>실제 시험답안지 형식 모범답안 (개조식)</span><span>1.개요 → 2.이론 → 3.수치 → 4.결론</span></div>
+        <div class="gt-exam-sec">1. 개요</div>
+        <p class="gt-exam-p">① <b>비속도($N_s$)</b>는 서로 다른 크기의 수차를 &#x27;낙차$1\,\text{m}$에서 출력$1\,\text{kW}$를 내는 모형&#x27;으로 축소했을 때의 회전속도로, 낙차가 높고 물이 적으면$N_s$가 작은 <b>펠톤</b>, 중낙차는 <b>프란시스</b>, 저낙차·대유량은$N_s$가 큰 <b>카플란</b>을 고릅음. ② <b>가변속 양수</b>는 기존 정속 양수가 펌프(양수) 모드일 때 모터 속도가 고정되어 소비전력을 조절 못 하던 한계를 깨고, 회전자에 전력변환기(컨버터)를 붙여 <b>양수 중에도 회전속도를 바꿔$P$를 자유롭게 조절</b>하므로 낮에 태양광이 넘칠 때 정밀하게 잉여전력을 흡수하고 주파수 조정까지 수행함.</p>
+        <div class="gt-exam-sec">2. 수차 비속도($N_s = N\frac{\sqrt{P}}{H^{5/4}}$) 수식 유도 및 수차별(펠톤·프란시스·카플란) 적용 범위 표</div>
+        <ul class="gt-exam-ul"><li>토리첼리 유속식 및 수차 출력식:$v = \sqrt{2gH} \propto H^{1/2}$, 유량$Q = A v \propto D^2 H^{1/2}$, 출력$P = 9.8 Q H \eta \propto D^2 H^{3/2}$.</li><li>수차 비속도($N_s$) 유도: 원주속도$u = \frac{\pi D N}{60} \propto H^{1/2} \implies D \propto \frac{H^{1/2}}{N}$. 이를 출력식$P \propto D^2 H^{3/2}$에 대입:$$P \propto \left(\frac{H^{1/2}}{N}\right)^2 H^{3/2} = \frac{H^{5/2}}{N^2} \implies N_s = N\frac{\sqrt{P}}{H^{5/4}}$$</li><li>캐비테이션(공동현상) &amp; 토마(Thoma) 계수($\sigma$): 수차 출구 국부 압력이 물의 포화증기압($H_v$) 이하로 떨어져 기포 생성·붕괴 → 러너 침식·진동·효율 저하.$$\sigma = \frac{H_a - H_v - H_s}{H} &gt; \sigma_c\;(\text{임계 토마계수})$$대책: 흡출고($H_s$) 낮추기, 비속도 과대 선정 금지, 스테인리스 내식성 러너.</li><li>무구속속도(Runaway Speed): 수차 부하가$100\%$급차단되고 조속기까지 고장 났을 때 수차가 도달하는 최고 회전속도 (펠톤$1.8$배, 프란시스$1.8\sim 2.2$배, 카플란$2.5\sim 3.0$배) → 회전자 원심력 강도 설계 기준.</li><li>가변속 양수발전(DFIM 기반): 동기발전기 대신 <b>이중여자유도기(DFIM, 권선형 회전자 + 2차 사이클로/VSC 컨버터)</b> 채택 → 양수 모드에서도 회전속도$\pm 5\sim 10\%$가변 → ① 양수 중 입력전력 조절(AGC/주파수조정 가능), ② 부분부하·저낙차 효율 향상 및 캐비테이션 감소, ③ 회전관성+초고속 플라이휠 효과로 계통 안정도 기여.</li></ul>
+        <div class="gt-exam-sec">3. 정량 수치 검증 및 현장 설비 적용 (캐비테이션 발생 메커니즘, 토마 계수($\sigma = \frac{H_a - H_v - H_s}{H}$) 및 방지 대책)</div>
+        <ul class="gt-exam-ul">
+          <li><b>정량 수치 검증</b>: 유효낙차$H = 100\,\text{m}$, 회전수$N = 300\,\text{rpm}$, 출력$P = 10{,}000\,\text{kW}$인 수차의 비속도는$N_s = 300\times\frac{\sqrt{10{,}000}}{100^{5/4}} = 300\times\frac{100}{316.23} = 94.9\,[\text{m-kW}]$임. 비속도$50\sim 350$범위이므로 <b>프란시스 수차</b>가 최적 선정됨.</li>
+          <li><b>현장 설비 적용</b>: 국내 신규 건설 추진 중인 양수발전소(홍천·영동·포천 등)는 태양광·풍력 출력제약 완화 및 실시간 주파수 조정을 위해 기존 정속 양수 대신 <b>가변속 양수발전기(DFIM)</b> 도입을 확대하고 있음.</li>
+        </ul>
+        <div class="gt-exam-sec">4. 결론 및 현장 적용 제언</div>
+        <ul class="gt-exam-ul"><li><b>실무·계통 적용 핵심</b>: 가변속 양수발전(DFIM) 구성도, 정속 vs 가변속 비교표 및 재생에너지 계통 유연성 기여</li><li>비속도 유도에서$D \propto H^{1/2}/N$을$P \propto D^2 H^{3/2}$에 넣으면 2줄 만에$H^{5/4}$가 깔끔하게 유도됨</li><li>140회 2-6(가변속 양수)의 핵심 득점 문장은 &#x27;기존 정속 양수는 양수 시 전력 조절 불가 → 가변속은 양수 중에도 주파수 조정(AGC) 가능&#x27;</li></ul>
+      </div>
+      <div class="gt-subttl">필수 채점 키워드 체크</div>
       <div class="gt-kws"><span class="gt-kw">N_s = N√P / H^(5/4)</span><span class="gt-kw">토마계수 σ = (H_a-H_v-H_s)/H</span><span class="gt-kw">무구속속도(카플란 최대)</span><span class="gt-kw">가변속 양수(DFIM · 양수 중 AGC)</span><span class="gt-kw">수차(돌극·저속) vs 터빈발전기(원통·고속)</span></div>
       <div class="gt-shn">주1: 비속도 유도에서 $D \propto H^{1/2}/N$을 $P \propto D^2 H^{3/2}$에 넣으면 2줄 만에 $H^{5/4}$가 깔끔하게 유도됨</div><div class="gt-shn">주2: 140회 2-6(가변속 양수)의 핵심 득점 문장은 &#x27;기존 정속 양수는 양수 시 전력 조절 불가 → 가변속은 양수 중에도 주파수 조정(AGC) 가능&#x27;</div>
     </div>

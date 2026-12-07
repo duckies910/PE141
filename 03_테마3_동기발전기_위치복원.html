@@ -826,6 +826,15 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
 .gem-train-wrap .gt-kws{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .gem-train-wrap .gt-kw{background:#3a2e22;color:#fffdf9;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
 .gem-train-wrap .gt-shn{font-size:13.2px;color:#5a3a1b;background:#fdf5e6;border:1px dashed #d8b98a;border-radius:7px;padding:7px 10px;margin-top:6px;line-height:1.65}
+.gem-train-wrap .gt-guide{background:#eef5fc;border-left:4px solid #275d8a;border-radius:0 8px 8px 0;padding:10px 12px;margin:0 0 12px;font-size:13.8px;line-height:1.7;color:#1e354a}
+.gem-train-wrap .gt-guide-lbl{font-size:12px;font-weight:800;color:#275d8a;margin-bottom:4px}
+.gem-train-wrap .gt-exam-paper{background:#fffefb;border:1.5px solid #cbbda6;border-radius:10px;padding:13px 14px;margin:0 0 10px;box-shadow:inset 0 0 0 1px #f3ece0}
+.gem-train-wrap .gt-exam-hd{font-size:12px;font-weight:800;color:#7a4e1d;letter-spacing:.03em;border-bottom:2px solid #cbbda6;padding-bottom:5px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.gem-train-wrap .gt-exam-sec{font-size:14.2px;font-weight:800;color:#1b1815;margin:10px 0 4px;padding-left:6px;border-left:3px solid #8a4b08}
+.gem-train-wrap .gt-exam-sec:first-of-type{margin-top:2px}
+.gem-train-wrap .gt-exam-p{margin:0 0 7px;font-size:14px;line-height:1.75;color:#2c241b;padding-left:9px}
+.gem-train-wrap ul.gt-exam-ul{margin:0 0 8px;padding-left:24px}
+.gem-train-wrap ul.gt-exam-ul li{margin:5px 0;font-size:13.9px;line-height:1.72;color:#2c241b}
 .gem-train-wrap .katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:5px 0;margin:6px 0!important;-webkit-overflow-scrolling:touch}
 .gem-train-wrap .katex{font-size:1.03em}
 @media (max-width:640px){
@@ -864,7 +873,7 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
 <div class="gem-train-wrap" data-core="c-syngen">
   <div class="gt-head">
     <span class="gt-badge">Gemini ver. 서술훈련</span>
-    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (2문항 · 2026-12-06)</span>
+    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (2문항 · 2026-12-08)</span>
   </div>
   <article class="gt-card" id="gt-T03-C07-Q1">
   <div class="gt-meta">
@@ -895,9 +904,27 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
     </div>
   </details>
   <details class="gt-sec">
-    <summary>2단계 · 22줄 답안 서술 뼈대</summary>
+    <summary>2단계 · 실제 기술사 답안지 형식 모범답안 &amp; 작성법</summary>
     <div class="gt-body">
-      <ol class="gt-skel"><li>단락비($K_s$) 정의 및 동기임피던스($X_s$)·공극과의 물리적 관계</li><li>단락비 대·소(철기계 vs 동기계) 특성 비교표 (크기·전압변동률·안정도·단락전류·충전용량)</li><li>돌극기 벡터도 및 출력식($\sin\delta + \sin 2\delta$) 유도 + 일정 $P$ 운전 시 계자 변화</li><li>실무 적용 (대용량 터빈발전기 저단락비 채택 이유와 AVR·PSS 보강 대책)</li></ol>
+      <div class="gt-guide">
+        <div class="gt-guide-lbl">✍️ 답안 작성법 (채점관 공략 포인트)</div>
+        <div>① 문제 핵심 요구사항을 대제목(2·3번)에 그대로 배치하고, ② 필수 키워드(<b>K_s = 1/X_s, 전기자반작용, 철기계 vs 동기계, 릴럭턴스 토크(sin 2δ)</b>)를 괄호·밑줄로 강조하며, ③ 본론에는 반드시 <b>도식/비교표 + 수식 + 정량 수치</b> 3종 세트를 넣고, ④ 결론(4번)에는 현장 적용 및 차별화 포인트(주1·주2)를 2줄로 압축해 마무리함.</div>
+      </div>
+      <div class="gt-exam-paper">
+        <div class="gt-exam-hd"><span>실제 시험답안지 형식 모범답안 (개조식)</span><span>1.개요 → 2.이론 → 3.수치 → 4.결론</span></div>
+        <div class="gt-exam-sec">1. 개요</div>
+        <p class="gt-exam-p">단락비$K_s$는 쉽게 말해 발전기의 <b>체력(단단함)</b>임. 공극(Air-gap)을 넓게 만들면 자기저항이 커져 전기자반작용(부하 전류가 계자 자속을 방해하는 힘)이 약해지고$X_s$가 작아집니다($K_s = 1/X_s$증가).</p>
+        <div class="gt-exam-sec">2. 단락비($K_s$) 정의 및 동기임피던스($X_s$)·공극과의 물리적 관계</div>
+        <ul class="gt-exam-ul"><li>단락비 정의 및 동기임피던스와의 관계:$$K_s = \frac{I_s}{I_n} = \frac{1}{X_{s,\text{pu}}} = \frac{100}{\%X_s}$$</li><li>비돌극기(원통형 터빈발전기,$X_d = X_q = X_s$) 유효전력 출력식:$$P = \frac{E V}{X_s}\sin\delta$$</li><li>돌극기(수차발전기,$X_d &gt; X_q$) 내부기전력 및 출력식 유도 ($I_d = \frac{E - V\cos\delta}{X_d}$,$I_q = \frac{V\sin\delta}{X_q}$):$$P = V(I_q\cos\delta + I_d\sin\delta) = \underbrace{\frac{EV}{X_d}\sin\delta}_{\text{동기(여자) 출력}} + \underbrace{\frac{V^2}{2}\left(\frac{1}{X_q} - \frac{1}{X_d}\right)\sin 2\delta}_{\text{릴럭턴스 출력}}$$</li><li>일정 유효전력($P = \text{const}$) 운전 시 계자전류 변화:$P = \frac{EV}{X_s}\sin\delta = \text{const}$이므로 계자전류를 늘려$E$를 키우면$E\sin\delta$는 일정 유지되면서$\delta$가 감소하고, 지상 무효전력($Q &gt; 0$) 공급 증가(V곡선 우측 이동).</li></ul>
+        <div class="gt-exam-sec">3. 정량 수치 검증 및 현장 설비 적용 (단락비 대·소(철기계 vs 동기계) 특성 비교표 (크기·전압변동률·안정도·단락전류·충전용량))</div>
+        <ul class="gt-exam-ul">
+          <li><b>정량 수치 검증</b>: $100\,\text{MVA}$터빈발전기 2종 비교: ①$K_s = 0.5$($X_s = 2.0\,\text{pu}$) 기계는 최대출력$P_{\max} = E V / 2.0$로 안정도 여유가 작고 전압변동률이 크지만, 3상 단락전류는 정격의$0.5$배(정상상태)로 작고 발전기가 소형·경량임. ②$K_s = 1.0$($X_s = 1.0\,\text{pu}$) 수차발전기는$P_{\max}$가$2$배 커서 안정도와 충전용량이 우수하지만 덩치·철손·단락전류가 커진다. 돌극기($X_d=1.0$,$X_q=0.6$,$E=1.2$,$V=1.0$,$\delta=30^\circ$)는 동기출력$1.2\times 0.5 = 0.60\,\text{pu}$에 릴럭턴스 출력$\frac{1}{2}(\frac{1}{0.6}-1)\sin 60^\circ = 0.289\,\text{pu}$가 더해져 총$0.889\,\text{pu}$를 낸다.</li>
+          <li><b>현장 설비 적용</b>: 발전소 대형$345\,\text{kV}$연계 화력·원자력 원통형 터빈발전기는 고속($3{,}600\,\text{rpm}$) 원심력 제한 때문에 공극을 크게 키우기 어렵고 경제성을 고려해$K_s \approx 0.45\sim 0.6$으로 설계하며, 부족한 안정도는 고속 AVR(PSS 포함)로 보강함. 반면 저속 수차발전기는 돌극형으로$K_s \approx 0.9\sim 1.2$로 설계함.</li>
+        </ul>
+        <div class="gt-exam-sec">4. 결론 및 현장 적용 제언</div>
+        <ul class="gt-exam-ul"><li><b>실무·계통 적용 핵심</b>: 실무 적용 (대용량 터빈발전기 저단락비 채택 이유와 AVR·PSS 보강 대책)</li><li>돌극기 최대출력각은$\sin 2\delta$항 때문에$90^\circ$보다 작은$65^\circ\sim 75^\circ$부근에서 발생</li><li>현대 대용량 터빈발전기는 단락비를 낮춰(저단락비) 제작비를 줄이고, 대신 고속 여자제어(AVR+PSS)로 안정도를 확보</li></ul>
+      </div>
+      <div class="gt-subttl">필수 채점 키워드 체크</div>
       <div class="gt-kws"><span class="gt-kw">K_s = 1/X_s</span><span class="gt-kw">전기자반작용</span><span class="gt-kw">철기계 vs 동기계</span><span class="gt-kw">릴럭턴스 토크(sin 2δ)</span><span class="gt-kw">고속 AVR · PSS</span></div>
       <div class="gt-shn">주1: 돌극기 최대출력각은 $\sin 2\delta$ 항 때문에 $90^\circ$보다 작은 $65^\circ\sim 75^\circ$ 부근에서 발생</div><div class="gt-shn">주2: 현대 대용량 터빈발전기는 단락비를 낮춰(저단락비) 제작비를 줄이고, 대신 고속 여자제어(AVR+PSS)로 안정도를 확보</div>
     </div>
@@ -931,9 +958,27 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
     </div>
   </details>
   <details class="gt-sec">
-    <summary>2단계 · 22줄 답안 서술 뼈대</summary>
+    <summary>2단계 · 실제 기술사 답안지 형식 모범답안 &amp; 작성법</summary>
     <div class="gt-body">
-      <ol class="gt-skel"><li>동기발전기 계통 병입 4대 조건 및 조정 설비(AVR·조속기)</li><li>조건 불일치 시 현상 비교 (크기 차→무효 횡류, 위상 차→유효 횡류·동기화력, 주파수 차→맥동, 상순 불일치→단락)</li><li>크기 차 vs 위상 차 벡터도 및 동기검정 램프(3등 소등법·회전법) 결선도</li><li>현장 실무 적용 (자동동기장치 ASS, 25번 계전기 정정 기준 및 역위상 오투입 방지)</li></ol>
+      <div class="gt-guide">
+        <div class="gt-guide-lbl">✍️ 답안 작성법 (채점관 공략 포인트)</div>
+        <div>① 문제 핵심 요구사항을 대제목(2·3번)에 그대로 배치하고, ② 필수 키워드(<b>병입 4대 조건, 크기 차→무효 횡류, 위상 차→유효 횡류(동기화력), 동기검정 램프(소등법·회전법)</b>)를 괄호·밑줄로 강조하며, ③ 본론에는 반드시 <b>도식/비교표 + 수식 + 정량 수치</b> 3종 세트를 넣고, ④ 결론(4번)에는 현장 적용 및 차별화 포인트(주1·주2)를 2줄로 압축해 마무리함.</div>
+      </div>
+      <div class="gt-exam-paper">
+        <div class="gt-exam-hd"><span>실제 시험답안지 형식 모범답안 (개조식)</span><span>1.개요 → 2.이론 → 3.수치 → 4.결론</span></div>
+        <div class="gt-exam-sec">1. 개요</div>
+        <p class="gt-exam-p">이미 회전 중인 거대한 계통(무한대 모선)에 발전기 스위치를 닫는 것은 달리는 기차에 옆 열차를 연결하는 것과 같음. <b>전압 크기</b>만 다르면 두 기전력 차($\Delta E$)가 리액턴스($jX_s$)를 통과하면서 위상이$90^\circ$뒤진 <b>무효 순환전류</b>가 흘러 전압을 스스로 맞추려 들고, <b>위상(각도)</b>이 다르면 전압 차가 전류와 동상인 <b>유효 순환전류(동기화력)</b>를 만들어 축을 강하게 비틀며 강제로 위상을 끌어당깁음.</p>
+        <div class="gt-exam-sec">2. 동기발전기 계통 병입 4대 조건 및 조정 설비(AVR·조속기)</div>
+        <ul class="gt-exam-ul"><li>병입 4대 조건: ① 기전력 크기 일치($E_1 = E_2$), ② 주파수 일치($f_1 = f_2$), ③ 위상 일치($\theta_1 = \theta_2$), ④ 상회전(상순) 일치($a\text{-}b\text{-}c$).</li><li>크기 차($E_1 &gt; E_2$, 위상 동일) 발생 시 횡류 ($Z \approx j2X_s$):$$I_c = \frac{E_1 - E_2}{j2X_s} = -j\frac{\Delta E}{2X_s}$$전류가 전압보다$90^\circ$뒤진 <b>무효 횡류</b> →$E_1$은 감자작용(전압 하강),$E_2$는 증자작용(전압 상승)으로 자동 균형.</li><li>위상 차($\delta$존재, 크기 동일) 발생 시 횡류:$$I_s = \frac{E\angle\delta - E\angle 0}{j2X_s} \approx \frac{E\cdot j\delta}{j2X_s} = \frac{E\delta}{2X_s}$$전류가 기전력과 동상인 <b>유효 횡류(동기화 전류)</b> → 앞선 기계는 발전(감속), 뒤진 기계는 전동(가속)하며 동기화력$P_s = \frac{E^2}{2X_s}\sin\delta$발생.</li><li>위상$180^\circ$역위상 오투입(Out-of-Phase Synchronization): 전압 차가$2E$가 되어 3상 단락전류의 약$2$배 충격전류 및 정격의 수 배 이상 축 비틀림 토크 발생 → 터빈·발전기 축 파손 위험!</li></ul>
+        <div class="gt-exam-sec">3. 정량 수치 검증 및 현장 설비 적용 (조건 불일치 시 현상 비교 (크기 차→무효 횡류, 위상 차→유효 횡류·동기화력, 주파수 차→맥동, 상순 불일치→단락))</div>
+        <ul class="gt-exam-ul">
+          <li><b>정량 수치 검증</b>: $11\,\text{kV}$발전기($X_s = 15\%$)를 계통에 병입할 때 위상각 오차가$\delta = 10^\circ$($0.1745\,\text{rad}$) 이내라면 충격전류는$I_s \approx \frac{0.1745}{0.15} = 1.16\,\text{pu}$수준으로 안전하지만, 만약$120^\circ$오투입 시$|E\angle 120^\circ - E| = \sqrt{3}E$가 되어$I_s = \frac{1.732}{0.15} = 11.5\,\text{pu}$의 치명적 충격전류가 발생함. 그래서 현장 자동동기투입장치(ASS)는 보통$|\Delta V| \le 5\%$,$|\Delta f| \le 0.1\,\text{Hz}$,$|\Delta\theta| \le 10^\circ$이내에서만 투입을 허가함.</li>
+          <li><b>현장 설비 적용</b>: 발전소 중앙제어실(CCR)에서는 주발전기 병입 시 자동동기장치(ASS, 25번 동기검정계전기)가 조속기(주파수·위상)와 AVR(전압)을 미세 조정하고, 차단기 투입시간($3\sim 5$사이클)을 선행 보상(Lead Angle)하여 정확히 위상차$0^\circ$순간에$345\,\text{kV}$(또는$11\,\text{kV}$GCB) 차단기를 닫음.</li>
+        </ul>
+        <div class="gt-exam-sec">4. 결론 및 현장 적용 제언</div>
+        <ul class="gt-exam-ul"><li><b>실무·계통 적용 핵심</b>: 현장 실무 적용 (자동동기장치 ASS, 25번 계전기 정정 기준 및 역위상 오투입 방지)</li><li>시험에서 &#x27;크기 차는 무효(계자), 위상 차는 유효(조속기)&#x27; 벡터도를 나란히 그리면 핵심 논리 완성</li><li>발전기 병입 시 주파수를 계통보다 미세하게 높게($+0.05\sim 0.1\,\text{Hz}$) 맞추는 이유: 투입 직후 역전력(32번 계전기) 트립 방지</li></ul>
+      </div>
+      <div class="gt-subttl">필수 채점 키워드 체크</div>
       <div class="gt-kws"><span class="gt-kw">병입 4대 조건</span><span class="gt-kw">크기 차→무효 횡류</span><span class="gt-kw">위상 차→유효 횡류(동기화력)</span><span class="gt-kw">동기검정 램프(소등법·회전법)</span><span class="gt-kw">25번 계전기(ASS)</span></div>
       <div class="gt-shn">주1: 시험에서 &#x27;크기 차는 무효(계자), 위상 차는 유효(조속기)&#x27; 벡터도를 나란히 그리면 핵심 논리 완성</div><div class="gt-shn">주2: 발전기 병입 시 주파수를 계통보다 미세하게 높게($+0.05\sim 0.1\,\text{Hz}$) 맞추는 이유: 투입 직후 역전력(32번 계전기) 트립 방지</div>
     </div>
@@ -946,7 +991,7 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
 <div class="gem-train-wrap" data-core="c-cap">
   <div class="gt-head">
     <span class="gt-badge">Gemini ver. 서술훈련</span>
-    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (2문항 · 2026-12-06)</span>
+    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (2문항 · 2026-12-08)</span>
   </div>
   <article class="gt-card" id="gt-T03-C08-Q1">
   <div class="gt-meta">
@@ -977,9 +1022,27 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
     </div>
   </details>
   <details class="gt-sec">
-    <summary>2단계 · 22줄 답안 서술 뼈대</summary>
+    <summary>2단계 · 실제 기술사 답안지 형식 모범답안 &amp; 작성법</summary>
     <div class="gt-body">
-      <ol class="gt-skel"><li>발전기 가능출력곡선(Capability Curve)의 정의 및 $P\text{-}Q$ 평면 도식 (중심 $(0, -V^2/X_s)$, 4개 경계선 + MEL/OEL 표시)</li><li>4가지 출력한계 결정 요인별 물리적 원인 및 수식 (전기자·계자·원동기·고정자 단부 과열/안정도)</li><li>운전 조건 변화에 따른 곡선 변화 (수소 냉각압력, 단자전압 $V$, 냉각수 온도)</li><li>현장 계통 운용 시 보호·제어 연동 (AVR의 OEL·MEL, 40번 계자상실계전기 협조)</li></ol>
+      <div class="gt-guide">
+        <div class="gt-guide-lbl">✍️ 답안 작성법 (채점관 공략 포인트)</div>
+        <div>① 문제 핵심 요구사항을 대제목(2·3번)에 그대로 배치하고, ② 필수 키워드(<b>중심 (0, -V²/X_s), 전기자·계자·터빈·단부과열, 정태안정도(δ=90°), OEL · MEL</b>)를 괄호·밑줄로 강조하며, ③ 본론에는 반드시 <b>도식/비교표 + 수식 + 정량 수치</b> 3종 세트를 넣고, ④ 결론(4번)에는 현장 적용 및 차별화 포인트(주1·주2)를 2줄로 압축해 마무리함.</div>
+      </div>
+      <div class="gt-exam-paper">
+        <div class="gt-exam-hd"><span>실제 시험답안지 형식 모범답안 (개조식)</span><span>1.개요 → 2.이론 → 3.수치 → 4.결론</span></div>
+        <div class="gt-exam-sec">1. 개요</div>
+        <p class="gt-exam-p">가능출력곡선은 발전기가 타지 않고 탈조하지 않으며 낼 수 있는 <b>유효전력($P$)과 무효전력($Q$)의 안전 운전 지도</b>임. 발전기에는 4명의 문지기가 있습니다: ① 상단 천장(또는 우측 끝)은 <b>터빈 최대출력</b> 한계, ② 정격역률 부근 호는 <b>전기자 권선 전류($I_a^2 R_a$동손)</b> 한계, ③ 지상(과여자) 영역 호는 <b>회전자 계자권선 전류($I_f^2 R_f$동손)</b> 한계, ④ 진상(저여자) 영역 경계는 <b>고정자 철심 단부(End-core) 과열 및 정태안정도(MEL)</b> 한계임.</p>
+        <div class="gt-exam-sec">2. 발전기 가능출력곡선(Capability Curve)의 정의 및 $P\text{-}Q$ 평면 도식 (중심 $(0, -V^2/X_s)$, 4개 경계선 + MEL/OEL 표시)</div>
+        <ul class="gt-exam-ul"><li>전기자 전류 한계(정격 피상전력$S = VI_a$): 원점$(0, 0)$을 중심으로 반지름$S_n = \sqrt{P^2 + Q^2}$인 원호 → 정격역률($\cos\theta = 0.85\sim 0.9$) 부근 지배.</li><li>계자 전류 한계(과여자·지상 영역): 동기발전기 전력식$P = \frac{EV}{X_s}\sin\delta$,$Q = \frac{EV}{X_s}\cos\delta - \frac{V^2}{X_s}$에서$\delta$를 소거:$$P^2 + \left(Q + \frac{V^2}{X_s}\right)^2 = \left(\frac{E_{\max} V}{X_s}\right)^2$$중심$(0, -\frac{V^2}{X_s})$, 반지름$\frac{E_{\max}V}{X_s}$인 원호 → 지상 무효전력 공급 시 계자권선 온도상승 한계.</li><li>진상(저여자) 영역 한계: ① 정태안정도 한계($\delta = 90^\circ$수평선$Q = -\frac{V^2}{X_s}$에$10\sim 15\%$여유를 둔 저여자제한기 MEL 곡선), ② 고정자 철심 단부 과열 한계(저여자 시 축방향 누설자속 증가로 단부 와전류 손실 급증).</li><li>터빈 출력 한계: 원동기(증기·가스터빈) 최대 출력$P_{\max}$직선.</li><li>수소 냉각압력($\text{H}_2$) 상승 효과: 수소 압력을 올리면(예:$30 \to 45 \to 60\,\text{psig}$) 냉각 효율 증가로 전기자·계자 허용전류가 커져 가능출력곡선 면적이 바깥쪽으로 확장됨.</li></ul>
+        <div class="gt-exam-sec">3. 정량 수치 검증 및 현장 설비 적용 (4가지 출력한계 결정 요인별 물리적 원인 및 수식 (전기자·계자·원동기·고정자 단부 과열/안정도))</div>
+        <ul class="gt-exam-ul">
+          <li><b>정량 수치 검증</b>: $500\,\text{MW}$, 정격역률$0.85$($S_n = 588\,\text{MVA}$,$X_s = 2.0\,\text{pu}$) 대형 화력발전기를 보자. ① 정격 지상역률$0.85$운전 시$P=500\,\text{MW}$,$Q = +310\,\text{Mvar}$(계자·전기자 한계 교점). ② 심야 경부하 시 전압 억제를 위해 진상역률$0.95$로 운전하면$Q \approx -164\,\text{Mvar}$까지 흡수 가능하지만, 그 이상 진상으로 내리면 고정자 단부 과열 또는 MEL(저여자제한기) 동작으로 제한됨.</li>
+          <li><b>현장 설비 적용</b>: 발전소 중앙제어실 운전 화면에는 실시간 운전점$(P, Q)$이 가능출력곡선(D-Curve) 위에 점으로 표시됨. 여름철 최대부하 때는 지상(과여자) 한계인 OEL(과여자제한기) 근처를, 봄·가을 경부하 심야에는 진상(저여자) 한계인 MEL(저여자제한기) 근처를 감시하며 운전함.</li>
+        </ul>
+        <div class="gt-exam-sec">4. 결론 및 현장 적용 제언</div>
+        <ul class="gt-exam-ul"><li><b>실무·계통 적용 핵심</b>: 현장 계통 운용 시 보호·제어 연동 (AVR의 OEL·MEL, 40번 계자상실계전기 협조)</li><li>계자한계 원의 중심이 원점이 아니라$(0, -V^2/X_s)$에 위치함을 도식과 수식으로 정확히 표기해야 고득점</li><li>진상 영역에서 &#x27;정태안정도 한계&#x27;보다 &#x27;고정자 단부 과열 한계&#x27;가 먼저 걸리는 경우가 많으므로 둘 다 반드시 병기</li></ul>
+      </div>
+      <div class="gt-subttl">필수 채점 키워드 체크</div>
       <div class="gt-kws"><span class="gt-kw">중심 (0, -V²/X_s)</span><span class="gt-kw">전기자·계자·터빈·단부과열</span><span class="gt-kw">정태안정도(δ=90°)</span><span class="gt-kw">OEL · MEL</span><span class="gt-kw">수소 냉각압력 확장</span></div>
       <div class="gt-shn">주1: 계자한계 원의 중심이 원점이 아니라 $(0, -V^2/X_s)$에 위치함을 도식과 수식으로 정확히 표기해야 고득점</div><div class="gt-shn">주2: 진상 영역에서 &#x27;정태안정도 한계&#x27;보다 &#x27;고정자 단부 과열 한계&#x27;가 먼저 걸리는 경우가 많으므로 둘 다 반드시 병기</div>
     </div>
@@ -1013,9 +1076,27 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
     </div>
   </details>
   <details class="gt-sec">
-    <summary>2단계 · 22줄 답안 서술 뼈대</summary>
+    <summary>2단계 · 실제 기술사 답안지 형식 모범답안 &amp; 작성법</summary>
     <div class="gt-body">
-      <ol class="gt-skel"><li>진상운전 필요성 (심야 경부하 페란티 현상·전압 상승 억제)</li><li>진상운전 시 4대 문제점 (고정자 단부 과열·정태안정도 저하·소내전압 저하·계자상실계전기 오동작) 및 대책 (MEL·비자성 리테이닝 링·분로리액터 병용)</li><li>발전기 비정상 운전 4종 비교표 (계자상실 40 · 역전력 32 · 불평형 46 · 주파수 81/24 — 원인·물리현상·보호대책)</li><li>현장 보호협조 포인트 (MEL vs 40번 계전기 동작 순서 및 $I_2^2 t$ 열적 한계)</li></ol>
+      <div class="gt-guide">
+        <div class="gt-guide-lbl">✍️ 답안 작성법 (채점관 공략 포인트)</div>
+        <div>① 문제 핵심 요구사항을 대제목(2·3번)에 그대로 배치하고, ② 필수 키워드(<b>고정자 단부 과열(축방향 누설자속), MEL(저여자제한기), 40번 계자상실(오프셋 Mho), 32번 역전력(터빈 풍손)</b>)를 괄호·밑줄로 강조하며, ③ 본론에는 반드시 <b>도식/비교표 + 수식 + 정량 수치</b> 3종 세트를 넣고, ④ 결론(4번)에는 현장 적용 및 차별화 포인트(주1·주2)를 2줄로 압축해 마무리함.</div>
+      </div>
+      <div class="gt-exam-paper">
+        <div class="gt-exam-hd"><span>실제 시험답안지 형식 모범답안 (개조식)</span><span>1.개요 → 2.이론 → 3.수치 → 4.결론</span></div>
+        <div class="gt-exam-sec">1. 개요</div>
+        <p class="gt-exam-p">심야에 전기가 남아돌아 송전선로 전압이 뜰 때, 발전기 계자전류를 줄여(저여자) 계통의 남는 무효전력을 빨아들이는 것이 <b>진상운전</b>임. 그런데 계자를 너무 줄이면 ① 회전자를 잡는 자석 끈이 약해져 <b>정태안정도 저하(탈조 위험)</b>, ② 철심 끝단(단부)이 포화 풀리며 <b>축방향 누설자속 증가 → 와전류 과열</b>, ③ 발전기 단자전압이 떨어져 <b>소내 보조기기(480V/6.9kV) 전압 저하</b>가 동시에 찾아옴.</p>
+        <div class="gt-exam-sec">2. 진상운전 필요성 (심야 경부하 페란티 현상·전압 상승 억제)</div>
+        <ul class="gt-exam-ul"><li>진상운전 시 정태안정도 저하:$P = \frac{EV}{X_s}\sin\delta$에서 일정 출력$P$유지 중 계자 감소($E\downarrow$) →$\sin\delta = \frac{PX_s}{EV}$증가 → 부하각$\delta$가$90^\circ$에 근접해 작은 외란에도 탈조 위험.</li><li>고정자 철심 단부 과열 메커니즘: 진상전류(증자작용)는 계자 자속을 돕지만 회전자 리테이닝 링(Retaining Ring) 포화가 풀리며 누설자속이 고정자 적층 철심 단면에 수직(축방향)으로 침투 → 단부 와전류손($P_e \propto f^2 B^2$) 급증 → 국부 과열.</li><li>비정상 운전 4종 핵심 정리:</li><li>① 계자상실(Loss of Field, 40번): 계자 개방/단락 → 발전기가 유도발전기화(슬립 발생) → 계통에서 대량 무효전력 흡수 → 계통 전압 붕괴·회전자 표면 과열 → 40번(오프셋 Mho 임피던스 계전기) 동작.</li><li>② 역전력(Motoring, 32번): 터빈 증기 차단 시 발전기가 동기전동기로 운전 → 증기터빈 저압단 블레이드 풍손(Windage Loss) 과열 → 32번(역전력계전기)으로 지연 트립.</li><li>③ 불평형 부하(46번): 역상전류$I_2$발생 → 회전자와 반대 방향 회전 자계 → 회전자 표면에$2f$($120\,\text{Hz}$) 와전류 유도 → 회전자 쐐기(Wedge) 과열 ($I_2^2 t \le K$) → 46번(역상과전류계전기) 동작.</li><li>④ 과/저주파수(81O/81U): 터빈 최종단 장익(Long Blade) 공진 피로 파손 및 변압기 과여자($V/f$비 상승, 24번) 유발.</li></ul>
+        <div class="gt-exam-sec">3. 정량 수치 검증 및 현장 설비 적용 (진상운전 시 4대 문제점 (고정자 단부 과열·정태안정도 저하·소내전압 저하·계자상실계전기 오동작) 및 대책 (MEL·비자성 리테이닝 링·분로리액터 병용))</div>
+        <ul class="gt-exam-ul">
+          <li><b>정량 수치 검증</b>: 대용량 터빈발전기($I_2^2 t$한계정수$K = 10$)에서 1선 지락·불평형 사고로 역상전류$I_2 = 0.5\,\text{pu}$가 지속된다면, 회전자 소손 전 허용시간은$t = \frac{K}{I_2^2} = \frac{10}{0.25} = 40\,\text{초}$임. 만약$I_2 = 1.0\,\text{pu}$라면 불과$10\,\text{초}$만에 회전자 슬롯 쐐기가 용손되므로 46번 계전기가 한시 곡선($I_2^2 t$)에 맞춰 즉시 차단해야 함.</li>
+          <li><b>현장 설비 적용</b>: 발전소$345\,\text{kV}$연계 대형 화력기에서 심야 진상운전 시 중앙제어실은 고정자 단부 온도센서(RTD)와$6.9\,\text{kV}/480\,\text{V}$소내 모선전압(최소$95\%$유지)을 동시에 감시하며, AVR의 MEL(저여자제한기)이 40번 계자상실계전기보다 먼저 동작하도록 보호협조를 맞춥음.</li>
+        </ul>
+        <div class="gt-exam-sec">4. 결론 및 현장 적용 제언</div>
+        <ul class="gt-exam-ul"><li><b>실무·계통 적용 핵심</b>: 현장 보호협조 포인트 (MEL vs 40번 계전기 동작 순서 및$I_2^2 t$열적 한계)</li><li>46번 불평형 보호에서 회전자 유도 주파수가$2f$($120\,\text{Hz}$)인 이유: 회전자($+\omega$)와 역상자계($-\omega$)의 상대속도가$2\omega$</li><li>역전력(32번)은 발전기 자체가 아니라 &#x27;증기터빈 저압단 블레이드 과열 보호&#x27;가 진짜 목적임을 쓰면 실무 가점</li></ul>
+      </div>
+      <div class="gt-subttl">필수 채점 키워드 체크</div>
       <div class="gt-kws"><span class="gt-kw">고정자 단부 과열(축방향 누설자속)</span><span class="gt-kw">MEL(저여자제한기)</span><span class="gt-kw">40번 계자상실(오프셋 Mho)</span><span class="gt-kw">32번 역전력(터빈 풍손)</span><span class="gt-kw">46번 역상(2f·I₂²t)</span></div>
       <div class="gt-shn">주1: 46번 불평형 보호에서 회전자 유도 주파수가 $2f$($120\,\text{Hz}$)인 이유: 회전자($+\omega$)와 역상자계($-\omega$)의 상대속도가 $2\omega$</div><div class="gt-shn">주2: 역전력(32번)은 발전기 자체가 아니라 &#x27;증기터빈 저압단 블레이드 과열 보호&#x27;가 진짜 목적임을 쓰면 실무 가점</div>
     </div>

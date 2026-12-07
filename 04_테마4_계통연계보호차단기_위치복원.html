@@ -826,6 +826,15 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
 .gem-train-wrap .gt-kws{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .gem-train-wrap .gt-kw{background:#3a2e22;color:#fffdf9;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px}
 .gem-train-wrap .gt-shn{font-size:13.2px;color:#5a3a1b;background:#fdf5e6;border:1px dashed #d8b98a;border-radius:7px;padding:7px 10px;margin-top:6px;line-height:1.65}
+.gem-train-wrap .gt-guide{background:#eef5fc;border-left:4px solid #275d8a;border-radius:0 8px 8px 0;padding:10px 12px;margin:0 0 12px;font-size:13.8px;line-height:1.7;color:#1e354a}
+.gem-train-wrap .gt-guide-lbl{font-size:12px;font-weight:800;color:#275d8a;margin-bottom:4px}
+.gem-train-wrap .gt-exam-paper{background:#fffefb;border:1.5px solid #cbbda6;border-radius:10px;padding:13px 14px;margin:0 0 10px;box-shadow:inset 0 0 0 1px #f3ece0}
+.gem-train-wrap .gt-exam-hd{font-size:12px;font-weight:800;color:#7a4e1d;letter-spacing:.03em;border-bottom:2px solid #cbbda6;padding-bottom:5px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+.gem-train-wrap .gt-exam-sec{font-size:14.2px;font-weight:800;color:#1b1815;margin:10px 0 4px;padding-left:6px;border-left:3px solid #8a4b08}
+.gem-train-wrap .gt-exam-sec:first-of-type{margin-top:2px}
+.gem-train-wrap .gt-exam-p{margin:0 0 7px;font-size:14px;line-height:1.75;color:#2c241b;padding-left:9px}
+.gem-train-wrap ul.gt-exam-ul{margin:0 0 8px;padding-left:24px}
+.gem-train-wrap ul.gt-exam-ul li{margin:5px 0;font-size:13.9px;line-height:1.72;color:#2c241b}
 .gem-train-wrap .katex-display{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:5px 0;margin:6px 0!important;-webkit-overflow-scrolling:touch}
 .gem-train-wrap .katex{font-size:1.03em}
 @media (max-width:640px){
@@ -863,7 +872,7 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
 <div class="gem-train-wrap" data-core="c-dg">
   <div class="gt-head">
     <span class="gt-badge">Gemini ver. 서술훈련</span>
-    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (1문항 · 2026-12-06)</span>
+    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (1문항 · 2026-12-08)</span>
   </div>
   <article class="gt-card" id="gt-T04-C09-Q1">
   <div class="gt-meta">
@@ -894,9 +903,27 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
     </div>
   </details>
   <details class="gt-sec">
-    <summary>2단계 · 22줄 답안 서술 뼈대</summary>
+    <summary>2단계 · 실제 기술사 답안지 형식 모범답안 &amp; 작성법</summary>
     <div class="gt-body">
-      <ol class="gt-skel"><li>분산전원 연계 시 배전선로 전압변동 수식($\Delta V \approx \frac{(P_L-P_{DG})R+(Q_L-Q_{DG})X}{V}$) 및 연계 위치·용량·역률별 전압분포도</li><li>단독운전 위험성(인명감전·비동기 재폐로·전기품질 저하) 및 검출방식(수동·능동·전송차단) 비교</li><li>FRT(LVRT/HVRT) 곡선 도식 및 계통지원기능 (고장 중 무효전류 주입·유효전력 회복)</li><li>분리·재병입 조건(5분 지연) 및 스마트 인버터 전압제어(Volt-Var / Volt-Watt) 대책</li></ol>
+      <div class="gt-guide">
+        <div class="gt-guide-lbl">✍️ 답안 작성법 (채점관 공략 포인트)</div>
+        <div>① 문제 핵심 요구사항을 대제목(2·3번)에 그대로 배치하고, ② 필수 키워드(<b>역조류 전압상승, 수동/능동 단독운전(NDZ), LVRT/HVRT 곡선, 고장 중 무효전류 주입</b>)를 괄호·밑줄로 강조하며, ③ 본론에는 반드시 <b>도식/비교표 + 수식 + 정량 수치</b> 3종 세트를 넣고, ④ 결론(4번)에는 현장 적용 및 차별화 포인트(주1·주2)를 2줄로 압축해 마무리함.</div>
+      </div>
+      <div class="gt-exam-paper">
+        <div class="gt-exam-hd"><span>실제 시험답안지 형식 모범답안 (개조식)</span><span>1.개요 → 2.이론 → 3.수치 → 4.결론</span></div>
+        <div class="gt-exam-sec">1. 개요</div>
+        <p class="gt-exam-p">전통적인 배전선로는 변전소에서 말단으로 물이 흐르듯 전압이 조금씩 떨어짐. 그런데 선로 중간이나 말단에 태양광이 붙어 전력을 거꾸로 밀어 넣으면(<b>역조류</b>), 수압(전압)이 말단에서 오히려 변전소보다 높아져 가전제품 과전압(220V 초과)과 인버터 트립을 일으킴.</p>
+        <div class="gt-exam-sec">2. 분산전원 연계 시 배전선로 전압변동 수식($\Delta V \approx \frac{(P_L-P_{DG})R+(Q_L-Q_{DG})X}{V}$) 및 연계 위치·용량·역률별 전압분포도</div>
+        <ul class="gt-exam-ul"><li>배전선로 전압강하 근사식 (부하 방향 기준,$P&gt;0$수전,$Q&gt;0$지상 무효수전):$$\Delta V = V_s - V_r \approx \frac{P R + Q X}{V_r}$$</li><li>분산전원 역조류($P_{\text{DG}}$주입 → 순부하$P = P_L - P_{\text{DG}} &lt; 0$) 시 전압변동:$$\Delta V \approx \frac{(P_L - P_{\text{DG}})R + (Q_L - Q_{\text{DG}})X}{V_r} &lt; 0 \implies V_r &gt; V_s\;(\text{말단 전압 상승})$$</li><li>역률 제어(진상 운전, 무효전력 흡수$Q_{\text{DG}} &lt; 0$)를 통한 전압 억제 원리:$P_{\text{DG}}R$에 의한 전압상승을$-|Q_{\text{DG}}|X$로 상쇄(배전선로는$R/X$비가 커서 유효전력 영향이 크므로 Volt-Var 제어 + Volt-Watt 제어 병행).</li><li>단독운전(Islanding) 검출 방식: ① 수동적 방식(OVR/UVR·OFR/UFR·위상도약 — 불검출영역 NDZ 존재), ② 능동적 방식(주파수 시프트 AFD·무효전력 변동·슬립모드 — NDZ 최소화, 다수 연계 시 간섭 주의), ③ 전송차단 방식(DTT).</li><li>FRT(Fault Ride-Through) &amp; 계통지원기능: 계통 사고로 전압이 급락(LVRT)해도 규정 곡선(예:$0\sim 0.15\,\text{s}$$0\%$또는$20\%$유지) 내에서는 탈락 금지 + 고장 중 지상 무효전류 주입(전압 회복 지원) + 사고 제거 후 신속한 유효전력 회복.</li></ul>
+        <div class="gt-exam-sec">3. 정량 수치 검증 및 현장 설비 적용 (단독운전 위험성(인명감전·비동기 재폐로·전기품질 저하) 및 검출방식(수동·능동·전송차단) 비교)</div>
+        <ul class="gt-exam-ul">
+          <li><b>정량 수치 검증</b>: $22.9\,\text{kV}$배전선로 말단($R = 3\,\Omega$,$X = 3\,\Omega$, 경부하$P_L = 0$)에$5\,\text{MW}$태양광이 역률$1.0$($Q_{\text{DG}}=0$)으로 역송전하면 전압상승은$\Delta V = -\frac{5\times 3}{22.9} = -0.655\,\text{kV}$($+2.86\%$상승)임. 이때 인버터를 지상 무효전력 흡수(역률$0.95$진상,$Q_{\text{DG}} = -1.64\,\text{Mvar}$)로 제어하면$\Delta V = \frac{-5\times 3 + 1.64\times 3}{22.9} = -0.44\,\text{kV}$($+1.92\%$)로 전압상승을 약$33\%$억제할 수 있음.</li>
+          <li><b>현장 설비 적용</b>: 한전 배전계통 연계기술기준에서는 연계점 상시 전압변동률$\pm 3\%$이내(순시$5\%$이내), 재병입 지연시간(계통 정상 복귀 후$5\,\text{분}$유지 후 투입), 인버터 스마트 기능(Volt-Var, Volt-Watt, 주파수-유효전력 제어)을 의무화하며, 발전소 구내 신재생 연계 시에도 동일한 보호계전기(27/59/81O/81U/67) 정정을 적용함.</li>
+        </ul>
+        <div class="gt-exam-sec">4. 결론 및 현장 적용 제언</div>
+        <ul class="gt-exam-ul"><li><b>실무·계통 적용 핵심</b>: 분리·재병입 조건(5분 지연) 및 스마트 인버터 전압제어(Volt-Var / Volt-Watt) 대책</li><li>배전선로는 송전선로와 달리$R$과$X$가 비슷해($R/X \approx 1$),$P$에 의한 전압상승이 매우 크다는 점을 명시</li><li>LVRT 곡선 도식에서 가로축 시간($\text{s}$), 세로축 잔류전압($\%$), 유지 영역 vs 분리 허용 영역을 명확히 표기</li></ul>
+      </div>
+      <div class="gt-subttl">필수 채점 키워드 체크</div>
       <div class="gt-kws"><span class="gt-kw">역조류 전압상승</span><span class="gt-kw">수동/능동 단독운전(NDZ)</span><span class="gt-kw">LVRT/HVRT 곡선</span><span class="gt-kw">고장 중 무효전류 주입</span><span class="gt-kw">Volt-Var · 재병입 5분</span></div>
       <div class="gt-shn">주1: 배전선로는 송전선로와 달리 $R$과 $X$가 비슷해($R/X \approx 1$), $P$에 의한 전압상승이 매우 크다는 점을 명시</div><div class="gt-shn">주2: LVRT 곡선 도식에서 가로축 시간($\text{s}$), 세로축 잔류전압($\%$), 유지 영역 vs 분리 허용 영역을 명확히 표기</div>
     </div>
@@ -909,7 +936,7 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
 <div class="gem-train-wrap" data-core="c-prot">
   <div class="gt-head">
     <span class="gt-badge">Gemini ver. 서술훈련</span>
-    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (1문항 · 2026-12-06)</span>
+    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (1문항 · 2026-12-08)</span>
   </div>
   <article class="gt-card" id="gt-T04-C10-Q1">
   <div class="gt-meta">
@@ -940,9 +967,27 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
     </div>
   </details>
   <details class="gt-sec">
-    <summary>2단계 · 22줄 답안 서술 뼈대</summary>
+    <summary>2단계 · 실제 기술사 답안지 형식 모범답안 &amp; 작성법</summary>
     <div class="gt-body">
-      <ol class="gt-skel"><li>$22.9\,\text{kV-y}$ 배전선로 보호협조 목적 및 구성도 (변전소 OCR/OCGR – 리클로저 – 섹셔널라이저 – 퓨즈)</li><li>퓨즈 보존(Fuse Saving) vs 퓨즈 희생(Fuse Blowing) $I\text{-}t$ 보호협조 곡선 도식 및 비교표</li><li>구간협조장치(리클로저·섹셔널라이저·COS/PF)별 동작 원리 및 카운트 시퀀스</li><li>IEC-VI(강반한시) 계전기 장점 및 분산전원 연계 시 보호협조 오동작 대책(방향성 67/67N 적용)</li></ol>
+      <div class="gt-guide">
+        <div class="gt-guide-lbl">✍️ 답안 작성법 (채점관 공략 포인트)</div>
+        <div>① 문제 핵심 요구사항을 대제목(2·3번)에 그대로 배치하고, ② 필수 키워드(<b>MMT · TCT 곡선, 퓨즈 보존 vs 퓨즈 희생, 리클로저(2F+2D) · 섹셔널라이저(무전압 개방), IEC-VI(강반한시)</b>)를 괄호·밑줄로 강조하며, ③ 본론에는 반드시 <b>도식/비교표 + 수식 + 정량 수치</b> 3종 세트를 넣고, ④ 결론(4번)에는 현장 적용 및 차별화 포인트(주1·주2)를 2줄로 압축해 마무리함.</div>
+      </div>
+      <div class="gt-exam-paper">
+        <div class="gt-exam-hd"><span>실제 시험답안지 형식 모범답안 (개조식)</span><span>1.개요 → 2.이론 → 3.수치 → 4.결론</span></div>
+        <div class="gt-exam-sec">1. 개요</div>
+        <p class="gt-exam-p">배전선로 고장의 대부분은 바람에 나뭇가지가 스치는 <b>일시 고장</b>임. 그래서 변전소/간선의 <b>리클로저</b>는 먼저 눈 깜짝할 새(순시 동작) 전기를 끊었다가 다시 붙여서 일시 고장이면 정전 없이 살려냄.</p>
+        <div class="gt-exam-sec">2. $22.9\,\text{kV-y}$ 배전선로 보호협조 목적 및 구성도 (변전소 OCR/OCGR – 리클로저 – 섹셔널라이저 – 퓨즈)</div>
+        <ul class="gt-exam-ul"><li>배전 보호협조 3대 원칙: ① 선택성(고장 구간만 최소 분리), ② 신뢰성(주보호 실패 시 후비보호 확실 동작), ③ 신속성(설비 손상·안정도 저하 방지).</li><li>리클로저(Recloser) 시퀀스: 통상$2\text{F} + 2\text{D}$(순시 2회 + 지연 2회 후 Lock-out) 또는$1\text{F} + 2\text{D}$동작.</li><li>퓨즈 보존(Fuse Saving) 협조 조건: 리클로저 순시(Fast) 곡선$&lt;$퓨즈 최소용단시간(MMT)$&lt;$퓨즈 총차단시간(TCT)$&lt;$리클로저 지연(Delayed) 곡선 (협조 여유시간 통상$0.2\sim 0.4\,\text{s}$확보).</li><li>섹셔널라이저(Sectionalizer) 동작 원리: 자체 차단용량 없음 → 고장전류 통과 후 리클로저 개방(무전압) 횟수를 카운트(예: 2회 또는 3회) → 무전압 상태에서 자동 개방해 영구 고장 구간만 분리.</li><li>IEC-VI(Very Inverse, 강반한시) 특성 장점: 고장전류가 클수록 동작시간이 급격히 짧아져($t \propto \frac{1}{I/I_s - 1}$), 전원단(큰 전류)과 말단(작은 전류) 간 시간차를 줄이면서도 퓨즈($I^2 t = \text{const}$) 곡선과 평행하게 협조하기 매우 유리.</li></ul>
+        <div class="gt-exam-sec">3. 정량 수치 검증 및 현장 설비 적용 (퓨즈 보존(Fuse Saving) vs 퓨즈 희생(Fuse Blowing) $I\text{-}t$ 보호협조 곡선 도식 및 비교표)</div>
+        <ul class="gt-exam-ul">
+          <li><b>정량 수치 검증</b>: 분기선 퓨즈(MMT$= 0.08\,\text{s}$, TCT$= 0.25\,\text{s}$at$1{,}000\,\text{A}$)와 간선 리클로저 협조 시: ① 퓨즈 보존 모드에서는 리클로저 순시 동작을$0.03\,\text{s}$($&lt; 0.08\,\text{s}$)로, 지연 동작을$0.60\,\text{s}$($&gt; 0.25\,\text{s}$)로 설정함. 일시 고장 시$0.03\,\text{s}$만에 리클로저가 끊고 재투입해 퓨즈를 살리고, 영구 고장 시 지연 동작 전$0.25\,\text{s}$에 퓨즈가 끊어져 분기선만 분리함. ② 민감한 산업체(반도체·데이터센터)가 많은 도심 간선은 순간정전을 막기 위해 순시 동작을 끄고(퓨즈 희생 모드) 분기선 퓨즈가 먼저 끊어지게 운용함.</li>
+          <li><b>현장 설비 적용</b>: 국내 한전$22.9\,\text{kV-y}$배전계통은 도심지(순간정전 민감 부하 밀집)에서는 <b>퓨즈 희생(Fuse Blowing)</b> + 자동화개폐기(ALTS/고장구간자동개폐기)로 무정전·신속 복구를 우선하고, 농어촌 장거리 가공선로에서는 <b>퓨즈 보존(Fuse Saving)</b>으로 잦은 퓨즈 교체 출동을 줄임.</li>
+        </ul>
+        <div class="gt-exam-sec">4. 결론 및 현장 적용 제언</div>
+        <ul class="gt-exam-ul"><li><b>실무·계통 적용 핵심</b>: IEC-VI(강반한시) 계전기 장점 및 분산전원 연계 시 보호협조 오동작 대책(방향성 67/67N 적용)</li><li>$I\text{-}t$곡선에서 리클로저 Fast 곡선이 퓨즈 MMT 아래, Delayed 곡선이 퓨즈 TCT 위에 놓이는 3단 배치를 정확히 도식화</li><li>섹셔널라이저는 반드시 &#x27;고장전류 차단 능력이 없어 리클로저 개방 중(무전압 시) 개방&#x27;한다는 핵심 조건을 명시</li></ul>
+      </div>
+      <div class="gt-subttl">필수 채점 키워드 체크</div>
       <div class="gt-kws"><span class="gt-kw">MMT · TCT 곡선</span><span class="gt-kw">퓨즈 보존 vs 퓨즈 희생</span><span class="gt-kw">리클로저(2F+2D) · 섹셔널라이저(무전압 개방)</span><span class="gt-kw">IEC-VI(강반한시)</span><span class="gt-kw">분산전원 방향성 계전기(67)</span></div>
       <div class="gt-shn">주1: $I\text{-}t$ 곡선에서 리클로저 Fast 곡선이 퓨즈 MMT 아래, Delayed 곡선이 퓨즈 TCT 위에 놓이는 3단 배치를 정확히 도식화</div><div class="gt-shn">주2: 섹셔널라이저는 반드시 &#x27;고장전류 차단 능력이 없어 리클로저 개방 중(무전압 시) 개방&#x27;한다는 핵심 조건을 명시</div>
     </div>
@@ -955,7 +1000,7 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
 <div class="gem-train-wrap" data-core="c-breaker">
   <div class="gt-head">
     <span class="gt-badge">Gemini ver. 서술훈련</span>
-    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (2문항 · 2026-12-06)</span>
+    <span class="gt-sub">69~73점 안정 합격용 서술 훈련팩 (2문항 · 2026-12-08)</span>
   </div>
   <article class="gt-card" id="gt-T04-C11-Q1">
   <div class="gt-meta">
@@ -986,9 +1031,27 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
     </div>
   </details>
   <details class="gt-sec">
-    <summary>2단계 · 22줄 답안 서술 뼈대</summary>
+    <summary>2단계 · 실제 기술사 답안지 형식 모범답안 &amp; 작성법</summary>
     <div class="gt-body">
-      <ol class="gt-skel"><li>차단기 아크 소호 원리 및 TRV·RRRV 개념 파형도</li><li>4대 가혹 차단 현상 비교표 (SLF · 소전류 재단 · 진상소전류 재점호 · 영점추이현상 — 원인·파형·위험)</li><li>각 현상별 핵심 수식 ($v = i_c\sqrt{L/C}$, $\text{RRRV} = Z_0\frac{di}{dt}$, $2E_m \to 3E_m$)</li><li>현장 억제 대책 (저항부 차단기, 위상제어개폐기 CSD, 서지흡수기 SA, GCB 지연트립·아크저항 증대)</li></ol>
+      <div class="gt-guide">
+        <div class="gt-guide-lbl">✍️ 답안 작성법 (채점관 공략 포인트)</div>
+        <div>① 문제 핵심 요구사항을 대제목(2·3번)에 그대로 배치하고, ② 필수 키워드(<b>TRV · RRRV, SLF(톱니파·Z₀ di/dt), 전류재단(i_c√(L/C)), 진상 재점호(2E_m→3E_m)</b>)를 괄호·밑줄로 강조하며, ③ 본론에는 반드시 <b>도식/비교표 + 수식 + 정량 수치</b> 3종 세트를 넣고, ④ 결론(4번)에는 현장 적용 및 차별화 포인트(주1·주2)를 2줄로 압축해 마무리함.</div>
+      </div>
+      <div class="gt-exam-paper">
+        <div class="gt-exam-hd"><span>실제 시험답안지 형식 모범답안 (개조식)</span><span>1.개요 → 2.이론 → 3.수치 → 4.결론</span></div>
+        <div class="gt-exam-sec">1. 개요</div>
+        <p class="gt-exam-p">교류 차단기는 1초에 120번 찾아오는 <b>전류 영점($i=0$)</b>을 기다렸다가 아크를 끕음. 그런데 아크가 꺼지는 순간 극간에는 계통의$L\text{-}C$공진으로 엄청나게 가파른 전압(<b>TRV</b>)이 덮쳐옴.</p>
+        <div class="gt-exam-sec">2. 차단기 아크 소호 원리 및 TRV·RRRV 개념 파형도</div>
+        <ul class="gt-exam-ul"><li>차단 성공 조건: 극간 절연내력 회복속도$&gt;$과도회복전압 상승률($\text{RRRV} = \frac{dv}{dt}$).</li><li>근거리선로고장(SLF, Short-Line Fault): 차단기에서 수백$\text{m}\sim$수$\text{km}$지점 고장 시 선로측 진행파 반사로 톱니파 TRV 발생 → 초기 상승률$\text{RRRV} = Z_0 \cdot \frac{di}{dt} = Z_0 \cdot \sqrt{2}\omega I_s$가 매우 가팔라 열적 재발호 유발.</li><li>소전류 재단(Current Chopping): 무부하 변압기 여자전류($I_0$)를 강제 차단 시 자기 에너지가 정전 에너지로 변환:$$\frac{1}{2}L i_c^2 = \frac{1}{2}C v^2 \implies v_{\max} = i_c \sqrt{\frac{L}{C}} = i_c Z_0$$(서지임피던스$Z_0$가 커서 이상전압 발생).</li><li>진상소전류(콘덴서·무부하선로) 재점호: 전류 영점 시 전원전압 최대($+E_m$)가 콘덴서에 충전 → 반사이클 후 전원전압이$-E_m$으로 바뀌면 극간 전압$2E_m$인가 → 재점호 시 최대$3E_m$, 재차 재점호 시$5E_m$이상 이상전압.</li><li>영점추이현상(Zero-Miss Phenomenon): 직류분$I_{\text{dc}} e^{-t/\tau}$가 교류 피크치$I_{\text{ac}}$보다 크고 감쇠시정수$\tau = L/R$이 클 때(발전기 직근·분로리액터 투입 직후) 전류 파형이$0$축을 수 사이클 동안 지나지 못해 차단 불가.</li></ul>
+        <div class="gt-exam-sec">3. 정량 수치 검증 및 현장 설비 적용 (4대 가혹 차단 현상 비교표 (SLF · 소전류 재단 · 진상소전류 재점호 · 영점추이현상 — 원인·파형·위험))</div>
+        <ul class="gt-exam-ul">
+          <li><b>정량 수치 검증</b>: $154\,\text{kV}$송전선로($Z_0 = 400\,\Omega$)에서 차단기 전방$1\,\text{km}$지점에$I_s = 30\,\text{kA}$근거리선로고장(SLF)이 발생하면, 전류 영점 직전 변화율$\frac{di}{dt} = \sqrt{2}\times 377\times 30\,\text{kA/s} = 16.0\,\text{A/\mu s}$임. 선로측 TRV 상승률은$\text{RRRV} = 400\times 16.0 = 6.4\,\text{kV/\mu s}$에 달해 일반 단자단락($1\sim 2\,\text{kV/\mu s}$)보다$3\sim 6$배 가혹하다!</li>
+          <li><b>현장 설비 적용</b>: 발전소$11\,\text{kV}$발전기 차단기(GCB)는 발전기 직근이라$X/R$비($&gt; 100$)가 극도로 커 <b>영점추이현상</b>이 실제 발생하므로, 직류분 감쇠를 기다리는 <b>지연 트립(Delay Trip)</b> 또는 아크저항이 큰 전용 GCB를 적용함. 또한$345\,\text{kV}$분로리액터·전력용 콘덴서 차단기에는 <b>위상제어 개폐장치(CSD, Point-on-Wave)</b>와 <b>서지흡수기(SA)/피뢰기</b>를 병용해 재단·재점호를 원천 차단함.</li>
+        </ul>
+        <div class="gt-exam-sec">4. 결론 및 현장 적용 제언</div>
+        <ul class="gt-exam-ul"><li><b>실무·계통 적용 핵심</b>: 현장 억제 대책 (저항부 차단기, 위상제어개폐기 CSD, 서지흡수기 SA, GCB 지연트립·아크저항 증대)</li><li>4가지 현상 옆에 작은 미니 파형도(톱니파, 뚝 끊김,$2E_m$계단,$0$선 위 떠있는 파형)를 그리면 채점관 한눈에 70점대 판정</li><li>영점추이현상 대책으로 &#x27;고장 직후 차단 지연(DC 감쇠 대기)&#x27;, &#x27;투입저항/순차차단&#x27;, &#x27;CSD 적용&#x27; 3종 세트를 꼭 병기</li></ul>
+      </div>
+      <div class="gt-subttl">필수 채점 키워드 체크</div>
       <div class="gt-kws"><span class="gt-kw">TRV · RRRV</span><span class="gt-kw">SLF(톱니파·Z₀ di/dt)</span><span class="gt-kw">전류재단(i_c√(L/C))</span><span class="gt-kw">진상 재점호(2E_m→3E_m)</span><span class="gt-kw">영점추이(높은 X/R·지연트립)</span><span class="gt-kw">위상제어개폐기(CSD)</span></div>
       <div class="gt-shn">주1: 4가지 현상 옆에 작은 미니 파형도(톱니파, 뚝 끊김, $2E_m$ 계단, $0$선 위 떠있는 파형)를 그리면 채점관 한눈에 70점대 판정</div><div class="gt-shn">주2: 영점추이현상 대책으로 &#x27;고장 직후 차단 지연(DC 감쇠 대기)&#x27;, &#x27;투입저항/순차차단&#x27;, &#x27;CSD 적용&#x27; 3종 세트를 꼭 병기</div>
     </div>
@@ -1022,9 +1085,27 @@ table.cmp td{padding:7px 6px;border:1px solid #e9dfd0;vertical-align:top}
     </div>
   </details>
   <details class="gt-sec">
-    <summary>2단계 · 22줄 답안 서술 뼈대</summary>
+    <summary>2단계 · 실제 기술사 답안지 형식 모범답안 &amp; 작성법</summary>
     <div class="gt-body">
-      <ol class="gt-skel"><li>트립프리(Trip-Free) 및 안티펌핑(Anti-Pumping)의 정의 및 도입 목적</li><li>차단기 제어 시퀀스 회로도 (CS-C · 52C · 52T · 52a · 52b · 52Y 자기유지 회로 완벽 도식)</li><li>단계별 동작 시퀀스 (고장 중 투입 → 트립프리 개방 → 52Y 자기유지 → 재투입 차단 → 리셋 조건)</li><li>트립프리 vs 안티펌핑 비교표 및 현장 점검 포인트(기계적·전기적 이중화, 제어전원 DC 감시)</li></ol>
+      <div class="gt-guide">
+        <div class="gt-guide-lbl">✍️ 답안 작성법 (채점관 공략 포인트)</div>
+        <div>① 문제 핵심 요구사항을 대제목(2·3번)에 그대로 배치하고, ② 필수 키워드(<b>Trip-Free (트립 우선), Anti-Pumping (52Y 자기유지), 52a · 52b 보조접점, 투입명령 리셋 전 재투입 차단</b>)를 괄호·밑줄로 강조하며, ③ 본론에는 반드시 <b>도식/비교표 + 수식 + 정량 수치</b> 3종 세트를 넣고, ④ 결론(4번)에는 현장 적용 및 차별화 포인트(주1·주2)를 2줄로 압축해 마무리함.</div>
+      </div>
+      <div class="gt-exam-paper">
+        <div class="gt-exam-hd"><span>실제 시험답안지 형식 모범답안 (개조식)</span><span>1.개요 → 2.이론 → 3.수치 → 4.결론</span></div>
+        <div class="gt-exam-sec">1. 개요</div>
+        <p class="gt-exam-p">고장(단락)이 아직 남아 있는데 운전원이 투입 버튼을 꾹 누르고 있다고 상상해 보세요. ① <b>트립프리(Trip-Free)</b>는 &#x27;투입 명령이 계속 들어와 있어도, 보호계전기 트립 명령이 떨어지면 무조건 즉시 열려야 한다(안전 최우선)&#x27;는 기능임.</p>
+        <div class="gt-exam-sec">2. 트립프리(Trip-Free) 및 안티펌핑(Anti-Pumping)의 정의 및 도입 목적</div>
+        <ul class="gt-exam-ul"><li>주요 접점 기호:$52\text{C}$(투입코일),$52\text{T}$(트립코일),$52\text{a}$(차단기 닫힘 시 닫히는 보조접점),$52\text{b}$(차단기 열림 시 닫히는 보조접점),$52\text{Y}$(안티펌핑 릴레이).</li><li>정상 투입 경로: 투입 스위치(CS-C) ON →$52\text{Y-b}$(닫힘) →$52\text{b}$(차단기 열림 확인) →$52\text{C}$여자 → 차단기 투입($52\text{a}$닫힘,$52\text{b}$열림).</li><li>고장 중 트립프리(Trip-Free) 동작: 투입 스위치(CS-C)가 계속 ON 상태여도 보호계전기(OCR 등) 동작 →$52\text{a}$통해$52\text{T}$코일 여자 → 기구부 래치 해제로 즉시 트립(개방).</li><li>안티펌핑(Anti-Pumping) 동작: 트립 직후$52\text{b}$가 다시 닫히기 전에(또는 투입 완료 시)$52\text{Y}$코일이 여자되어 자기유지($52\text{Y-a}$닫힘) + 투입회로의$52\text{Y-b}$접점 개방 → CS-C를 손에서 떼어 리셋하기 전까지$52\text{C}$재여자 원천 차단!</li></ul>
+        <div class="gt-exam-sec">3. 정량 수치 검증 및 현장 설비 적용 (차단기 제어 시퀀스 회로도 (CS-C · 52C · 52T · 52a · 52b · 52Y 자기유지 회로 완벽 도식))</div>
+        <ul class="gt-exam-ul">
+          <li><b>정량 수치 검증</b>: 만약$22.9\,\text{kV}$배전반 차단기에서 52Y 안티펌핑 릴레이가 고장 난 상태로 선로 단락 중 투입 버튼이 고착되면, 투입($0.05\,\text{s}$) → OCR 트립($0.05\,\text{s}$) → 재투입($0.05\,\text{s}$)이 초당$5\sim 10$회 반복(Pumping)되어$1\sim 2\,\text{초}$만에 차단기 소호실 압력 상승 및 폭발로 이어진다.</li>
+          <li><b>현장 설비 적용</b>: 발전소$345\,\text{kV}$GIS·$6.9\,\text{kV}$VCB·$480\,\text{V}$ACB 모든 차단기 제어반은 전기적 안티펌핑(52Y)과 기계적 트립프리(링크 기구 해제)를 이중으로 갖추며, 예방정비(OH) 시 투입 버튼을 누른 채 트립 버튼을 눌러 재투입이 안 되는지(안티펌핑 기능시험)를 필수 점검 항목으로 수행함.</li>
+        </ul>
+        <div class="gt-exam-sec">4. 결론 및 현장 적용 제언</div>
+        <ul class="gt-exam-ul"><li><b>실무·계통 적용 핵심</b>: 트립프리 vs 안티펌핑 비교표 및 현장 점검 포인트(기계적·전기적 이중화, 제어전원 DC 감시)</li><li>시퀀스 회로도에서$52\text{Y}$코일,$52\text{Y-a}$(자기유지),$52\text{Y-b}$(투입회로 인터록) 3개 접점 배치가 140회 4-5 채점의 핵심</li><li>트립코일($52\text{T}$) 직렬에$52\text{a}$접점을 넣는 이유: 차단 완료 후 트립코일 소손 방지(단시간 정격 코일 보호)</li></ul>
+      </div>
+      <div class="gt-subttl">필수 채점 키워드 체크</div>
       <div class="gt-kws"><span class="gt-kw">Trip-Free (트립 우선)</span><span class="gt-kw">Anti-Pumping (52Y 자기유지)</span><span class="gt-kw">52a · 52b 보조접점</span><span class="gt-kw">투입명령 리셋 전 재투입 차단</span><span class="gt-kw">제어회로 시퀀스 도식</span></div>
       <div class="gt-shn">주1: 시퀀스 회로도에서 $52\text{Y}$ 코일, $52\text{Y-a}$(자기유지), $52\text{Y-b}$(투입회로 인터록) 3개 접점 배치가 140회 4-5 채점의 핵심</div><div class="gt-shn">주2: 트립코일($52\text{T}$) 직렬에 $52\text{a}$ 접점을 넣는 이유: 차단 완료 후 트립코일 소손 방지(단시간 정격 코일 보호)</div>
     </div>
