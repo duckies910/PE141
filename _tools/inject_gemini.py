@@ -40,6 +40,7 @@ KATEX_HEAD_BLOCK = f"""{HEAD_START}
 .gem-train-wrap .gt-card{{background:#fffdf9;border:1px solid #d9e3ec;border-radius:12px;padding:14px 14px;margin:12px 0;box-shadow:0 1px 3px rgba(39,93,138,.06)}}
 .gem-train-wrap .gt-meta{{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}}
 .gem-train-wrap .gt-id{{font-family:var(--mono,ui-monospace,monospace);font-size:11.5px;font-weight:700;background:#e8f1f8;color:#275d8a;padding:2px 7px;border-radius:5px}}
+.gem-train-wrap .gt-day{{font-size:11.5px;font-weight:700;background:#fff1d6;color:#8a4b08;border:1px solid #e5c38b;padding:2px 8px;border-radius:999px}}
 .gem-train-wrap .gt-box-link{{font-family:var(--mono,ui-monospace,monospace);font-size:11.5px;font-weight:600;background:#f3ece1;color:#6b5a48;padding:2px 7px;border-radius:5px;text-decoration:none;border:1px solid #e2d7c5}}
 .gem-train-wrap .gt-box-link:hover{{background:#e8dccb;color:#2e241b}}
 .gem-train-wrap .gt-q{{font-size:16.5px;font-weight:800;line-height:1.5;margin:4px 0 11px;color:#1b1815}}
@@ -147,6 +148,25 @@ def extract_protected_blocks(html_text):
                 if depth == 0:
                     sheets.append(html_text[start : start + dm.end()])
                     break
+    def _extract_div_by_id(src, div_id):
+        m = re.search(r'<div\s+[^>]*id="' + re.escape(div_id) + r'"[^>]*>', src)
+        if not m:
+            return []
+        st = m.start()
+        depth = 0
+        for dm in re.finditer(r'<(/?)div\b[^>]*>', src[st:]):
+            depth += 1 if dm.group(1) == "" else -1
+            if depth == 0:
+                return [src[st : st + dm.end()]]
+        return []
+
+    rw_map = _extract_div_by_id(html_text, "rw-map")
+    day_map = _extract_div_by_id(html_text, "day-map")
+    dtag_css = re.findall(r'<style\s+[^>]*id="dtag-css"[^>]*>.*?</style>', html_text, re.S)
+    dtags = re.findall(r'<span\s+class="dtag"[^>]*>.*?</span>', html_text, re.S)
+    d_paras = re.findall(r'<p\s+id="d-[^"]+"[^>]*>.*?</p>', html_text, re.S)
+    gap_ans = re.findall(r'<details\s+class="gap-ans"[^>]*>.*?</details>', html_text, re.S)
+
     return {
         "mjx_count": len(mjx),
         "mjx_hash": sha256_list(mjx),
@@ -154,6 +174,18 @@ def extract_protected_blocks(html_text):
         "sheet_hash": sha256_list(sheets),
         "shn_count": len(shn),
         "shn_hash": sha256_list(shn),
+        "rw_map_count": len(rw_map),
+        "rw_map_hash": sha256_list(rw_map),
+        "day_map_count": len(day_map),
+        "day_map_hash": sha256_list(day_map),
+        "dtag_css_count": len(dtag_css),
+        "dtag_css_hash": sha256_list(dtag_css),
+        "dtag_count": len(dtags),
+        "dtag_hash": sha256_list(dtags),
+        "d_para_count": len(d_paras),
+        "d_para_hash": sha256_list(d_paras),
+        "gap_ans_count": len(gap_ans),
+        "gap_ans_hash": sha256_list(gap_ans),
     }
 
 
@@ -171,6 +203,8 @@ def render_core_block(core_id, items, data):
     cards_html = []
     for idx, it in enumerate(items, 1):
         item_id = html_lib.escape(it.get("id", f"{core_id}-Q{idx}"))
+        day_scene = it.get("day_scene", "").strip()
+        day_badge = f'<span class="gt-day">{html_lib.escape(day_scene)}</span>' if day_scene else ""
         boxes = it.get("linked_boxes", [])
         box_links = "".join(
             f'<a class="gt-box-link" href="#{html_lib.escape(b)}">기출 {html_lib.escape(re.sub(r"^(bk|qx)-", "", b))} ↓</a>'
@@ -227,6 +261,7 @@ def render_core_block(core_id, items, data):
         card = f"""<article class="gt-card" id="gt-{item_id}">
   <div class="gt-meta">
     <span class="gt-id">{item_id}</span>
+    {day_badge}
     {box_links}
   </div>
   <h4 class="gt-q">Q{idx}. {fmt_text(it.get("question", ""))}</h4>
@@ -385,9 +420,18 @@ def main():
         sys.exit(1)
 
     json_files = []
+    only_theme = None
+    if "--theme" in sys.argv:
+        ti = sys.argv.index("--theme")
+        if ti + 1 < len(sys.argv):
+            only_theme = sys.argv[ti + 1].zfill(2)
+
     for fname in sorted(os.listdir(GEMINI_DIR)):
         nfc = unicodedata.normalize("NFC", fname)
-        if re.match(r"^T\d+_.*서술훈련\(Gemini ver\.\)\.json$", nfc):
+        m = re.match(r"^T(\d+)_.*서술훈련\(Gemini ver\.\)\.json$", nfc)
+        if m:
+            if only_theme and m.group(1).zfill(2) != only_theme:
+                continue
             json_files.append((nfc, os.path.join(GEMINI_DIR, fname)))
 
     print(f"Found {len(json_files)} Gemini 서술훈련 JSON files.")
